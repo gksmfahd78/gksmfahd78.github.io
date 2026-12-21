@@ -13,7 +13,16 @@ layout: default
     <summary>이 글의 목차<span></span></summary>
     <ol></ol>
   </details>
-  <div class="text">{{ content }}</div>
+  <div class="text">
+    {{ content }}
+    {% if page.award_photo %}
+      {% assign snapshot = site.data.awards | where: "id", page.award_photo | first %}
+      <figure class="award-memory" id="award">
+        {% include award-photo.html %}
+        <figcaption>{{ page.award_caption | escape }}<br><a href="/awards/#{{ snapshot.id }}">수상 사진 모아보기</a></figcaption>
+      </figure>
+    {% endif %}
+  </div>
   <footer class="postfoot">
     {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
     <div class="byline"><img width="27" height="27" src="/assets/diary/cat.svg" alt=""> 이동현 {% if page.written %}<span>· {{ page.written | date: '%Y. %m. %d' }} 작성</span>{% endif %}</div>

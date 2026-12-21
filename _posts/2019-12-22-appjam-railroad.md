@@ -5,6 +5,8 @@ description: 다시 시작할 때마다 객차와 적 배치가 달라지는 열
 cover: /assets/diary/railroad.webp
 alt: 노을을 등지고 설원 위 다리를 건너는 증기기관차
 repo: gksmfahd78/railroad-santa-rescue
+award_photo: appjam
+award_caption: 2019년 12월 · 제19회 앱잼 엔터테인먼트 부문 장려상을 받은 Railroad 팀
 tags:
 - 로그라이크
 - Railroad
@@ -79,9 +81,3 @@ fuTrain = Trains[Mathf.Min(Trains.Length - 1, playerTrainIndex + 1)];
 - 봉인 두 곳을 먼저 풀면 전투가 이어집니다. 마지막 적까지 쓰러뜨려야 강화를 고를 수 있습니다.
 
 앱잼 때 붙여 둔 바닥 번호는 지금도 씁니다. 그 번호가 바뀌면 새 객차의 정보를 읽고, 몸이 다 들어오면 입구를 닫고, 전투와 작업이 끝나면 길을 엽니다. 열차 한 칸을 지나는 동안 카메라와 두 문이 각자 움직일 때를 이렇게 나눴습니다.
-
-{% assign snapshot = site.data.awards | where: "id", "appjam" | first %}
-<figure class="award-memory" id="award">
-{% include award-photo.html %}
-<figcaption>2019년 12월 · 제19회 앱잼 엔터테인먼트 부문 장려상을 받은 Railroad 팀<br><a href="/awards/#appjam">수상 사진 모아보기</a></figcaption>
-</figure>
