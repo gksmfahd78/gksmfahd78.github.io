@@ -1,6 +1,6 @@
 - name: AjouLLM CLI
   descr: "Node.js CLI/TUI for using Mindlogic Gateway models from the terminal. It supports chat, project context scanning, planning, and agent-style file edits."
-  demo: https://github.com/gksmfahd78/AjouLLMCLI
+  demo: https://github.com/gksmfahd78/ajoullm-cli
   tags:
     - tag: Node.js
     - tag: CLI
@@ -34,9 +34,9 @@
     - tag: Computer Vision
     - tag: Synthetic Data
 
-- name: AppJam Railroad
+- name: Railroad · 산타 구출 작전
   descr: "Award-winning Unity roguelike train game built during the 19th AppJam entertainment category."
-  demo: https://github.com/gksmfahd78/AppJam_Railroad
+  demo: https://github.com/gksmfahd78/railroad-santa-rescue
   tags:
     - tag: Unity
     - tag: C#

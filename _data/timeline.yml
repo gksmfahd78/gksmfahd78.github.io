@@ -1,5 +1,5 @@
 - title: AjouLLM CLI
-  title-url: https://github.com/gksmfahd78/AjouLLMCLI
+  title-url: https://github.com/gksmfahd78/ajoullm-cli
   date: 2026
   subtitle: Built a Node.js terminal interface for LLM chat, project context, planning, and agent-style file edits.
   tags:
@@ -28,8 +28,8 @@
     - tag: TTS
   timeline-side: right
 
-- title: AppJam Railroad
-  title-url: https://github.com/gksmfahd78/AppJam_Railroad
+- title: Railroad · 산타 구출 작전
+  title-url: https://github.com/gksmfahd78/railroad-santa-rescue
   date: 2019
   subtitle: Built an award-winning Unity roguelike train game during the 19th AppJam.
   tags:
