@@ -1,6 +1,6 @@
-- name: 모두의 길
+- name: 모두의 길 (Our Road)
   repo: ajoupj/OurRoad
-  desc: 경사와 그늘을 고려해 걸을 길을 찾고 저상버스 도착 정보를 확인하는 앱입니다. 버스 위치 보정과 음성 검색을 맡았습니다.
+  desc: 위성데이터와 공공데이터, AI로 이동약자의 조건에 맞는 경로를 찾고 버스 접근·하차 시점과 주변 편의시설을 안내합니다. 지자체에는 보행환경 분석 데이터를 제공합니다.
   stack: React Native · TypeScript
   award: 2026 스페이스 해커톤 대상
 - name: AjouLLM CLI
