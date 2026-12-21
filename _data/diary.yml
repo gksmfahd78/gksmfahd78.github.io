@@ -22,18 +22,19 @@
   stack: React · NestJS · PostgreSQL
 - name: Wasteland Railroad
   repo: gksmfahd78/wasteland-railroad
-  desc: 앱잼에서 만들었던 열차를 다시 설계했습니다. 황야를 달리는 보급열차에서 객차마다 다른 임무를 완수하는 2D 액션 게임입니다.
+  event: NHN NAN 2026 Game × AI 해커톤 예선
+  desc: 보안관이 전투와 시설 복구를 병행하며 마지막 보급열차를 되찾는 게임입니다. 앱잼에서 만든 열차를 Unity 6로 옮기고 AI를 활용해 코드와 픽셀 아트를 다듬었습니다.
   stack: Unity 6 · C#
 - name: Stork Delivery
   repo: gksmfahd78/stork-delivery
-  desc: 발판과 행동 블록을 배치해 황새가 길을 찾도록 돕는 코딩 게임입니다. 황새가 걷거나 점프하는 조건을 구현했습니다.
+  desc: 길과 행동 규칙을 조합해 황새가 아기를 찾도록 돕는 블록 코딩 게임입니다. 저는 발판과 절벽을 감지해 황새가 걷거나 뛰는 동작을 구현했습니다.
   stack: Unity · C#
-  award: 2020 하이톤 대상
+  award: 2020 제6회 하이톤 대상 · 게임 부문 1위
 - name: Railroad
   repo: gksmfahd78/railroad-santa-rescue
-  desc: 폭주하는 열차에서 선물 상자를 열며 산타를 구하는 게임입니다. 플레이할 때마다 달라지는 객차 구성과 적 배치를 맡았습니다.
+  desc: 선물 상자에서 얻은 무기로 적을 물리치고 산타를 구하는 열차 액션 게임입니다. 저는 다시 시작할 때마다 달라지는 객차 구성과 적 배치를 맡았습니다.
   stack: Unity · C#
-  award: 2019 앱잼 장려상
+  award: 2019 제19회 앱잼 장려상 · 엔터테인먼트 부문 3위
 - name: 아미콤 스터디 투자실
   repo: gksmfahd78/amicom-paper-trading
   desc: 가상의 계좌에서 매매 근거를 적고 나중에 투자 일지와 수익률을 함께 돌아보는 스터디용 웹 앱입니다.
@@ -48,7 +49,8 @@
   stack: PHP · JavaScript
 - name: 라떼는 MariaDB
   repo: lattemariadb/android-app
-  desc: 2020 FIDO 해커톤에서 만든 PC 로그인 시연 앱입니다. Android에서 QR 코드를 읽고 지문을 확인하는 과정을 맡았습니다.
+  event: 2020 FIDO 해커톤
+  desc: PC에서 시작한 로그인 요청을 휴대폰으로 확인하는 프로토타입입니다. Android 앱에서 PC 화면의 QR 코드를 읽고 지문 확인 결과를 안내하는 과정을 맡았습니다.
   stack: Android · Java · ZXing
 - name: Doc3D Render
   repo: gksmfahd78/doc3d-render

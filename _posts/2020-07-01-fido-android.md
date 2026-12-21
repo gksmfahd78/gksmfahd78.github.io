@@ -1,11 +1,12 @@
 ---
-title: 지문을 확인하면 PC 로그인도 끝난 걸까?
+title: FIDO 해커톤, PC의 QR 코드에서 휴대폰 지문 확인까지
 kind: 대회 후기
-description: 2020 FIDO 해커톤에서 QR 스캔과 지문 확인을 연결한 시연 앱의 마지막 안내를 돌아봤습니다.
+description: 라떼는 MariaDB 팀이 만든 PC 로그인 시연 앱에서 기기 번호를 입력하던 과정을 QR 스캔으로 바꿨습니다.
 cover: /assets/diary/fido.webp
 alt: QR 코드가 보이는 모니터 옆에서 지문 표시가 뜬 휴대폰을 든 검은 고양이
 repo: lattemariadb/android-app
 tags:
+- 라떼는 MariaDB
 - FIDO 해커톤
 - Android
 - Java
@@ -14,13 +15,21 @@ date_label: 시연 버전 커밋일
 written: '2026-12-21'
 ---
 
+2020년 FIDO 해커톤에서 저희 **라떼는 MariaDB** 팀은 PC에서 시작한 로그인을 휴대폰으로 확인하는 서비스를 기획했습니다. PC에 표시된 기기 번호를 휴대폰에 옮겨 적는 과정을 줄이고, 사용자가 익숙한 휴대폰 지문 센서로 요청을 확인할 수 있게 하는 것이 목표였습니다.
+
+팀은 [PC 로그인 화면](https://github.com/lattemariadb/web-app/blob/master/fido2/index.html), [모바일 화면 시안](https://github.com/lattemariadb/android-prototype), [Android 시연 앱](https://github.com/lattemariadb/android-app)을 만들었습니다. 저는 Android에서 QR 코드를 읽고 그 결과를 지문 확인 화면에 연결했습니다. 시연은 기기에서 지문을 확인하고 결과를 안내하는 단계까지 구현했습니다.
+
+## 두 화면에서 한 번의 요청을 따라가기
+
+PC의 로그인 버튼을 누르면 [웹 페이지](https://github.com/lattemariadb/web-app/blob/master/fido2/send_num_1.jsp#L50-L96)가 영문자와 숫자로 30자 문자열을 만들고 QR 코드로 보여 줍니다. 옆에는 [60초부터 시작하는 타이머](https://github.com/lattemariadb/web-app/blob/master/fido2/send_num_1.jsp#L21-L41)가 있습니다. 시간이 다 되거나 사용자가 다시 요청하면 페이지를 새로 불러와 코드를 다시 만듭니다.
+
+휴대폰으로 그 코드를 읽고 등록한 손가락을 센서에 대면 앱에 두 줄이 뜹니다.
+
 > 지문이 확인되었습니다.
 >
 > 로그인 요청을 보냅니다.
 
-2020년 FIDO 해커톤 때 만든 Android 앱에서 마지막으로 띄운 안내입니다. 첫 줄까지 읽은 사람은 손가락을 떼고, 두 번째 줄을 읽은 사람은 PC를 쳐다볼 겁니다. 그럼 로그인 화면은 언제 바뀔까요?
-
-당시 저희 팀 ‘라떼는 MariaDB’가 만든 화면 시안에는 이 질문에 대한 답이 두 장으로 나뉘어 있습니다. 한 장에서는 휴대폰의 지문 아이콘이 파란색으로 바뀌고, 다음 장에서는 로그인이 끝났다고 알려 줍니다. 제가 맡은 Android 앱이 두 장 사이의 어디까지 갔는지, 당시 커밋 순서로 따라가 봤습니다.
+첫 줄을 읽으면 손가락을 떼고, 두 번째 줄을 읽으면 PC를 쳐다보게 됩니다. 그렇다면 PC 화면은 언제 바뀔까요? 당시 시안과 두 번의 커밋을 따라가 보면 이 두 문장 사이에 어떤 작업이 남았는지 알 수 있습니다.
 
 ## 화면 시안에서 사라진 입력칸
 

@@ -1,18 +1,29 @@
 ---
-title: 화물칸을 되찾는 45초
-kind: 프로젝트
-description: Wasteland Railroad에서 마지막 적을 잡는 순간까지 봉인 하나를 남겨 두면 어떻게 될까요?
+title: NHN 해커톤 예선, 화물칸을 되찾는 45초
+kind: 대회 후기
+description: NAN 2026 예선작 Wasteland Railroad에서 전투와 화물 봉인 해제를 한 칸의 임무로 묶었습니다.
 cover: /assets/diary/cargo.webp
 alt: 황야를 가로지르는 열차에서 자물쇠가 달린 두 상자를 마주한 검은 고양이
 repo: gksmfahd78/wasteland-railroad
 tags:
+- NHN
+- NAN 2026
+- Game × AI 해커톤
 - Wasteland Railroad
 - Unity 6
 - C#
 - 게임 개발
-date_label: 커밋일
+date_label: 예선 과제 커밋일
 written: '2026-12-21'
 ---
+
+**Wasteland Railroad**는 사막 정착지 노을항으로 향하는 마지막 보급열차를 되찾는 1인용 2D 액션 게임입니다. 보안관이 된 플레이어는 열차 맨 뒤에서 출발해 습격자를 상대하고, 고장 난 설비를 수리하고, 보급품을 확보합니다. 객차를 되찾을 때마다 세 가지 강화 중 하나를 골라 마지막에 기다리는 약탈대장과 싸울 준비를 합니다.
+
+이 게임으로 [NHN의 NAN 2026 Game × AI 해커톤](https://nan2026.nhn.com/) 예선에 참가했지만 본선에는 진출하지 못했습니다. 예선 과제를 준비하면서 2019년 앱잼에서 만들었던 열차를 다시 꺼냈습니다. 가장 많이 고민한 건 플레이어가 언제 한 칸을 되찾았다고 볼 수 있느냐는 문제였습니다.
+
+## 산타를 구하던 열차에 보급품을 실은 이유
+
+[앱잼의 Railroad](/posts/appjam-railroad/)에서 선물 상자는 무기와 아이템을 얻는 곳이었습니다. 이번에는 열차가 정착지에 꼭 필요한 보급품을 싣고 있습니다. 적을 모두 쓰러뜨려도 설비가 고장 난 채라면 정착지에 무슨 도움이 될까요? 그래서 [객차마다 다른 임무](https://github.com/gksmfahd78/wasteland-railroad/blob/main/docs/submission/GAME_INTRODUCTION.md#L18-L28)를 넣었습니다. 정비칸에서는 설비를 수리하고 조리칸에서는 전투 식량을 만듭니다.
 
 화물칸에 들어간 지 40초 만에 마지막 적을 쓰러뜨렸다고 해 볼게요. 화물 봉인 두 곳 중 한 곳만 풀어 둔 상태입니다. 반대편까지 뛰어가 두 번째 봉인을 푸는 데 6초가 더 걸렸다면, 신속 확보 보너스를 받을 수 있을까요?
 
@@ -22,7 +33,7 @@ Wasteland Railroad에서 화물칸의 [신속 확보 기준은 45초](https://gi
 
 ## 세 번째 칸에는 무엇을 놓을까
 
-[앱잼에서 만들었던 열차](/posts/appjam-railroad/)를 Unity 6로 옮겨 황야를 달리는 보급열차로 바꿨습니다. 플레이어는 후미에 올라탄 보안관입니다. 승객칸에서 습격자를 처치하고, 화물칸에서 보급품을 확보하고, 그다음 조리칸에서 전투 식량을 만듭니다.
+Unity 6로 옮긴 열차의 앞부분을 따라가 보겠습니다. 출발칸을 떠난 보안관은 승객칸에서 습격자를 처치하고, 세 번째 칸인 화물칸에서 보급품을 확보합니다.
 
 이 순서를 코드에서 찾다 보면 숫자가 조금 헷갈립니다. [객차를 만드는 함수](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MapSpawn.cs#L195-L243)는 세 번째 칸에서 동전을 한 번 던지듯 3번과 8번 중 하나를 뽑습니다. 세 번째 칸인데 왜 8번이 나올까요?
 
@@ -44,6 +55,26 @@ Wasteland Railroad에서 화물칸의 [신속 확보 기준은 45초](https://gi
 | 오른쪽으로 이동해 사용 | 해제 | 해제 | 2/2 |
 
 [화면에 그리는 표식](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/UI/TrainCombatOverlay.cs#L254-L303)도 같은 목록을 읽습니다. 왼쪽 작업이 끝나면 그쪽 표식은 사라집니다. 반대편에 남은 봉인은 멀리서 작은 점으로 보이다가, 가까이 가면 ‘화물 봉인 해제’라는 이름과 사용 키가 차례로 나타납니다.
+
+## Codex로 코드를 분리할 때 버튼 함수를 남겨 둔 이유
+
+[예선 과제의 AI 활용 기록](https://github.com/gksmfahd78/wasteland-railroad/blob/main/docs/submission/AI_TECHNICAL_REPORT.md#L19-L47)에 플레이어 코드를 나눈 과정이 있습니다. 예전에는 입력과 이동, 체력, 무기, 아이템, 화면 표시를 한 파일에서 처리했습니다. Codex로 각 기능을 어디서 호출하는지 추적한 뒤, 이동은 `PlayerMovementController`에, 아이템과 상호작용은 `PlayerInventoryController`에 옮겼습니다.
+
+그런데 Unity 화면의 버튼이 부르는 함수까지 옮겨 버리면 어떨까요? C# 코드가 정상적으로 컴파일돼도 화면에서 버튼을 눌렀을 때 아무 일도 안 일어날 수 있습니다. 기존 버튼에는 호출할 객체와 함수 이름이 이미 연결돼 있기 때문입니다.
+
+그래서 [기존 플레이어 코드](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Player/PlayerController.cs#L252-L262)에 아래 함수를 남겼습니다.
+
+```csharp
+public void PushThePickUpButton()
+{
+    if (inventoryController != null)
+        inventoryController.Interact();
+}
+```
+
+화면은 알고 있던 함수를 그대로 부릅니다. 그다음에 무엇을 주울지, 어떤 봉인을 풀지는 `Interact()`가 결정합니다. 이렇게 분리한 뒤 공개 메서드를 사용하는 곳을 다시 검색하고 Unity용 C# 코드를 컴파일해 빠진 참조가 있는지 확인했습니다.
+
+그림에도 AI를 활용했습니다. 열차 내부와 주방 설비, 캐릭터 동작의 [픽셀 아트 원본](https://github.com/gksmfahd78/wasteland-railroad/blob/main/docs/submission/AI_TECHNICAL_REPORT.md#L79-L100)을 생성하고, 게임에서 쓸 조각으로 나눠 기준점과 투명도, 애니메이션을 조정했습니다. 같은 캐릭터도 프레임마다 발밑 기준점이 다르면 제자리에서 위아래로 튀어 보일 수 있습니다. 이런 부분은 Unity의 실제 게임 화면에서 확인했습니다.
 
 ## 상자 위에 아이템까지 떨어졌다면
 

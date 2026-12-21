@@ -14,7 +14,7 @@ description: 이동현이 팀과 함께 만든 수상작부터 게임, 웹 앱, 
         <span class="stack">{{ project.stack | escape }}</span>
       </div>
       <div>
-        {% if project.award %}<strong>{{ project.award }}</strong>{% endif %}
+        {% if project.award %}<strong>{{ project.award | escape }}</strong>{% elsif project.event %}<strong>{{ project.event | escape }}</strong>{% endif %}
         <p>{{ project.desc | escape }}</p>
         <div class="worklinks"><a href="https://github.com/{{ project.repo }}">{% if project.release %}설치 파일{% else %}GitHub{% endif %} <svg aria-hidden="true"><use href="#out"></use></svg></a>
         {% for post in site.posts %}{% if post.repo == project.repo %}<a href="{{ post.url }}">{% if post.kind == "프로젝트" %}개발기{% else %}{{ post.kind }}{% endif %} 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}{% endfor %}</div>
