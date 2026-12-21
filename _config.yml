@@ -1,70 +1,27 @@
-### VALUES YOU SHOULD CHANGE ###
-
-title: Lee Dong Hyun
-description: AI, computer vision, and software engineering portfolio
-url: "https://gksmfahd78.github.io/"
+title: 동현의 개발일지
+author: 이동현
+description: 이동현의 게임과 앱 개발 블로그. 대회에 참여하고 프로젝트를 만들면서 마주친 문제와 해결 과정을 씁니다.
+url: "https://gksmfahd78.github.io"
 baseurl: ""
-
-# LANDING PAGE
-username: Lee Dong Hyun
-typing_text: AI & Computer Vision Engineer
-email: admin@leedonghyun.kr
+lang: ko
+timezone: Asia/Seoul
 github_username: gksmfahd78
-codepen_username:
-dev_username:
-linkedin_username:
-twitter_username:
-
-# ABOUT ME SECTION
-show_aboutme_card: true
-about_me_title: About Me
-about_me_description: I build practical software across AI, computer vision, LLM developer tools, and full-stack web products. My recent work includes terminal-based LLM tooling, OCR-backed game utilities, Discord bot tooling, synthetic document rendering experiments, and Unity/C# game projects.
-
-# SKILLS SECTION
-show_skills_card: true
-skills_title: Skills
-
-# TIMELINE SECTION
-show_timeline_card: true
-timeline_title: Project Timeline
-cv_download_link:
-
-# PROJECTS SECTION
-show_projects_card: true
-show_projects: true
-projects_title: Selected Projects
-show_os_projects: true
-os_projects_title: GitHub Projects
-
-# CONTACT SECTION
-show_contact_card: true
-contact_title: Contact
-contact_description: I am interested in AI tools, computer vision workflows, and practical software products. The fastest way to explore my work is through the selected projects and GitHub links on this page.
-
-# GITHUB-METADATA
 repository: gksmfahd78/gksmfahd78.github.io
-projects:
-  sort_by: pushed
-  exclude:
-    archived: true
-    forks: true
-    projects:
-      - gksmfahd78
-
-google-analytics:
-  id: ""
-
-### END OF VALUES YOU SHOULD CHANGE ###
-
-plugins:
-  - "jekyll-github-metadata"
-
-exclude:
-  [
-    "_assets",
-    "Gemfile",
-    "Gemfile.lock",
-    "gulpfile.js",
-    "node_modules",
-    "package.json",
-  ]
+email: admin@leedonghyun.kr
+portfolio: https://leedonghyun.kr
+permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      nav: posts
+      kind: 개발 노트
+      cover: /assets/diary/ajoucli.webp
+      alt: ""
+exclude: [README.md, Gemfile, Gemfile.lock, gulpfile.js, package.json, yarn.lock, node_modules, docs, vendor, assets/css, assets/js, assets/img, assets/favicon, assets/particles.json]

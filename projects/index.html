@@ -1,0 +1,26 @@
+---
+layout: default
+title: 프로젝트
+nav: projects
+description: 이동현이 팀과 함께 만든 수상작부터 게임, 웹 앱, 개발 도구까지. 프로젝트별 코드와 개발 기록을 모았습니다.
+---
+<section class="shelf projects">
+  <h1>프로젝트 <small>{{ site.data.diary | size }}</small></h1>
+  <div class="worklist">
+  {% for project in site.data.diary %}
+    <article class="work">
+      <div>
+        <h2><a href="https://github.com/{{ project.repo }}">{{ project.name | escape }} <svg aria-hidden="true"><use href="#out"></use></svg></a></h2>
+        <span class="stack">{{ project.stack | escape }}</span>
+      </div>
+      <div>
+        {% if project.award %}<strong>{{ project.award }}</strong>{% endif %}
+        <p>{{ project.desc | escape }}</p>
+        <div class="worklinks"><a href="https://github.com/{{ project.repo }}">{% if project.release %}설치 파일{% else %}GitHub{% endif %} <svg aria-hidden="true"><use href="#out"></use></svg></a>
+        {% for post in site.posts %}{% if post.repo == project.repo %}<a href="{{ post.url }}">{{ post.kind }} 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}{% endfor %}</div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  <a class="more" href="https://github.com/gksmfahd78?tab=repositories">전체 저장소 <svg aria-hidden="true"><use href="#out"></use></svg></a>
+</section>

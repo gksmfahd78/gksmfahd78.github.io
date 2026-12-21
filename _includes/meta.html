@@ -1,0 +1,1 @@
+<div class="meta"><span class="kind" data-kind="{{ post.kind | escape }}">{{ post.kind | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% if page.layout == 'post' and post.written %}{% if post.kind == '대회 후기' %}대회일 {% else %}개발일 {% endif %}{% endif %}{{ post.date | date: "%Y. %m. %d" }}</time></div>

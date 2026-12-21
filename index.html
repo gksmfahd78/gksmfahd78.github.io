@@ -1,3 +1,22 @@
 ---
 layout: default
+nav: home
 ---
+{% assign post = site.posts.first %}
+{% if post %}
+<article class="lead">
+  <a class="leadlink" href="{{ post.url }}">
+    <div class="cover"><img fetchpriority="high" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}" width="1672" height="941"></div>
+    <div class="intro">
+      {% include meta.html %}
+      <h1>{{ post.title | escape }}</h1>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 135 | escape }}</p>
+      <span class="more">글 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></span>
+    </div>
+  </a>
+</article>
+{% endif %}
+<section class="recent" aria-label="최근 글">
+  <div class="rowhead"><h2>최근 글</h2><a class="more" href="/posts/">모든 글 보기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
+  <div class="grid">{% for post in site.posts offset:1 limit:3 %}{% include card.html %}{% endfor %}</div>
+</section>

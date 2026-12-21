@@ -1,0 +1,14 @@
+---
+layout: default
+title: 모든 글
+nav: posts
+---
+<section class="shelf">
+  <h1>모든 글 <small>{{ site.posts | size }}</small></h1>
+  <div class="filters" aria-label="글 분류" role="group">
+    <button aria-pressed="true" data-filter="">전체</button>
+    {% assign kinds = site.posts | map: 'kind' | uniq %}
+    {% for kind in kinds %}<button data-filter="{{ kind | escape }}" aria-pressed="false">{{ kind | escape }}</button>{% endfor %}
+  </div>
+  <div class="grid" id="posts">{% for post in site.posts %}{% include card.html %}{% endfor %}</div>
+</section>

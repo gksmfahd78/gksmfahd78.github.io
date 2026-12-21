@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<div class="track" aria-hidden="true"></div>
+<article class="entry">
+  <header class="posthead">
+    {% assign post = page %}{% include meta.html %}
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description | escape }}</p>
+  </header>
+  <img class="landscape" src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}" width="1672" height="941">
+  <div class="text">{{ content }}</div>
+  <footer class="postfoot">
+    {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
+    <div class="byline"><img width="27" height="27" src="/assets/diary/cat.svg" alt=""> 이동현 {% if page.written %}<span>· {{ page.written | date: '%Y. %m. %d' }} 작성</span>{% endif %}</div>
+    <div class="postlinks">
+      {% if page.repo %}<a class="more" href="https://github.com/{{ page.repo | escape }}">GitHub에서 보기 <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}
+      <button class="more" id="copy-link"><svg aria-hidden="true"><use href="#link"></use></svg><span role="status">링크 복사</span></button>
+    </div>
+    <div class="nextrow">
+      {% if page.previous %}<a href="{{ page.previous.url }}"><small>이전 글</small>{{ page.previous.title | escape }}</a>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url }}"><small>다음 글</small>{{ page.next.title | escape }}</a>{% endif %}
+    </div>
+    <a class="back" href="/posts/">모든 글 보기</a>
+  </footer>
+</article>
+<button id="to-top" aria-label="맨 위로" class="iconbtn" hidden><svg aria-hidden="true"><use href="#up"></use></svg></button>

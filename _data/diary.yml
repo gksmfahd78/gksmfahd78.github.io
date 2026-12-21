@@ -1,0 +1,44 @@
+- name: 모두의 길
+  repo: ajoupj/OurRoad
+  desc: 경사와 그늘을 고려해 걸을 길을 찾고 저상버스 도착 정보를 확인하는 앱입니다. 버스 위치 보정과 음성 검색을 맡았습니다.
+  stack: React Native · TypeScript
+  award: 2026 스페이스 해커톤 대상
+- name: AjouLLM CLI
+  repo: gksmfahd78/ajoullm-cli
+  desc: 터미널에서 필요한 파일을 찾고, LLM과 함께 수정할 내용을 검토하는 명령줄 도구입니다.
+  stack: Node.js · JavaScript
+- name: Once Human 메메틱 기록장
+  repo: gksmfahd78/oncehuman-memeticnote
+  desc: 팀원들이 올린 스크린샷에서 게임 속 특성을 읽어 캐릭터별로 검색할 수 있는 기록장입니다.
+  stack: React · Express · Tesseract.js
+- name: 요굴스튜디오
+  repo: gksmfahd78/yogul-studio-releases
+  desc: 게임 화면을 방송하고 녹화한 뒤, 내 PC에서 영상과 음성을 분석해 클립을 만드는 Windows 앱입니다.
+  stack: Windows · Qwen3-VL · Whisper
+  release: true
+- name: Wasteland Railroad
+  repo: gksmfahd78/wasteland-railroad
+  desc: 앱잼에서 만들었던 열차를 다시 설계했습니다. 황야를 달리는 보급열차에서 객차마다 다른 임무를 완수하는 2D 액션 게임입니다.
+  stack: Unity 6 · C#
+- name: Stork Delivery
+  repo: gksmfahd78/stork-delivery
+  desc: 발판과 행동 블록을 배치해 황새가 길을 찾도록 돕는 코딩 게임입니다. 황새가 걷거나 점프하는 조건을 구현했습니다.
+  stack: Unity · C#
+  award: 2020 하이톤 대상
+- name: Railroad
+  repo: gksmfahd78/railroad-santa-rescue
+  desc: 폭주하는 열차에서 선물 상자를 열며 산타를 구하는 게임입니다. 플레이할 때마다 달라지는 객차 구성과 적 배치를 맡았습니다.
+  stack: Unity · C#
+  award: 2019 앱잼 장려상
+- name: 아미콤 스터디 투자실
+  repo: gksmfahd78/amicom-paper-trading
+  desc: 가상의 계좌에서 매매 근거를 적고 나중에 투자 일지와 수익률을 함께 돌아보는 스터디용 웹 앱입니다.
+  stack: TypeScript · React
+- name: Discord TTS
+  repo: gksmfahd78/discord-tts
+  desc: Discord 봇에서 문장을 음성으로 바꾸고 채널에 재생하는 과정을 묶은 파이썬 라이브러리입니다.
+  stack: Python · FFmpeg
+- name: Doc3D Render
+  repo: gksmfahd78/doc3d-render
+  desc: 구겨진 종이와 좌표 데이터를 함께 만드는 Doc3D 렌더러를 가져와 Blender의 객체 선택 코드를 수정했습니다.
+  stack: Python · Blender
