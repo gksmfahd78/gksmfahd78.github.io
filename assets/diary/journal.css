@@ -128,6 +128,41 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .text blockquote p:last-child{margin-bottom:0}
 .awards{list-style:none;padding-left:0}
 .awards li{margin:0 0 20px}
+.award-photo{display:block;position:relative;cursor:zoom-in;border-radius:14px}
+.award-photo img,.text .award-photo img{width:100%;height:auto;max-height:none;margin:0;border-radius:inherit}
+.award-photo svg{position:absolute;right:12px;bottom:12px;width:32px;height:32px;padding:6px;color:white;background:#101b27a6;border-radius:50%;transition:background .2s}
+.award-photo:hover svg,.award-photo:focus-visible svg{background:#101b27e6}
+.award-memory{max-width:620px;margin:46px auto 0}
+.award-memory:has([data-award-photo=appjam]){max-width:490px}
+.award-memory figcaption{margin-top:13px;text-align:center;font-size:15px;color:var(--muted);line-height:1.7}
+.awards .award-photo{margin-top:18px}
+.album{max-width:1040px}
+.album-head,.album-jump{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.album-head{justify-content:space-between;margin-bottom:30px}
+.album-head h1{font-size:clamp(31px,4.3vw,52px);letter-spacing:-.055em}
+.album-jump a,.album .more{font-weight:640;color:var(--green);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.album section{border-top:1px solid var(--border);padding:32px 0 54px}
+.album section header{font-size:15px;color:var(--muted)}
+.album section header span{font-weight:620;letter-spacing:.025em}
+.album h2{font-size:clamp(24px,3vw,34px);margin:5px 0;color:var(--ink)}
+.album em{color:var(--green);font-style:normal}
+.album h3{font-size:23px;color:var(--ink)}
+.album-pair{display:grid;grid-template-columns:57% 39%;gap:4%;align-items:start;margin-top:22px}
+.album #appjam .album-pair{grid-template-columns:45% 51%}
+.album-pair>div{padding-top:6px}
+.album-pair p{font-size:17px;line-height:1.75;color:var(--text);margin:10px 0 16px}
+#photo-viewer{width:fit-content;max-width:96vw;max-height:94vh;max-height:94dvh;background:transparent;position:fixed;inset:0;margin:auto;overflow:hidden;border:0;border-radius:12px}
+#photo-viewer::backdrop{background:#090f18d9}
+#photo-viewer img{max-width:96vw;max-height:94vh;max-height:94dvh;cursor:zoom-out}
+#photo-viewer button{position:absolute;top:10px;right:10px;display:grid;place-items:center;border-radius:50%;color:#fff;background:#101b27cf;width:40px;height:40px}
+#photo-viewer button:focus-visible{outline-color:white;outline-offset:2px}
+@media(max-width:730px){
+  .album-pair,.album #appjam .album-pair{grid-template-columns:1fr;gap:16px}
+  .album h3{font-size:20px}
+  .album section{padding:24px 0 34px}
+  .album-head{margin-bottom:24px}
+  .album-jump{gap:16px}
+}
 .postfoot{margin-top:48px}
 .tags{flex-wrap:wrap;gap:5px 14px;color:var(--green);font-size:14px;font-weight:620}
 .byline{font-weight:650;gap:9px;margin-top:22px}
@@ -185,7 +220,7 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 @media(max-width:665px){
   .bar{flex-wrap:wrap;justify-content:space-between;padding-top:11px}
   .brand{height:43px;font-size:21px}
-  nav{order:3;width:100%;height:48px;margin:6px 0 0;gap:28px}
+  nav{order:3;width:100%;height:48px;margin:6px 0 0;gap:clamp(8px,5vw,28px)}
   .actions{margin-left:0}
   .actions::before{display:none}
   .actions button{width:37px}
@@ -222,7 +257,8 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
   #to-top{bottom:14px;right:12px}
 }
 @media(max-width:360px){
-  nav{gap:21px}
+  nav{gap:8px;justify-content:space-between}
+  nav a{font-size:14px}
   .filters button{font-size:13px;padding:7px 9px}
   .foot{flex-direction:column;align-items:flex-start}
 }

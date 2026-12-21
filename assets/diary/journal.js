@@ -49,9 +49,36 @@
   panel.onclick = e => { if (e.target === panel) panel.close(); };
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault(); if(panel.open) panel.close(); else open();
+      e.preventDefault();
+      if (panel.open) panel.close();
+      else {
+        $('#photo-viewer[open]')?.close();
+        open();
+      }
     }
   });
+
+  // Preserve ordinary image links when dialog support is unavailable.
+  const photos = document.querySelectorAll('[data-award-photo]');
+  if (photos.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+    const viewer = document.createElement('dialog');
+    viewer.id = 'photo-viewer';
+    viewer.setAttribute('aria-label', '수상 사진 크게 보기');
+    viewer.innerHTML = '<img alt=""><button type="button" aria-label="사진 닫기"><svg aria-hidden="true"><use href="#close"></use></svg></button>';
+    document.body.append(viewer);
+    const image = viewer.querySelector('img');
+    viewer.addEventListener('click', () => viewer.close());
+    for (const link of photos) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        image.alt = link.querySelector('img').alt;
+        image.src = link.href;
+        viewer.showModal();
+      });
+    }
+  }
 
   const filters = [...document.querySelectorAll('[data-filter]')];
   if (filters.length) {

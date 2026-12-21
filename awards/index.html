@@ -1,0 +1,35 @@
+---
+layout: default
+title: 해커톤 수상 사진
+nav: awards
+description: 스페이스 해커톤, 제19회 앱잼, 단국대학교 소확행 해커톤에서 팀원들과 함께 찍은 사진과 개발 기록입니다.
+cover: /assets/diary/award-space.webp
+---
+<article class="shelf album">
+  <header class="album-head">
+    <h1>해커톤 수상 사진</h1>
+    <div class="album-jump" role="navigation" aria-label="대회별 사진">
+      <a href="#space">스페이스 해커톤</a>
+      <a href="#appjam">앱잼</a>
+      <a href="#dankook">소확행</a>
+    </div>
+  </header>
+  {% for snapshot in site.data.awards %}
+  <section id="{{ snapshot.id }}" aria-labelledby="event-{{ snapshot.id }}">
+    <header>
+      <span>{{ snapshot.date_label }}</span>
+      <h2 id="event-{{ snapshot.id }}">{{ snapshot.title | escape }} <em>{{ snapshot.award }}</em></h2>
+      <p>{{ snapshot.category | escape }}</p>
+    </header>
+    <div class="album-pair">
+      {% include award-photo.html %}
+      <div>
+        <h3>{{ snapshot.subject | escape }}</h3>
+        <p>{{ snapshot.body | escape }}</p>
+        {% if snapshot.article %}<a class="more" href="{{ snapshot.article }}" aria-label="{{ snapshot.subject | escape }} 개발기 읽기">개발기 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+  <a class="more" href="/about/#awards">전체 수상 기록 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+</article>
