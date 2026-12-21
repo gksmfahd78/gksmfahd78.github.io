@@ -122,7 +122,70 @@
     refresh();
   }
 
+  // Single-route costs from the two branches in offline-walking-profiles.test.tsx.
+  // The optional steps illustrate a separate mandatory constraint.
+  function walkDemo(box) {
+    const routes = [
+      { label: '직선길', length: 160, green: .10, shade: .10 },
+      { label: '우회로', length: 168.2, green: .75, shade: .80 }
+    ];
+    box.innerHTML = `
+      <div class="lab-caption">모두의 길 · 보행 경로 탐색</div>
+      <div class="lab-title">정류장까지 어느 길로 갈까요?</div>
+      <div class="buttons" role="group" aria-label="경로 선택 기준">
+        <button type="button" value="distance">거리만</button>
+        <button type="button" value="green">녹지 선호</button>
+        <button type="button" value="shade">그늘 선호</button>
+      </div>
+      <svg viewBox="0 0 344 165" role="img" aria-label="같은 출발지에서 정류장까지 이어지는 직선길과 우회로">
+        <path class="walk-line" d="M34 100H310"/>
+        <path class="walk-line" d="M34 100L172 49L310 100"/>
+        <g text-anchor="middle">
+          <text class="walk-label" x="172" y="124">직선길 · 160 m</text>
+          <text class="walk-label" x="172" y="30">우회로 · 168.2 m</text>
+          <text x="34" y="145">출발</text><text x="310" y="145">정류장</text>
+        </g>
+        <g class="walk-end"><circle cx="34" cy="100" r="7"/><circle cx="310" cy="100" r="7"/></g>
+        <g class="walk-steps"><rect x="156" y="36" width="32" height="27" rx="6"/><path d="M163 56h6v-6h6v-6h6"/></g>
+      </svg>
+      <label class="walk-rule"><input type="checkbox">우회로에 계단 추가</label>
+      <div class="walk-choices">
+        ${routes.map(r => `<div><strong>${r.label}</strong><span>녹지 ${r.green*100}% · 그늘 ${r.shade*100}%</span><b></b></div>`).join('')}
+      </div>
+      <div class="lab-note" role="status"></div>
+      <small>계단 회피를 켠 가상 보행망입니다. 테스트의 두 경로를 단순화해 구간 비용만 비교합니다.</small>`;
+    const buttons = [...box.querySelectorAll('button')];
+    const stairs = box.querySelector('input');
+    const choices = box.querySelectorAll('.walk-choices > div');
+    const lines = box.querySelectorAll('.walk-line');
+    const labels = box.querySelectorAll('.walk-label');
+    const weights = { green: .65, shade: .9 };
+    let mode = 'green';
+    function refresh() {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === mode)));
+      box.classList.toggle('with-steps', stairs.checked);
+      const costs = routes.map((r,i) => {
+        if (i === 1 && stairs.checked) return Infinity;
+        return mode === 'distance' ? r.length : r.length * (1 + weights[mode] * (1 - r[mode]));
+      });
+      const winner = costs[1] < costs[0] ? 1 : 0;
+      routes.forEach((r,i) => {
+        for (const element of [choices[i],lines[i],labels[i]]) element.classList.toggle('chosen',winner === i);
+        choices[i].querySelector('b').textContent = Number.isFinite(costs[i]) ? '비용 ' + costs[i].toFixed(2) : '계단으로 제외';
+      });
+      const reason = stairs.checked ? '계단이 있는 구간은 비용을 비교하기 전에 제외합니다.'
+        : mode === 'distance' ? '같은 정류장까지 8.2m 덜 걷습니다.'
+        : mode === 'green' ? '8.2m 더 걷지만 길 주변 녹지 비율이 10%에서 75%로 높아집니다.'
+        : '8.2m 더 걷지만 그늘 비율이 10%에서 80%로 높아집니다.';
+      box.querySelector('.lab-note').textContent = routes[winner].label + ' 선택 · ' + reason;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => { mode = button.value; refresh(); }));
+    stairs.addEventListener('change', refresh);
+    refresh();
+  }
+
   for (const box of document.querySelectorAll('.text [data-lab]')) {
+    if (box.dataset.lab==='walk') walkDemo(box);
     if (box.dataset.lab==='bus') busDemo(box);
     if (box.dataset.lab==='memetic') memeticDemo(box);
   }

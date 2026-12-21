@@ -1,7 +1,7 @@
 - name: 모두의 길 (Our Road)
   repo: ajoupj/OurRoad
-  desc: 위성데이터와 공공데이터, AI로 이동약자의 조건에 맞는 경로를 찾고 버스 접근·하차 시점과 주변 편의시설을 안내합니다. 지자체에는 보행환경 분석 데이터를 제공합니다.
-  stack: React Native · TypeScript
+  desc: 위성데이터와 공공데이터, AI로 이동약자의 조건에 맞는 경로를 찾고 버스 접근·하차 시점과 주변 편의시설을 안내합니다. 저는 토지피복 모델과 경로 탐색 모델을 만들고 진주 버스 위치 보정과 음성 검색을 개선했습니다.
+  stack: Python · C++ · TypeScript · React Native
   award: 2026 스페이스 해커톤 대상
 - name: AjouLLM CLI
   repo: gksmfahd78/ajoullm-cli
