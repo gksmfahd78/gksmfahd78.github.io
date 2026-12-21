@@ -16,6 +16,10 @@
   desc: 게임 화면을 방송하고 녹화한 뒤, 내 PC에서 영상과 음성을 분석해 클립을 만드는 Windows 앱입니다.
   stack: Windows · Qwen3-VL · Whisper
   release: true
+- name: Wayo
+  repo: gksmfahd78/wayo-travel-planner
+  desc: 여행 일정을 저장하고 공항에서 숙소까지의 동선을 살펴보는 웹 프로토타입입니다. 공항 대기 시간은 예시 데이터로 보여 줍니다.
+  stack: React · NestJS · PostgreSQL
 - name: Wasteland Railroad
   repo: gksmfahd78/wasteland-railroad
   desc: 앱잼에서 만들었던 열차를 다시 설계했습니다. 황야를 달리는 보급열차에서 객차마다 다른 임무를 완수하는 2D 액션 게임입니다.
@@ -38,6 +42,14 @@
   repo: gksmfahd78/discord-tts
   desc: Discord 봇에서 문장을 음성으로 바꾸고 채널에 재생하는 과정을 묶은 파이썬 라이브러리입니다.
   stack: Python · FFmpeg
+- name: PUBG 지도 리플레이
+  repo: gksmfahd78/pubg-map-replay
+  desc: 배틀그라운드의 경기 기록을 시간순으로 재생하며 팀원 위치와 자기장, 보급품이 떨어진 곳을 한 지도에서 살펴봅니다.
+  stack: PHP · JavaScript
+- name: 라떼는 MariaDB
+  repo: lattemariadb/android-app
+  desc: 2020 FIDO 해커톤에서 만든 PC 로그인 시연 앱입니다. Android에서 QR 코드를 읽고 지문을 확인하는 과정을 맡았습니다.
+  stack: Android · Java · ZXing
 - name: Doc3D Render
   repo: gksmfahd78/doc3d-render
   desc: 구겨진 종이와 좌표 데이터를 함께 만드는 Doc3D 렌더러를 가져와 Blender의 객체 선택 코드를 수정했습니다.
