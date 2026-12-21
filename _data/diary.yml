@@ -47,6 +47,14 @@
   repo: gksmfahd78/pubg-map-replay
   desc: 배틀그라운드의 경기 기록을 시간순으로 재생하며 팀원 위치와 자기장, 보급품이 떨어진 곳을 한 지도에서 살펴봅니다.
   stack: PHP · JavaScript
+- name: PUBG Total
+  repo: gksmfahd78/pubg-stats-ocr
+  desc: 배틀그라운드 화면에서 닉네임을 읽어 일반전과 경쟁전 전적을 조회하는 Windows 프로그램입니다. 2021년 실험 코드를 보관하고 있습니다.
+  stack: C# · Windows Forms · OpenCvSharp · Tesseract
+- name: 딥러닝 실습
+  repo: gksmfahd78/deep-learning-study
+  desc: 퍼셉트론과 신경망을 직접 구현하며 학습 과정을 살펴봤습니다. XOR 문제를 다시 풀며 한 바퀴 동안 바뀌는 가중치와 오차를 추적했습니다.
+  stack: Python · NumPy
 - name: 라떼는 MariaDB
   repo: lattemariadb/android-app
   event: 2020 FIDO 해커톤

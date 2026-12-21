@@ -58,6 +58,20 @@
 .walk-choices>div.chosen{background:var(--mint);color:var(--green)}
 .walk-choices span{display:block;font-size:13.5px;line-height:1.45;margin:3px 0;color:var(--text)}
 .walk-choices b{font-size:15px}
+.reading-list{padding:23px 0;margin:0 0 28px;border-block:1px solid var(--border)}
+.reading-list h2{font-size:18px;margin-bottom:12px}
+.reading-list ol{margin:0;padding-left:1.9em;list-style:decimal-leading-zero;color:var(--text);font-size:15px}
+.reading-list li{padding:5px 0 5px 5px}
+.reading-list li::marker{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.reading-list strong{color:var(--green)}
+.reading-list a:hover{text-decoration:underline}
+.text .reading-demo:not(:empty){background:var(--mint);font-variant-numeric:tabular-nums}
+.reading-demo .lab-caption{font-size:15px;margin-bottom:13px}
+.reading-demo .lab-note{white-space:pre-line;overflow-wrap:anywhere;font-weight:610}
+.reading-demo .clockline output{min-width:3em;text-align:right}
+.reading-demo .clockline input{min-width:0;width:100%}
+.reading-demo input[type=text]{display:block;width:100%;margin:8px 0 12px;padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:var(--paper);font-size:16px}
+.reading-demo .scale{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:7px}
 @media(max-width:440px){
   .walk-choices{grid-template-columns:1fr;gap:7px}
   .walk-choices>div{padding:9px 12px;display:grid;grid-template-columns:1fr auto}

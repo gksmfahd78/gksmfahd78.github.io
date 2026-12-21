@@ -24,6 +24,17 @@ layout: default
     {% endif %}
   </div>
   <footer class="postfoot">
+    {% if page.series %}
+      {% assign series_posts = site.posts | where: "series", page.series %}
+      <aside class="reading-list" aria-label="{{ page.series | escape }}">
+        <h2>{{ page.series | escape }} · {{ series_posts | size }}편</h2>
+        <ol>
+          {% for part in series_posts %}
+          <li>{% if part.url == page.url %}<strong aria-current="page">{{ part.title | escape }}</strong>{% else %}<a href="{{ part.url }}">{{ part.title | escape }}</a>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </aside>
+    {% endif %}
     {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
     <div class="byline"><img width="27" height="27" src="/assets/diary/cat.svg" alt=""> 이동현 {% if page.written %}<span>· {{ page.written | date: '%Y. %m. %d' }} 작성</span>{% endif %}</div>
     <div class="postlinks">

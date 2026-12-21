@@ -95,7 +95,7 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .stack{font-size:14px;color:var(--muted)}
 .work strong{display:inline-block;color:var(--green);font-weight:680;font-size:14px;margin-bottom:5px}
 .work p{color:var(--text);line-height:1.65}
-.worklinks{gap:19px;font-size:14px;font-weight:620;margin-top:12px}
+.worklinks{gap:9px 19px;flex-wrap:wrap;font-size:14px;font-weight:620;margin-top:12px}
 .worklinks a{display:flex;gap:5px;align-items:center}
 .worklinks a+a{color:var(--green)}
 .lost{text-align:center;padding-top:7vh}

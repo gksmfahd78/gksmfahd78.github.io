@@ -184,7 +184,123 @@
     refresh();
   }
 
+  // A continuous timeline for two timer writes, ignoring a one-frame delay.
+  function timerDemo(box) {
+    box.innerHTML = `
+      <div class="lab-caption">속도와 자세 비교 · 프레임 차이를 생략한 예시</div>
+      <label class="clockline">달리기 시작 후
+        <input type="range" min="0" max="36" value="11" aria-label="달리기 시작 후 경과 시간">
+        <output></output>
+      </label>
+      <div class="scale"><span>0초</span><span>대기 시작 0.4초</span><span>종료 3.4초</span></div>
+      <div class="lab-note" role="status"></div>`;
+    const time = box.querySelector('input');
+    function refresh() {
+      const n = Number(time.value);
+      const pose = n < 4 ? '달리기' : n < 34 ? '대기' : '걷기';
+      const speed = n < 4 ? '달리기' : n < 10 ? '정지' : '걷기';
+      const current = (n / 10).toFixed(1) + '초';
+      time.setAttribute('aria-valuetext', current);
+      box.querySelector('output').textContent = current;
+      const detail = n < 4 ? '달리기가 시작됐습니다.'
+        : n < 10 ? '지금은 두 타이머가 모두 줄어듭니다.'
+        : n < 34 ? '대기가 ' + ((34 - n) / 10).toFixed(1) + '초 남았지만 달리기 종료 함수가 속도를 바꿨습니다.'
+        : '대기까지 끝나 속도와 자세가 모두 걷기로 돌아왔습니다.';
+      box.querySelector('.lab-note').textContent = '다음 속도 · ' + speed + '　/　자세 · ' + pose + '\n' + detail;
+    }
+    time.addEventListener('input', refresh);
+    refresh();
+  }
+
+  function namesDemo(box) {
+    box.innerHTML = `
+      <div class="lab-caption">화면에 추가한 기록 · 모든 조회가 성공한 경우</div>
+      <label>인식 결과를 A, B, C로 입력해 보세요.
+        <input type="text" maxlength="12" value="ABC" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="buttons" role="group" aria-label="예시 입력">
+        <button type="button">AAA</button><button type="button">ABC</button><button type="button">AABAC</button>
+      </div>
+      <div class="lab-note" role="status"></div>`;
+    const input = box.querySelector('input');
+    function refresh() {
+      const names = input.value.toUpperCase().replace(/[^ABC]/g, '');
+      if (input.value !== names) input.value = names;
+      let kept = '', displayed = '';
+      for (const c of names) {
+        if (kept.includes(c)) continue;
+        kept += c;
+        displayed += kept;
+      }
+      box.querySelector('.lab-note').textContent =
+        'ID 조회 ' + names.length + '번 · 서로 다른 이름 ' + kept.length + '개 · 표시 ' + displayed.length + '묶음' +
+        '\n지금 코드　' + (displayed || '—') + '\n새 전적만 추가　' + (kept || '—');
+    }
+    input.addEventListener('input', refresh);
+    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      input.value = b.textContent;
+      refresh();
+    }));
+    refresh();
+  }
+
+  function compareDemo(box, title, modes, describe) {
+    box.innerHTML = `
+      <div class="lab-caption"></div>
+      <div class="buttons" role="group"></div>
+      <div class="lab-note" role="status"></div>`;
+    box.querySelector('.lab-caption').textContent = title;
+    const group = box.querySelector('.buttons');
+    group.setAttribute('aria-label', title);
+    function select(mode) {
+      for (const button of group.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      }
+      box.querySelector('.lab-note').textContent = describe(mode);
+    }
+    for (const [mode, label] of Object.entries(modes)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.mode = mode;
+      button.textContent = label;
+      button.addEventListener('click', () => select(mode));
+      group.append(button);
+    }
+    select(group.firstElementChild.dataset.mode);
+  }
+
+  function xorTrace(mode) {
+    const weights = [-0.15263, -0.01705, 0.09207];
+    const targets = [0, 1, 1, 0];
+    const predictions = [[0,0,1],[0,1,1],[1,0,1],[1,1,1]].map((x,i) => {
+      const prediction = Number(x.reduce((sum, v, j) => sum + v * weights[j], 0) > 0);
+      if (mode === 'online') {
+        x.forEach((v, j) => { weights[j] -= 0.1 * v * (prediction - targets[i]); });
+      }
+      return prediction;
+    });
+    const correct = predictions.filter((v,i) => v === targets[i]).length;
+    const bias = mode === 'online' ? '첫 문제 뒤 편향이 약 −0.0079로 내려갑니다.' : '편향이 약 +0.0921로 유지됩니다.';
+    return '예측 ' + predictions.join('　') + '　·　' + correct + '개 정답\n' + bias;
+  }
+
+  function reviewTrace(mode) {
+    let latest = false, remembered = false;
+    for (const response of mode === 'late' ? [true, false] : [false, true]) {
+      latest = response;
+      remembered = remembered || response;
+    }
+    return '도착한 답을 그대로 쓰면　' + (latest ? '안내 숨김' : '안내 다시 표시') +
+      '\n완료 상태를 기억하면　' + (remembered ? '안내 숨김' : '안내 표시');
+  }
+
   for (const box of document.querySelectorAll('.text [data-lab]')) {
+    if (box.dataset.lab==='timers') timerDemo(box);
+    if (box.dataset.lab==='names') namesDemo(box);
+    if (box.dataset.lab==='xor') compareDemo(box, '20번째 바퀴 · 정답 0 1 1 0',
+      { online: '한 문제씩 갱신', fixed: '가중치 고정' }, xorTrace);
+    if (box.dataset.lab==='reviews') compareDemo(box, '거래 하나의 후기 조회 · A는 작성 전, B는 작성 후',
+      { late: 'B 다음에 A 도착', normal: 'A 다음에 B 도착' }, reviewTrace);
     if (box.dataset.lab==='walk') walkDemo(box);
     if (box.dataset.lab==='bus') busDemo(box);
     if (box.dataset.lab==='memetic') memeticDemo(box);
