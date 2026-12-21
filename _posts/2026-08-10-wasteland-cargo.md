@@ -14,22 +14,68 @@ date_label: 커밋일
 written: '2026-12-21'
 ---
 
-화물칸에 들어간 지 40초 만에 마지막 적을 쓰러뜨렸다고 해 볼게요. 화물 봉인 두 곳 중 한 곳만 풀어 둔 상태입니다. 두 번째 봉인을 푸는 데 6초가 더 걸렸다면 신속 확보 보너스를 받을 수 있을까요?
+화물칸에 들어간 지 40초 만에 마지막 적을 쓰러뜨렸다고 해 볼게요. 화물 봉인 두 곳 중 한 곳만 풀어 둔 상태입니다. 반대편까지 뛰어가 두 번째 봉인을 푸는 데 6초가 더 걸렸다면, 신속 확보 보너스를 받을 수 있을까요?
 
-Wasteland Railroad에서 화물칸의 [신속 확보 기준은 45초](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L816-L826)입니다. 그 안에 적을 다 잡고 두 봉인을 풀면 탄약과 점수를 더 받습니다. 이 경우 객차를 되찾은 시점은 46초입니다. 강화는 고를 수 있지만 신속 확보 보너스는 놓칩니다.
+Wasteland Railroad에서 화물칸의 [신속 확보 기준은 45초](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L816-L826)입니다. 위 상황에서는 46초에 객차를 되찾았으니 보너스를 놓칩니다. 그래도 다음 칸으로 갈 수 있고, 세 가지 강화 중 하나를 고를 수 있습니다.
 
-## 봉인 하나를 풀면 바로 탄약을 주는 이유
+이렇게 규칙을 정하고 나니 마지막 적이 쓰러지는 순간에 처리할 수 있는 일이 의외로 적었습니다. 아직 봉인이 남았을 수도 있고, 마지막 총알을 쏘기 한참 전에 두 봉인을 다 풀었을 수도 있거든요.
 
-[앱잼에서 만들었던 열차](/posts/appjam-railroad/)를 황야의 보급열차로 바꾸면서 몇몇 객차에 전투 중에도 할 수 있는 일을 넣었습니다. 정비칸에서는 망가진 설비를 고치고, 조리칸에서는 전투 식량을 만듭니다. 화물칸에서는 양쪽으로 떨어진 봉인 두 곳을 풀어야 합니다.
+## 세 번째 칸에는 무엇을 놓을까
 
-[봉인을 처리하는 코드](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L547-L617)에서는 보안관 근처에서 아직 풀지 않은 봉인을 찾습니다. 남은 봉인을 하나 풀면 그 자리에서 탄약을 보충합니다. 같은 자리에 서서 버튼을 두 번 눌러도 두 번째 봉인까지 풀리지는 않습니다.
+[앱잼에서 만들었던 열차](/posts/appjam-railroad/)를 Unity 6로 옮겨 황야를 달리는 보급열차로 바꿨습니다. 플레이어는 후미에 올라탄 보안관입니다. 승객칸에서 습격자를 처치하고, 화물칸에서 보급품을 확보하고, 그다음 조리칸에서 전투 식량을 만듭니다.
 
-탄약을 받는 순간이 중요합니다. 적을 전부 잡고 나서야 탄약을 준다면 지금 총알이 떨어진 보안관에게는 아무 도움이 안 됩니다. 봉인 하나를 먼저 풀면 거기서 얻은 탄약으로 남은 적과 싸울 수 있습니다.
+이 순서를 코드에서 찾다 보면 숫자가 조금 헷갈립니다. [객차를 만드는 함수](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MapSpawn.cs#L195-L243)는 세 번째 칸에서 동전을 한 번 던지듯 3번과 8번 중 하나를 뽑습니다. 세 번째 칸인데 왜 8번이 나올까요?
 
-## 남은 적이 0이어도 전투가 끝났을까?
+열차에서 몇 번째 칸인지 나타내는 번호와, 미리 만들어 둔 객차 중 어느 모양을 가져올지 정하는 번호가 따로 있습니다. 배열은 0부터 시작하므로 세 번째 칸의 순번은 2입니다. 여기서 고를 수 있는 [3번과 8번 프리팹](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/TrainRoomMetadata.cs#L111-L129)은 둘 다 화물칸입니다. 어느 쪽을 뽑아도 할 일은 같습니다.
 
-[적을 배치하는 코드](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MonsterSpawn.cs#L22-L48)는 시작하고 0.4초를 기다렸다가 적을 만듭니다. 그 사이에도 남은 적은 0입니다. 숫자만 봐서는 전투가 끝난 건지 아직 첫 적이 등장하기 전인지 알 수 없습니다.
+## 봉인을 두 번 풀었는데 한쪽이 그대로라면
 
-그래서 [객차를 확보했는지 판단할 때](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L145-L176)는 적 배치가 끝났는지부터 확인합니다. 그다음에는 남은 적과 작업을 함께 셉니다. 봉인부터 다 풀었다면 전투를 이어 가고, 적부터 모두 잡았다면 남은 봉인을 찾아야 합니다.
+객차에 들어가면 [진행을 맡은 코드](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L319-L344)에서 진입 시각을 기록하고 그 칸의 작업 목록을 새로 만듭니다. 조리대처럼 한 번만 쓰는 시설은 가운데에 둡니다. 화물 봉인처럼 두 곳을 찾아야 하는 작업은 객차 중심에서 왼쪽과 오른쪽으로 각각 3.8유닛 떨어뜨려 놓았습니다.
 
-처음 상황으로 돌아가 볼까요? 똑같이 40초에 마지막 적을 잡더라도, 싸우는 도중에 양쪽 봉인을 모두 풀어 뒀다면 이번에는 보너스까지 받습니다.
+여기서 봉인을 푼 횟수만 세면 문제가 생깁니다. 왼쪽에서 같은 버튼을 두 번 누른 사람과 열차 양쪽을 한 번씩 뛰어다닌 사람을 구분할 수 없습니다.
+
+그래서 [작업 목록](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L620-L666)에 위치와 이름, 완료 여부를 한 묶음으로 넣었습니다. 왼쪽 봉인을 풀면 왼쪽 항목에만 완료 표시를 합니다. 작업 진행도는 이 목록에서 완료한 항목을 세어 구합니다.
+
+| 보안관의 행동 | 왼쪽 봉인 | 오른쪽 봉인 | 진행도 |
+| --- | --- | --- | --- |
+| 화물칸 진입 | 잠김 | 잠김 | 0/2 |
+| 왼쪽에서 사용 | 해제 | 잠김 | 1/2 |
+| 그 자리에서 한 번 더 사용 | 해제 | 잠김 | 1/2 |
+| 오른쪽으로 이동해 사용 | 해제 | 해제 | 2/2 |
+
+[화면에 그리는 표식](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/UI/TrainCombatOverlay.cs#L254-L303)도 같은 목록을 읽습니다. 왼쪽 작업이 끝나면 그쪽 표식은 사라집니다. 반대편에 남은 봉인은 멀리서 작은 점으로 보이다가, 가까이 가면 ‘화물 봉인 해제’라는 이름과 사용 키가 차례로 나타납니다.
+
+## 상자 위에 아이템까지 떨어졌다면
+
+PC에서는 `E`나 `F`로 봉인을 풉니다. 그런데 이 키는 바닥에 떨어진 아이템을 줍거나 상자를 열 때도 씁니다. 세 가지가 손에 닿는 거리에 몰려 있을 때 한 번 눌러서 무엇을 해야 할까요?
+
+저는 [입력을 처리하는 순서](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Player/PlayerInventoryController.cs#L40-L57)를 정했습니다. 객차 작업을 먼저 시도합니다. 성공하면 여기서 입력 처리를 끝냅니다. 작업할 게 없으면 가까운 아이템을 줍고, 아이템도 없을 때 상자를 엽니다.
+
+작업할 수 있는 거리는 가로와 세로로 나눠 확인합니다. 보안관과 봉인의 가로 차이가 1.35유닛 이내이고 세로 차이가 2.4유닛 이내여야 합니다. [가까운 작업을 찾는 함수](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L547-L617)와 화면에 사용 키를 띄우는 함수가 같은 수치를 씁니다. 안내는 떴는데 눌러도 작동하지 않는 구간이 생기면 곤란하니까요.
+
+봉인 하나를 풀 때마다 탄약도 바로 줍니다. 전투 중 총알이 바닥났다면 남은 봉인까지 달려가 탄약을 얻은 뒤 다시 싸울 수 있습니다. 앞의 표에서 왼쪽 버튼을 두 번째로 눌렀을 때는 탄약을 또 주지 않습니다. 대신 그 자리에 떨어진 아이템이 있다면 이번 입력으로 주울 수 있습니다.
+
+## 적이 한 명도 없는 두 순간
+
+보안관이 마지막 적을 잡았을 때와 아직 첫 적이 나타나지 않았을 때는 남은 적의 수가 똑같이 0일 수 있습니다. [적을 배치하는 코드](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MonsterSpawn.cs#L22-L91)는 시작한 다음 0.4초를 기다립니다. 이미 배치된 적을 세고, 추가로 적을 만들 위치를 고르고, 생성까지 끝낸 뒤에야 `HasFinishedSpawning`을 켭니다.
+
+이 차이는 손댈 시설이 없는 승객칸에서 더 중요합니다. 작업 목록이 비어 있으면 미완료 작업도 없습니다. 적 숫자만 확인하면 첫 적이 나타나기도 전에 승객칸을 확보할 수 있습니다.
+
+일반 객차에서 [매 프레임 확인하는 순서](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L145-L176)를 의사코드로 줄여 봤습니다.
+
+```text
+적 배치가 끝나지 않았다면 기다린다
+남은 적이 있으면 전투를 이어 간다
+미완료 작업이 있으면 작업 단계로 넘어간다
+진입 후 0.35초가 지났고 처음 확보하는 칸이면 보상을 계산한다
+```
+
+전투 단계에도 봉인을 풀 수 있습니다. 여기서 작업 단계란 적을 다 잡고 작업만 남은 상태를 가리킵니다. 봉인을 먼저 다 풀었다면 마지막 적을 잡은 뒤 따로 작업할 일은 없습니다.
+
+## 보너스 300점의 경계
+
+[보상을 계산하는 함수](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L709-L731)에서는 현재 시각에서 아까 기록한 진입 시각을 뺍니다. 그 값이 45초 이하면 신속 확보 점수와 탄약을 더합니다. 추가 점수는 `250 + 객차 순번 × 25`입니다. 처음에 따로 저장한 순번 2를 여기서 씁니다. 3번과 8번 중 어떤 화물칸이 나왔든 보너스는 300점입니다.
+
+이 판정을 점검하려면 마지막 적을 잡는 시점은 40초로 고정하고 두 번째 봉인을 푸는 시점만 바꿔 보면 됩니다. 객차 확보를 판정한 순간의 경과 시간이 정확히 45초라면 보너스가 붙고, 한 프레임이라도 넘어가면 빠져야 합니다. 두 경우 모두 강화 선택은 한 번씩 열려야 합니다.
+
+처음 이야기로 돌아가 보겠습니다. 마지막 적을 더 빨리 잡지 않아도 300점을 챙길 방법이 있습니다. 반대편까지 뛰어갈 일이 생겼을 때 그쪽 봉인을 미리 풀어 두는 겁니다. 돌아오는 길에 보충한 탄약으로 40초에 마지막 적을 잡으면 그 순간 화물칸도 되찾습니다.

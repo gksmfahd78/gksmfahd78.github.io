@@ -1,0 +1,60 @@
+.contents{max-width:708px;margin:32px auto 0;border-block:1px solid var(--border);font-size:16px}
+.contents summary{padding:15px 0;cursor:pointer;font-weight:680;color:var(--green)}
+.contents summary span{float:right;font-size:14px;color:var(--muted);font-weight:500}
+.contents ol{padding:0 0 16px 2em;list-style:decimal-leading-zero;color:var(--text)}
+.contents li::marker{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.contents a{display:block;padding:4px 0 4px 8px}
+.contents + .text{margin-top:32px}
+.text pre{font-size:16px;line-height:1.65;tab-size:2;border:1px solid var(--border)}
+.text pre code{display:block;background:none;font-size:.93em;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+.text .highlight .k,.text .highlight .kd,.text .highlight .kn,.text .highlight .kw,.text .highlight .kc,.text .highlight .kr{color:var(--purple);font-weight:650}
+.text .highlight .s,.text .highlight .s1,.text .highlight .s2,.text .highlight .si{color:var(--green)}
+.text .highlight .nf,.text .highlight .mi,.text .highlight .mf,.text .highlight .nb{color:var(--blue)}
+.text .highlight .c,.text .highlight .c1,.text .highlight .cm{color:var(--muted)}
+.text table{font-size:16px;line-height:1.65}
+.text th{background:var(--wash);color:var(--ink);text-align:left;font-weight:650}
+.text td,.text th{padding:10px 14px;vertical-align:top}
+.text ul,.text ol{padding-inline-start:1.4em}
+.text li+li{margin-top:6px}
+.text [data-lab]:not(:empty){background:var(--wash);padding:24px;border-radius:16px;margin:30px auto;font-size:16px;line-height:1.65}
+.lab-caption{font-size:13px;color:var(--green);font-weight:690}
+.lab-title{font-size:21px;color:var(--ink);font-weight:730;letter-spacing:-.04em;margin:4px 0 15px}
+.buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.buttons button{font-size:14.5px;border:1px solid var(--border);background:var(--paper);border-radius:12px;padding:7px 14px;font-weight:620}
+.buttons [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.buttons .swap{margin-left:auto;background:transparent;border-color:transparent;color:var(--green);padding-inline:3px}
+[data-lab] small{display:block;color:var(--muted);font-size:13.5px;margin-top:9px}
+.lab-note{margin-top:16px;line-height:1.65;font-weight:500}
+[data-lab] svg{width:100%;display:block;height:auto;max-width:490px;margin:16px auto;font-size:13px;background:var(--paper);border-radius:12px}
+[data-lab] svg text{fill:var(--text);stroke:none;font-weight:620}
+.road{stroke:var(--muted);stroke-width:5;opacity:.35;stroke-linecap:round}
+.known .bottom{stroke:var(--green);opacity:.85}
+.direction{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.fix{fill:var(--purple);stroke:var(--paper);stroke-width:2}
+.projected{display:none}
+.known .projected{display:block}
+.projected circle{fill:var(--green);stroke:var(--paper);stroke-width:2}
+[data-lab] .projected text{fill:var(--green);font-weight:730}
+.clockline{display:flex;align-items:center;gap:12px;font-size:15px}
+.clockline input{flex:1;min-width:40px;accent-color:var(--green);cursor:pointer}
+.clockline output{min-width:2em;font-weight:650}
+.recognized{font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;background:var(--paper);padding:12px;border-radius:10px;margin:14px 0}
+.recognized b{letter-spacing:3px;color:var(--purple);font-size:22px;white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slots div{border:1px solid var(--border);font-weight:650;font-size:15px;border-radius:10px;padding:9px 14px;color:var(--muted);line-height:1.45}
+.slots span{display:block;font-size:12px;margin-bottom:3px;font-weight:550}
+.slots .filled{color:var(--green);background:var(--mint);border-color:transparent}
+@media(max-width:665px){
+  .contents{margin-top:22px;font-size:15px}
+  .contents + .text{margin-top:24px}
+  .text table{font-size:14px;word-break:normal}
+  .text th,.text td{padding:8px}
+  .text pre{padding:12px;font-size:14px}
+  .text [data-lab]:not(:empty){padding:15px;font-size:15px}
+  .buttons button{padding:7px 12px;font-size:14px}
+  .lab-title{font-size:19px}
+  .recognized{gap:5px;padding:10px;font-size:14px}
+  .slots div{font-size:14px;padding:9px}
+  .clockline{font-size:14px;gap:6px}
+}

@@ -9,6 +9,10 @@ layout: default
     <p>{{ page.description | escape }}</p>
   </header>
   <img class="landscape" src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}" width="1672" height="941">
+  <details class="contents" hidden>
+    <summary>이 글의 목차<span></span></summary>
+    <ol></ol>
+  </details>
   <div class="text">{{ content }}</div>
   <footer class="postfoot">
     {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
