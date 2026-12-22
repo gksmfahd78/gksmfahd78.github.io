@@ -5,16 +5,16 @@ nav: about
 description: Unity로 게임을 만들고, 모바일 앱과 방송 도구를 개발하는 이동현입니다.
 ---
 <article class="shelf about">
-  <h1>안녕하세요, 이동현입니다.</h1>
+  <h1>개발자 이동현입니다.</h1>
   <div class="text">
-    <p>Unity로 게임을 만들고, 모바일 앱과 게임 방송 도구를 개발합니다.</p>
-    <p>게임을 하다가 “우리 팀에서 이 특성을 배운 사람이 누구지?”라는 질문이 생겨 스크린샷을 검색할 수 있는 <a href="/posts/memetic-ocr/">기록장</a>을 만들었습니다. 게임을 방송하고 나서 마음에 드는 장면을 골라낼 수 있도록 <a href="https://github.com/gksmfahd78/yogul-studio-releases">요굴스튜디오</a>에 클립 편집 기능도 넣었습니다.</p>
-    <p>이곳에는 직접 써 보고 고친 것들, 짧은 대회에서 팀과 함께 내린 결정들, 한참 뒤에 예전 코드를 다시 읽으며 알게 된 것들을 남깁니다.</p>
+    <p>Unity로 게임을 만들고 모바일 앱과 게임 방송 도구를 개발합니다. 이곳에 대회에서 팀과 함께 만든 작품과 그 뒤에 이어 간 개발 이야기를 씁니다.</p>
+    <p>2019년 앱잼에서는 산타를 구하러 가는 열차의 객차를 조립하고 적을 배치했습니다. 7년 뒤 그 열차를 Unity 6로 옮겨 <a href="/posts/wasteland-cargo/">보급열차를 되찾는 게임</a>으로 다시 만들었습니다. 이번에는 적을 다 잡아도 화물칸의 봉인을 풀기 전까지는 다음 칸으로 갈 수 없습니다.</p>
+    <p>게임을 하다가 필요한 도구도 만듭니다. “우리 팀에서 이 특성을 배운 캐릭터가 누구지?” 하는 궁금증은 스크린샷에서 이름을 읽는 <a href="/posts/memetic-ocr/">메메틱 기록장</a>으로 이어졌습니다. <a href="/posts/yogul-studio/">요굴스튜디오</a>에서는 방송을 녹화한 뒤 기억나는 대사를 단서로 장면을 찾아 클립으로 자를 수 있습니다.</p>
     <h2 id="awards">해커톤과 게임잼 수상 기록</h2>
     <ul class="awards">
       <li id="space"><strong>2026 스페이스 해커톤 대상</strong><br><a href="/posts/ourroad/">모두의 길</a> · 위성활용 비즈니스 모델 부문, 우주항공청장상<br>토지피복 모델과 보행 경로 탐색 모델을 만들고, 버스 위치 보정과 음성 검색을 개선했습니다.</li>
-      <li><strong>2020 하이톤 대상</strong><br><a href="/posts/stork-delivery/">Stork Delivery</a> · 제6회 하이톤 게임 부문 1위</li>
-      <li id="appjam"><strong>2019 앱잼 장려상</strong><br><a href="/posts/appjam-railroad/">Railroad</a> · 제19회 앱잼 엔터테인먼트 부문 3위</li>
+      <li><strong>2020 하이톤 대상</strong><br><a href="/posts/stork-delivery/">Stork Delivery</a> · 제6회 하이톤 게임 부문 1위<br>2018년에 만든 이동 코드를 활용해 황새가 앞에 놓인 발판을 보고 걷거나 뛰게 했습니다.</li>
+      <li id="appjam"><strong>2019 앱잼 장려상</strong><br><a href="/posts/appjam-railroad/">Railroad</a> · 제19회 앱잼 엔터테인먼트 부문 3위<br>중간 객차와 적의 위치를 무작위로 고르되 보스 방을 거쳐 조종실로 가는 순서는 고정했습니다.</li>
       <li id="dankook"><strong>2019 제9회 단국대학교 소확행 해커톤 장려상</strong><br>5월 31일부터 6월 1일까지 단국대학교 글로컬산학협력관에서 열린 대회에 팀으로 참가했습니다.
         {% assign snapshot = site.data.awards | where: "id", "dankook" | first %}
         {% include award-photo.html %}
@@ -23,9 +23,9 @@ description: Unity로 게임을 만들고, 모바일 앱과 방송 도구를 개
     <a class="more" href="/awards/">수상 사진 모아보기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
     <h2>대회 참가 기록</h2>
     <ul class="awards">
-      <li><strong>NHN NAN 2026 Game × AI 해커톤 예선</strong><br><a href="/posts/wasteland-cargo/">Wasteland Railroad</a> · 전투와 시설 복구를 함께 진행하는 보급열차 탈환 게임</li>
-      <li><strong>2020 FIDO 해커톤</strong><br><a href="/posts/fido-android/">라떼는 MariaDB</a> · PC의 QR 코드와 휴대폰 지문 확인을 연결한 로그인 시연 앱</li>
-      <li><strong>2018 인디게임 위크엔드</strong><br><a href="https://github.com/gksmfahd78/unity-rule-platformer">Unity to Unity</a> · 플레이어가 직접 캐릭터의 이동 규칙을 정하는 플랫폼 게임</li>
+      <li><strong>NHN NAN 2026 Game × AI 해커톤 예선</strong><br><a href="/posts/wasteland-cargo/">Wasteland Railroad</a>으로 예선에 참가했습니다. 본선에는 진출하지 못했습니다.</li>
+      <li><strong>2020 FIDO 해커톤</strong><br><a href="/posts/fido-android/">라떼는 MariaDB</a> 팀에서 PC의 QR 코드를 스캔해 지문을 확인하는 Android 앱을 만들었습니다.</li>
+      <li><strong>2018 인디게임 위크엔드</strong><br><a href="https://github.com/gksmfahd78/unity-rule-platformer">Unity to Unity</a>에서 플레이어가 정한 규칙에 맞춰 캐릭터를 움직이는 코드를 작성했습니다.</li>
     </ul>
     <h2>연락처</h2>
     <p><a href="mailto:{{ site.email }}">{{ site.email }}</a>　·　<a href="https://github.com/{{ site.github_username }}">GitHub</a>　·　<a href="{{ site.portfolio }}">포트폴리오</a></p>
