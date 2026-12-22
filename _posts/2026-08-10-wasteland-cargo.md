@@ -23,7 +23,7 @@ written: '2026-12-21'
 
 ## 산타를 구하던 열차에 보급품을 실었습니다
 
-2019년 [앱잼의 Railroad](/posts/appjam-railroad/)에서 보안관은 납치된 산타를 구하러 가는 길에 선물 상자를 열어 무기와 아이템을 얻었습니다. 그때 만든 열차를 Unity 6로 옮겨 이번에는 사막 정착지 노을항으로 향하는 마지막 보급열차로 만들었습니다.
+2019년 [앱잼에서 만든 Railroad](/posts/appjam-railroad/)에서는 선물 상자에서 무기를 꺼내 납치된 산타를 구하러 갔습니다. 이번에는 그때 작성한 객차 생성 코드를 Unity 6로 옮겨 썼어요. 보안관이 올라탄 열차도 사막 정착지 노을항으로 가는 마지막 보급열차로 바뀌었습니다.
 
 새 게임에서도 보안관은 열차 맨 뒤에서 출발해 한 칸씩 전진합니다. 그런데 습격자를 다 몰아내도 설비가 고장 나고 보급품이 잠겨 있다면 정착지에서 쓸 수 없겠죠. 그래서 [객차마다 다른 임무](https://github.com/gksmfahd78/wasteland-railroad/blob/main/docs/submission/GAME_INTRODUCTION.md#L18-L28)를 넣었어요. 정비칸에선 설비를 수리하고 조리칸에선 전투 식량을 만드는 식입니다. 전투를 치른 객차를 확보할 때마다 세 가지 강화 중 하나를 골라 약탈대장과의 싸움에 대비합니다.
 
@@ -35,7 +35,7 @@ written: '2026-12-21'
 
 예전처럼 보안관이 밟은 [바닥의 번호로 현재 칸을 찾습니다](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MapSpawn.cs#L100-L163). 승객칸에서 화물칸으로 넘어가면 [`EnterRoom`](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L319-L344)에서 진입 시각을 기록하고 할 일을 정해요. 이때부터 45초를 잽니다.
 
-여기서 시계보다 조금 늦게 움직이는 게 입구의 문입니다. 객차 번호가 바뀌는 순간에도 보안관의 몸은 아직 문에 걸쳐 있을 수 있습니다. 그래서 출구는 바로 잠그되 [들어오던 문은 잠시 열어 둡니다](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L511-L545). 왼쪽에서 들어왔다면 진입 후 0.15초가 지나고 몸의 왼쪽 끝이 문보다 0.45유닛 이상 안으로 들어와야 해요. 반대쪽에서 들어오면 몸의 오른쪽 끝을 봅니다.
+45초를 재기 시작해도 입구는 바로 닫지 않습니다. 객차 번호가 바뀌는 순간에는 보안관의 몸이 아직 문에 걸쳐 있을 수 있거든요. 그래서 출구는 바로 잠그되 [들어오던 문은 잠시 열어 뒀습니다](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L511-L545). 왼쪽에서 들어왔다면 진입 후 0.15초가 지나고 몸의 왼쪽 끝이 문보다 0.45유닛 이상 안으로 들어와야 해요. 반대쪽에서 들어오면 몸의 오른쪽 끝을 봅니다.
 
 왼쪽 문의 가로 좌표가 10이라면 0.2초가 지났어도 몸의 왼쪽 끝(`Collider2D.bounds.min.x`)이 10.2에 있을 때는 입구가 열려 있습니다. 10.45까지 들어와야 닫히죠. 문턱에 머문 시간도 45초에 포함됩니다.
 
@@ -78,7 +78,7 @@ public void PushThePickUpButton()
 
 [적을 배치하는 코드](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MonsterSpawn.cs#L22-L91)는 실행되고 0.4초 뒤에 기존 적을 세고 추가로 적을 만듭니다. 그 과정이 끝나야 `HasFinishedSpawning`이 켜져요. 이 확인을 빼면 작업 목록이 비어 있는 승객칸에서는 첫 적이 나오기도 전에 두 조건을 모두 만족할 수 있습니다.
 
-일반 전투 객차에서 매 프레임 확인하는 순서를 의사코드로 줄이면 이렇습니다.
+그래서 전투가 있는 일반 객차에서는 매 프레임 적 배치가 끝났는지부터 확인합니다. 확보 판정 순서를 의사코드로 나타내면 다음과 같습니다.
 
 ```text
 적 배치가 끝나지 않았다면 기다린다

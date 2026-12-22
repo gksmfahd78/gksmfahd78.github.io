@@ -19,7 +19,7 @@ written: '2026-12-21'
 
 2020년 1월 18일부터 19일까지 열린 대회의 주제는 ‘복덩이’였습니다. 저희가 떠올린 복덩이는 새해 첫날 황새가 배달하던 아기였어요.
 
-황새가 사고로 아기를 잃어버리면서 게임이 시작됩니다. 플레이어는 황새가 아기를 찾으러 갈 길을 만들고, 그 길에서 어떻게 움직일지 블록으로 가르쳐요. [당시 발표 자료](https://github.com/gksmfahd78/stork-delivery/blob/master/Public/ppt/3%EB%AA%85%EA%B0%99%EC%9D%802%EB%AA%85.pptx)에는 ‘Baby delivery’라는 제목과 마지막에 황새가 아기를 만나는 장면이 남아 있습니다.
+황새는 배달 도중 사고로 아기를 잃어버립니다. 플레이어는 황새가 아기를 찾으러 갈 길을 만들고, 그 길에서 어떻게 움직일지 블록으로 가르쳐요. [‘Baby delivery’라는 제목의 발표 자료](https://github.com/gksmfahd78/stork-delivery/blob/master/Public/ppt/3%EB%AA%85%EA%B0%99%EC%9D%802%EB%AA%85.pptx)에는 황새가 아기를 다시 만나는 장면을 마지막에 담았습니다.
 
 ## 점프를 가르칠까, 발판을 놓을까
 
@@ -29,13 +29,13 @@ written: '2026-12-21'
 
 ![황새가 서 있는 발판과 화면 아래의 블록들](/assets/diary/stork.png)
 
-이렇게 발판을 놓은 자리를 알아보는 코드는 2018년 인디게임 위크엔드에서 만든 [Unity to Unity](https://github.com/gksmfahd78/unity-rule-platformer)에서 가져왔습니다. 이번에 [그때의 코드](https://github.com/gksmfahd78/unity-rule-platformer/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L137)와 [황새의 코드](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L95-L129)를 나란히 놓고 보니, 앞에 절벽이 있는지 확인하고 그 아래를 다시 살피는 부분까지 같더군요.
+2018년 인디게임 위크엔드에서 [Unity to Unity](https://github.com/gksmfahd78/unity-rule-platformer)를 만들면서 작성한 [절벽 감지 코드](https://github.com/gksmfahd78/unity-rule-platformer/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L137)를 이번에는 [황새의 이동](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L95-L129)에 활용했습니다. 황새가 뛰어야 할지 결정하려면 원래 절벽이 있던 자리에 지금도 틈이 있는지 알아야 했거든요.
 
 ## 발밑에 땅이 있어도 한 번 더 살피는 곳
 
 황새는 처음 땅에 닿으면 오른쪽으로 걷기 시작합니다. 땅에 닿았는지는 [GetIsGrounded](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L140-L184)에서 황새의 몸 아래로 짧은 선을 쏴서 확인해요. Unity에서 이렇게 선을 따라 부딪히는 물체를 찾는 기능이 `Physics2D.Raycast`입니다.
 
-발밑만 살피면 발판 끝을 벗어난 뒤에야 낭떠러지를 알아채겠죠. 그래서 걷는 동안에는 오른쪽으로도 선을 쏩니다. 지도에 미리 둔 절벽 표시가 잡히면 그 표시에서 아래로 다시 선을 쏘는 식입니다. [절벽을 감지하는 코드](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L95-L129)에서 이 부분만 간추렸습니다.
+발밑만 살피면 발판 끝을 벗어난 뒤에야 낭떠러지를 알아챕니다. 그래서 [절벽을 감지할 때](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L95-L129)는 황새가 걷는 동안 오른쪽으로 먼저 선을 쏩니다. 미리 놓아 둔 절벽 표시가 잡히면 그 자리에서 아래로 한 번 더 쏩니다.
 
 ```csharp
 var below = Physics2D.Raycast(
