@@ -206,7 +206,7 @@
         : n < 10 ? '지금은 두 타이머가 모두 줄어듭니다.'
         : n < 34 ? '대기가 ' + ((34 - n) / 10).toFixed(1) + '초 남았지만 달리기 종료 함수가 속도를 바꿨습니다.'
         : '대기까지 끝나 속도와 자세가 모두 걷기로 돌아왔습니다.';
-      box.querySelector('.lab-note').textContent = '다음 속도 · ' + speed + '　/　자세 · ' + pose + '\n' + detail;
+      box.querySelector('.lab-note').textContent = '다음 프레임 이동 · ' + speed + ' / 자세 · ' + pose + '\n' + detail;
     }
     time.addEventListener('input', refresh);
     refresh();
@@ -297,7 +297,7 @@
   for (const box of document.querySelectorAll('.text [data-lab]')) {
     if (box.dataset.lab==='timers') timerDemo(box);
     if (box.dataset.lab==='names') namesDemo(box);
-    if (box.dataset.lab==='xor') compareDemo(box, '20번째 바퀴 · 정답 0 1 1 0',
+    if (box.dataset.lab==='xor') compareDemo(box, '20번째 에포크 · 정답 0 1 1 0',
       { online: '한 문제씩 갱신', fixed: '가중치 고정' }, xorTrace);
     if (box.dataset.lab==='reviews') compareDemo(box, '거래 하나의 후기 조회 · A는 작성 전, B는 작성 후',
       { late: 'B 다음에 A 도착', normal: 'A 다음에 B 도착' }, reviewTrace);
