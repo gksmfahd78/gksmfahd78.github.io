@@ -17,10 +17,10 @@ description: 이동현이 팀과 함께 만든 수상작부터 게임, 웹 앱, 
         {% if project.award %}<strong>{{ project.award | escape }}</strong>{% elsif project.event %}<strong>{{ project.event | escape }}</strong>{% endif %}
         <p>{{ project.desc | escape }}</p>
         <div class="worklinks"><a href="https://github.com/{{ project.repo }}">{% if project.release %}설치 파일{% else %}GitHub{% endif %} <svg aria-hidden="true"><use href="#out"></use></svg></a>
-        {% for post in site.posts %}{% if post.repo == project.repo %}<a href="{{ post.url }}">{% if post.kind == "프로젝트" %}개발기{% else %}{{ post.kind }}{% endif %} 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}{% endfor %}</div>
+        {% for post in site.posts %}{% if post.repo == project.repo %}<a href="{{ post.url }}">{{ post.title | escape }} <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}{% endfor %}</div>
       </div>
     </article>
   {% endfor %}
   </div>
-  <a class="more" href="https://github.com/gksmfahd78?tab=repositories">전체 저장소 <svg aria-hidden="true"><use href="#out"></use></svg></a>
+  <a class="more" href="https://github.com/{{ site.github_username }}?tab=repositories">전체 저장소 <svg aria-hidden="true"><use href="#out"></use></svg></a>
 </section>

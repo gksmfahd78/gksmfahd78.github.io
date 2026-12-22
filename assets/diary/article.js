@@ -187,7 +187,11 @@
   // A continuous timeline for two timer writes, ignoring a one-frame delay.
   function timerDemo(box) {
     box.innerHTML = `
-      <div class="lab-caption">속도와 자세 비교 · 프레임 차이를 생략한 예시</div>
+      <div class="lab-caption">두 표지판을 지나는 황새</div>
+      <div class="timelines" aria-hidden="true">
+        <div><span>달리기</span><i><b></b></i><span data-dash></span></div>
+        <div><span>기다리기</span><i><b></b></i><span data-wait></span></div>
+      </div>
       <label class="clockline">달리기 시작 후
         <input type="range" min="0" max="36" value="11" aria-label="달리기 시작 후 경과 시간">
         <output></output>
@@ -198,6 +202,10 @@
     function refresh() {
       const n = Number(time.value);
       const pose = n < 4 ? '달리기' : n < 34 ? '대기' : '걷기';
+      const proposed = pose === '대기' ? '정지' : pose;
+      box.style.setProperty('--time', (n / 36 * 100) + '%');
+      box.querySelector('[data-dash]').textContent = n < 10 ? ((10 - n) / 10).toFixed(1) + '초' : '종료';
+      box.querySelector('[data-wait]').textContent = n < 4 ? '시작 전' : n < 34 ? ((34 - n) / 10).toFixed(1) + '초' : '종료';
       const speed = n < 4 ? '달리기' : n < 10 ? '정지' : '걷기';
       const current = (n / 10).toFixed(1) + '초';
       time.setAttribute('aria-valuetext', current);
@@ -206,7 +214,7 @@
         : n < 10 ? '지금은 두 타이머가 모두 줄어듭니다.'
         : n < 34 ? '대기가 ' + ((34 - n) / 10).toFixed(1) + '초 남았지만 달리기 종료 함수가 속도를 바꿨습니다.'
         : '대기까지 끝나 속도와 자세가 모두 걷기로 돌아왔습니다.';
-      box.querySelector('.lab-note').textContent = '다음 프레임 이동 · ' + speed + ' / 자세 · ' + pose + '\n' + detail;
+      box.querySelector('.lab-note').textContent = '현재 코드　' + speed + ' · ' + pose + ' 자세\n대기 우선　' + proposed + ' · ' + pose + ' 자세\n' + detail;
     }
     time.addEventListener('input', refresh);
     refresh();
@@ -233,8 +241,11 @@
         displayed += kept;
       }
       box.querySelector('.lab-note').textContent =
-        'ID 조회 ' + names.length + '번 · 서로 다른 이름 ' + kept.length + '개 · 표시 ' + displayed.length + '묶음' +
-        '\n지금 코드　' + (displayed || '—') + '\n새 전적만 추가　' + (kept || '—');
+        'ID 조회 ' + names.length + '번 · 일반전과 경쟁전 각 ' + kept.length + '번\n표시한 전적 ' + displayed.length + '묶음' +
+        '\n현재 코드　' + (displayed || '—') + '\n새 전적만 추가　' + (kept || '—');
+      for (const b of box.querySelectorAll('button')) {
+        b.setAttribute('aria-pressed', String(names === b.textContent));
+      }
     }
     input.addEventListener('input', refresh);
     box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {

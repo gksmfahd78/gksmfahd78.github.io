@@ -8,7 +8,7 @@
 
 1. [새 글 작성](https://github.com/gksmfahd78/gksmfahd78.github.io/new/main/_posts)을 열고 파일 이름을 `YYYY-MM-DD-영문-제목.md` 형태로 입력합니다. 예를 들어 `2026-12-21-first-meetup.md`로 저장하면 주소는 `/posts/first-meetup/`입니다. 날짜가 달라도 주소가 겹치지 않게 영문 제목은 매번 다르게 씁니다.
 2. 아래 양식이나 [대회 후기](docs/contest.md) · [프로젝트 기록](docs/project.md) 양식을 복사한 뒤 제목과 본문을 교체합니다.
-3. `Commit changes`로 `main`에 저장합니다. [Pages 빌드](https://github.com/gksmfahd78/gksmfahd78.github.io/actions)가 끝나면 목록, 검색, 피드에 반영됩니다. 최신 날짜의 글이 홈 맨 위에 올라옵니다.
+3. `Commit changes`로 `main`에 저장합니다. [Pages 빌드](https://github.com/gksmfahd78/gksmfahd78.github.io/actions)가 끝나면 목록, 검색, 피드에 반영됩니다. 홈 맨 위에는 가장 최근 대회 후기가 올라옵니다. 그 아래에 다른 분류의 최신 글 여섯 편과 이전 대회 후기 네 편이 이어집니다.
 
 ```markdown
 ---
@@ -28,6 +28,8 @@ tags: ["프론트엔드", "모바일"]
 ### 글에 덧붙일 수 있는 정보
 
 - `kind`에 `대회 후기`, `프로젝트`, `개발 노트` 등을 적습니다. 새 분류도 목록에 자동으로 추가됩니다.
+- `description`은 글 목록과 검색에서 쓰입니다. 본문 첫 문단은 제목만 읽은 독자도 이해할 수 있게 씁니다.
+- 후속 글을 연결하려면 [이어서 읽기 목록](_data/reading.yml)에 현재 글의 영문 제목을 키로 적습니다. 그 아래 `slug`에는 연결할 글의 영문 제목을, `context`에는 두 글의 관계를 한 줄로 적습니다. 날짜와 확장자는 뺍니다. 지정하지 않으면 이전 글과 다음 글을 보여 줍니다.
 - `cover`에 [삽화 폴더](assets/diary)의 이미지 경로를 씁니다. 예를 들어 `cover: "/assets/diary/ourroad.webp"`와 `alt: "강변을 따라가는 초록 버스"`를 머리말에 추가합니다. 표지를 생략하면 기본 일러스트가 사용됩니다. 글 안에는 `![설명](/assets/diary/파일명.png)`을 넣습니다.
 - `repo: "ajoupj/OurRoad"`처럼 저장소를 지정하면 글 아래에 GitHub 링크가 붙습니다. [프로젝트 목록](_data/diary.yml)과 이름이 같으면 프로젝트 페이지에서도 해당 글로 연결됩니다.
 - 보통은 파일명에 작성일을 씁니다. 과거 경험을 소급해 기록할 때는 파일명에 활동일을 쓰고 머리말에 `written: "2026-12-21"`처럼 실제 작성일을 따로 적습니다. 파일명에 배포일이나 커밋 날짜를 썼다면 `date_label: "배포일"` 또는 `date_label: "커밋일"`로 본문 상단에 표시할 수 있습니다.

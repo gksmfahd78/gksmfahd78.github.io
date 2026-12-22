@@ -50,7 +50,7 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .foot a{display:inline-flex;align-items:center;gap:3px}
 .foot svg,.worklinks svg{width:.97em;height:.97em}
 
-/* The newest entry occupies the lead automatically. */
+/* The latest event leads the journal. */
 .lead{margin-top:52px}
 .leadlink{display:grid;grid-template-columns:55% 1fr;gap:clamp(34px,4.1vw,58px);align-items:center}
 .cover{background:var(--wash);border-radius:15px;overflow:hidden;aspect-ratio:16/9}
@@ -62,7 +62,7 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .kind[data-kind="개발 노트"]{background:var(--lilac);color:var(--purple)}
 .kind[data-kind="프로젝트"]{background:var(--sky);color:var(--blue)}
 .intro h1{font-size:clamp(32px,3.15vw,43px);font-weight:790;line-height:1.29;margin:17px 0 15px;letter-spacing:-.054em;text-wrap:balance}
-.intro p,.card p,.posthead p{color:var(--text);font-size:17px;line-height:1.73;letter-spacing:-.02em}
+.intro p,.card p{color:var(--text);font-size:17px;line-height:1.73;letter-spacing:-.02em}
 .intro .more{margin-top:25px;font-size:16px;color:var(--green);font-weight:710}
 .more{display:inline-flex;gap:8px;color:var(--text);font-weight:600;font-size:15px;line-height:1.55}
 .more svg{transition:transform .25s}
@@ -77,7 +77,7 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .card .meta{margin:19px 0 11px;font-size:13.5px;gap:11px}
 .card .kind{font-size:12.5px;padding:3px 9px;border-radius:6px}
 .card h2{font-size:22px;font-weight:735;line-height:1.4;letter-spacing:-.039em;text-wrap:pretty}
-.card p{font-size:15.5px;line-height:1.65;margin-top:8px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{font-size:15.5px;line-height:1.65;margin-top:8px;color:var(--text);text-wrap:pretty}
 
 /* Collections and project index */
 .shelf{margin:62px auto 0}
@@ -108,7 +108,6 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .text,.posthead,.postfoot,.about{max-width:708px;margin-inline:auto}
 .posthead{margin-bottom:36px}
 .posthead h1{font-size:clamp(32px,4vw,46px);line-height:1.25;margin:19px 0;letter-spacing:-.053em;text-wrap:balance}
-.posthead p{font-size:18px;color:var(--muted)}
 .landscape{border-radius:18px;width:100%}
 .text{font-size:18px;color:var(--text);line-height:1.95;margin-top:48px;letter-spacing:-.017em}
 .about .text{margin-top:26px}
@@ -249,7 +248,6 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
   .filters{gap:6px;margin:20px 0 30px}
   .filters button{font-size:13.5px;padding:7px 12px}
   .posthead{margin-bottom:25px}
-  .posthead p{font-size:16px}
   .posthead h1{margin:14px 0 12px}
   .text{font-size:17px;line-height:1.85;margin-top:28px}
   .text h2{font-size:23px;margin-top:40px}
@@ -263,3 +261,23 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
   .foot{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Competition archive and project reading links */
+.events-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.event-entry{display:grid;grid-template-columns:27% 1fr;gap:22px;align-items:center;border-top:1px solid var(--border);padding:23px 0}
+.event-entry img,.related-post img{width:100%;aspect-ratio:1.54;object-fit:cover;border-radius:10px}
+.event-entry time,.related-post small{font-size:14px;font-weight:530;color:var(--muted)}
+.event-entry h3{font-size:19px;line-height:1.42;margin-top:4px;letter-spacing:-.034em;text-wrap:pretty}
+.worklinks{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+.worklinks a{align-items:baseline}
+.worklinks svg{flex:none;align-self:center}
+@media(max-width:900px){
+  .events-grid{grid-template-columns:1fr}
+  .event-entry{grid-template-columns:min(28%,156px) 1fr}
+}
+@media(max-width:665px){
+  .event-entry{gap:14px;padding:17px 0}
+  .event-entry time{font-size:13px}
+  .event-entry h3{font-size:16px;margin-top:2px}
+  .event-entry img{aspect-ratio:1.18}
+}

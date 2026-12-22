@@ -51,7 +51,7 @@
     <div class="resultbox">
       <p id="matches" role="status">최근 글</p>
       <div id="results">{% for post in site.posts %}
-        <a href="{{ post.url }}" data-body="{{ post.tags | join: ' ' | escape }} {{ post.content | strip_html | strip_newlines | escape }}"><small>{{ post.kind | escape }}</small><span>{{ post.title | escape }}</span></a>
+        <a href="{{ post.url }}" data-body="{{ post.description | escape }} {{ post.tags | join: ' ' | escape }} {{ post.content | strip_html | strip_newlines | escape }}"><small>{{ post.kind | escape }}</small><span>{{ post.title | escape }}</span></a>
       {% endfor %}</div>
     </div>
   </dialog>

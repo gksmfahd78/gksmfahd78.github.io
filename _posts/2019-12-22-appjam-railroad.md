@@ -1,7 +1,7 @@
 ---
-title: 앱잼에서 만든 Railroad, 매번 달라지는 열차의 마지막 두 칸
+title: 제19회 앱잼에서 만든 산타 구출 작전, Railroad
 kind: 대회 후기
-description: 보안관이 다시 출발할 때마다 보스 방까지 가는 길을 바꿨습니다. 같은 모양의 객차가 연달아 나와도 적의 위치는 따로 뽑고 카메라는 한 칸씩 옮겼습니다.
+description: 산타를 구하러 가는 보안관이 선물 상자에서 총을 꺼냅니다. 매번 달라지는 열차에서 제가 꼭 같은 순서로 둔 두 칸이 있습니다.
 cover: /assets/diary/railroad.webp
 alt: 노을을 등지고 설원 위 다리를 건너는 증기기관차
 repo: gksmfahd78/railroad-santa-rescue
@@ -17,25 +17,25 @@ tags:
 written: '2026-12-21'
 ---
 
-2019년 제19회 앱잼에서 저희 팀은 2D 로그라이크 액션 게임 **Railroad**로 **엔터테인먼트 부문 장려상**(3위)을 받았습니다. 저는 열차를 만들고 객차마다 적을 배치했습니다. 다시 도전할 때마다 보스 방까지 가는 길이 달라지도록 출발칸과 마지막 두 칸만 자리를 정해 두고 그 사이를 매번 새로 조립했습니다.
+크리스마스를 나흘 앞둔 2019년 12월 21일, 제19회 앱잼에서 받은 주제는 ‘선물’이었습니다. 저희 다섯 명이 다음 날인 22일까지 24시간 동안 만든 게임에선 선물 상자를 열면 총이 나옵니다. 산타를 구하러 가는 보안관에게 줄 선물이거든요.
 
-## 보스에게 지면 선물 상자를 다시 엽니다
-
-12월 21일부터 22일까지 저희 다섯 명에게 주어진 시간은 24시간이었습니다. 크리스마스를 앞두고 나온 주제는 ‘선물’이었어요. 저희는 크리스마스를 없애려는 악당들이 산타를 납치하고 선물까지 훔쳐 열차로 달아나는 이야기를 만들었습니다.
+악당들이 크리스마스를 없애겠다며 산타를 납치하고 선물까지 훔쳐 열차로 달아났습니다. 그 뒤를 쫓아 폭주하는 열차에 올라타는 2D 로그라이크 액션 게임이 **Railroad**입니다. 저희 팀은 이 게임으로 **엔터테인먼트 부문 장려상**(3위)을 받았습니다.
 
 ![객차에서 선물 상자를 발견한 보안관](/assets/diary/railroad.jpg)
 
-뒤쫓아 온 보안관이 상자를 열면 악당들과 싸울 총이 나옵니다. [상자에 넣은 아이템](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Public/%EA%B2%8C%EC%9E%84_%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8_%EB%A0%88%EC%9D%BC%EB%A1%9C%EB%93%9C.pptx) 중에는 필요할 때 직접 쓰는 것도 있고, 들고만 있어도 효과가 이어지는 것도 있습니다. 보안관은 적을 쓰러뜨려 탄창을 채우고, 보스를 지나 조종실까지 가서 폭주하는 열차를 멈춰야 합니다.
+## 보스한테 지고 다시 올라탄 열차
 
-보스 방에서 쓰러지면 다시 첫 칸입니다. 이때 열차 전체를 섞어 버리면 보스를 만나기도 전에 조종실에 도착할 수 있습니다. 저는 산타를 구하러 가는 순서에 맞춰 열차를 세 구간으로 나눴습니다.
+보안관은 선물 상자에서 얻은 총으로 싸우고 적을 쓰러뜨려 탄창을 채웁니다. [선물 중에는](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Public/%EA%B2%8C%EC%9E%84_%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8_%EB%A0%88%EC%9D%BC%EB%A1%9C%EB%93%9C.pptx) 필요할 때 꺼내 쓰는 아이템도, 들고만 있어도 효과가 이어지는 아이템도 있습니다. 그렇게 한 칸씩 전진해서 보스를 쓰러뜨리고 조종실까지 가야 열차를 멈출 수 있습니다.
 
-## 출발칸과 보스 방 사이에만 무작위로 객차 넣기
+제가 맡은 일은 **열차를 만들고 객차마다 적을 배치하는 것**이었습니다. 보스 방까지 갔다가 쓰러지면 다시 첫 칸에서 출발하니, 한 번 더 도전할 때는 그동안 지나온 객차도, 그 안에서 만나는 적도 달라지게 했습니다.
 
-Unity에서 미리 만들어 둔 객차를 하나씩 꺼내 열차 배열 `Trains`에 넣었습니다. [첫 자리에는 출발칸, 끝에서 두 번째에는 보스 방, 맨 끝에는 조종실](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L142-L190)이 들어갑니다. 그 사이를 채울 때만 여러 종류의 객차 중 하나를 무작위로 뽑았습니다. 같은 객차가 연달아 나와도 그대로 둡니다.
+그렇다고 객차를 전부 섞으면 보스와 싸우기도 전에 조종실에 도착할 수 있습니다. Unity에서 미리 만들어 둔 객차들을 배열 `Trains`에 넣을 때 [세 칸은 자리를 정해 뒀습니다](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L142-L190). 맨 처음은 출발칸, 마지막 두 칸은 차례로 보스 방과 조종실입니다. 그 사이에 들어갈 객차는 한 칸씩 무작위로 뽑았습니다.
 
-어느 모양을 뽑아도 옆 칸으로 넘어갈 통로는 같은 곳에 있어야 했습니다. 객차 중심 간격은 14.2유닛입니다. 처음 세 칸의 중심이 가로 좌표 0, 14.2, 28.4라면 통로 두 개의 중심은 7.1과 21.3이 됩니다.
+## 객차는 한 칸씩, 통로는 반 칸씩
 
-저는 객차와 통로에 쓸 좌표를 따로 두고, 통로 쪽은 절반인 7.1씩 두 번 옮겼습니다.
+어떤 객차 두 개를 뽑아도 그 사이에 보안관이 건너갈 통로가 딱 맞아야 했습니다. 객차 중심에서 다음 객차 중심까지 거리가 14.2유닛이니, 첫 세 칸을 가로 좌표 0, 14.2, 28.4에 놓으면 통로는 각각 7.1과 21.3에 놓아야 합니다.
+
+이때 저는 객차를 놓을 좌표와 통로를 놓을 좌표를 따로 움직였습니다.
 
 ```csharp
 TrainPrefabX += 14.2f;
@@ -44,31 +44,37 @@ GameObject bridge = Instantiate(middle_Bridge, new Vector2(BridgePrefabX, -1.75f
 BridgePrefabX += 7.1f;
 ```
 
-첫 칸을 놓고 이 네 줄을 실행하면 `TrainPrefabX`는 14.2로 먼저 갑니다. `BridgePrefabX`는 도중에 7.1에서 한 번 멈춰 통로를 놓고 14.2에 도착합니다. 다음 칸을 만들 때 두 좌표가 나란히 출발하니 똑같이 반 칸만 더 가면 두 번째 통로를 놓을 자리입니다.
+객차 쪽은 단번에 14.2만큼 옮기고, 통로 쪽은 절반인 7.1만큼 가서 통로를 하나 놓고 나머지 절반을 마저 갑니다. 이렇게 한 번 돌고 나면 두 좌표가 다시 나란해집니다. 열차가 몇 칸이든 다음 통로를 놓으려면 거기서 반 칸만 가면 됩니다.
 
-## 같은 객차에 들어서도 적은 다른 자리에
+## 방금 지나온 객차가 또 나와도
 
-세 번째와 네 번째에 같은 객차를 뽑았다고 해 보겠습니다. 적까지 객차에 미리 붙여 뒀다면 방금 치른 전투를 그대로 한 번 더 하게 됩니다. 저는 객차를 놓은 뒤 그 안에서 적의 위치와 종류를 따로 정했습니다.
+같은 모양의 객차가 두 번 연달아 뽑힐 수도 있습니다. 여기에 적까지 미리 붙여 뒀다면 통로 하나를 건넜더니 방금 싸운 적이 똑같은 자리에 서 있는 셈이죠. 그래서 객차를 다 놓은 다음에 그 안을 채웠습니다.
 
-먼저 [각 객차의 중심을 기준으로 가로 범위](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawnPoint.cs#L24-L32)를 잡고, 그 안에 [적이 나타날 수 있는 지점 열 곳](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawnPoint.cs#L45-L63)을 만듭니다. 열 곳을 전부 채우는 건 아닙니다. [적 하나를 생성할 때마다](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawn.cs#L51-L80) 첫 줄에서 자리를 고르고 두 번째 줄에서 그 자리에 놓을 적을 고릅니다.
+[객차 중심을 기준으로 가로 범위](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawnPoint.cs#L24-L32)를 잡고 그 안에 [적이 나타날 후보 지점 열 곳](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawnPoint.cs#L45-L63)을 만들었습니다. [적을 하나씩 배치할 때](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawn.cs#L51-L80)마다 어디에 놓을지, 어떤 적을 놓을지 두 번 뽑았습니다.
 
 ```csharp
 int spawnpoint = Random.Range(0, monsterSpawnRule-1);
 int monsterspawn = Random.Range(0, Monsters.Length);
 ```
 
-여기서 제가 위치를 뽑는 범위를 하나 줄이는 실수를 했습니다. 정수형 `Random.Range`는 두 번째 인수를 결과에 포함하지 않습니다. 적의 종류에는 배열 길이를 그대로 넘겼으니 마지막 종류도 나옵니다. 위치에는 후보 수 10에서 1을 뺀 9를 넘겼습니다. 이 범위에서는 0번부터 8번까지만 뽑히고 **열 번째 자리인 9번은 비어 있게 됩니다.** 후보 열 곳을 다 쓰려면 상한에 목록 길이인 `monsterSpawnPoints.Count`를 그대로 넘겨야 합니다.
+여기서 제가 첫 줄에 실수를 하나 했습니다. 정수를 뽑는 `Random.Range`는 두 번째 인수 **직전**까지만 뽑습니다. 두 번째 줄처럼 배열 길이를 그대로 넘기면 마지막 종류의 적까지 다 나올 수 있습니다.
 
-## 카메라가 따라갈 칸은 바닥에 적어 뒀습니다
+그런데 위치를 뽑을 때는 후보 수 10에서 미리 1을 빼고 9를 넘겼습니다. 그러니 뽑히는 번호는 0부터 8까지, 열 군데나 마련해 놓고 정작 마지막 한 곳엔 적이 나올 수 없었습니다. 열 곳을 다 쓰려면 여기도 목록의 길이인 `monsterSpawnPoints.Count`를 그대로 넘기면 됩니다.
 
-똑같이 생긴 두 객차 사이를 건널 때도 화면은 한 칸씩 넘어가야 합니다. 그래서 `Trains`에 객차를 넣으면서 배열 인덱스를 그 칸 바닥의 `groundIndex`에 적었습니다. 보안관이 세 번째 칸을 밟으면 [카메라가 향하는 곳](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L83-L87)은 `Trains[2]`의 중심입니다. 다음 칸을 밟으면 같은 모양이라도 번호는 3으로 바뀝니다.
+## 바닥에 적어 둔 객차 번호
 
-이 번호를 기준으로 지금 있는 칸과 앞뒤 한 칸씩만 켰습니다. 가령 2번 칸에 서 있으면 1, 2, 3번을 켜면 됩니다. 그런데 [앞뒤 칸을 한꺼번에 찾도록 짠 코드](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L100-L125)가 출발칸에서 문제를 일으켰습니다.
+세 번째 칸을 지나 네 번째 칸에 들어섰습니다. 둘이 똑같이 생겼더라도 [카메라](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L83-L87)는 한 칸 앞으로 가야 합니다. 저는 열차를 만들 때 `Trains`의 몇 번째 자리에 넣었는지 각 객차 바닥의 `groundIndex`에 적어 뒀습니다. 보안관이 밟은 바닥 번호가 2에서 3으로 바뀌면 카메라도 `Trains[2]`에서 `Trains[3]`의 중심으로 옮겨 갑니다.
 
-출발칸 번호는 0입니다. 이전 칸을 찾으려고 `Trains[-1]`을 읽으면 예외가 나고, 같은 `try` 안에서 다음 칸을 읽는 줄까지 건너뜁니다. 예외를 처리하면서 이전 칸 자리에 출발칸을 넣어 줘도 다음 칸은 갱신되지 않습니다. 출발할 때 두 번째 칸이 켜졌던 건 [열차를 조립한 직후](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L191-L197) 제가 다음 칸에 미리 넣어 둔 `Trains[1]`이 그대로 남아 있었기 때문입니다.
+이 번호로 지금 있는 칸과 앞뒤 한 칸씩만 켜 뒀습니다. 바닥 번호가 2라면 1, 2, 3번 칸입니다. 그런데 첫 칸에서 이 계산을 해 보면 이상한 점이 하나 있습니다. **0번 칸에는 이전 칸이 없는데 다음 칸은 어떻게 켜졌을까요?**
 
-## 2026년 NHN 해커톤 예선에서 다시 쓴 객차 번호
+당시에는 [앞뒤 칸을 한꺼번에 찾는 코드](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L100-L125)를 같은 `try` 안에 넣었습니다. 먼저 이전 칸인 `Trains[-1]`을 읽다가 예외가 나면 다음 칸을 읽는 줄도 건너뜁니다. 예외를 처리할 때도 이전 칸 자리에 출발칸만 넣어 줬으니, 다음 칸은 한 번도 갱신하지 않은 셈입니다.
 
-7년 뒤 [Wasteland Railroad](/posts/wasteland-cargo/)를 만들 때 앱잼에서 짰던 열차 생성 코드를 Unity 6로 옮겼습니다. 바닥에 객차 번호를 적는 방식은 그대로 쓰고, [앞뒤 번호를 배열 범위 안으로 맞춘 다음 객차를 꺼내도록](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MapSpawn.cs#L143-L163) 순서를 바꿨습니다.
+다행히 [열차를 다 만든 직후](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L191-L197)에 제가 다음 칸으로 미리 지정해 둔 `Trains[1]`이 그대로 남아 있었습니다. 덕분에 출발할 때 두 번째 칸까지 켜졌습니다.
 
-열 칸짜리 열차라면 이전·현재·다음 번호가 출발할 때는 `0, 0, 1`, 마지막에는 `8, 9, 9`가 됩니다. 양 끝에선 두 칸만, 중간에선 세 칸이 켜집니다. 이제 첫 칸에서도 다음 칸을 그 자리에서 정할 수 있습니다. 새 게임에선 이 바닥 번호가 바뀌는 순간을 기준으로 화물칸을 얼마나 빨리 되찾았는지도 계산합니다.
+## 7년 뒤, 같은 열차를 다시 만들며
+
+2026년 NHN 해커톤 예선에서 [Wasteland Railroad](/posts/wasteland-cargo/)를 만들 때 앱잼에서 짠 열차 생성 코드를 Unity 6로 옮겨 썼습니다. 바닥 번호는 그대로 살리고, 이번에는 [앞뒤 칸 번호부터 배열 범위 안에 맞춘 뒤](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MapSpawn.cs#L143-L163) 객차를 꺼냈습니다.
+
+열 칸짜리 열차라면 이전·현재·다음 번호가 출발할 때는 `0, 0, 1`, 맨 끝에선 `8, 9, 9`가 됩니다. 양 끝에서는 두 칸, 중간에서는 세 칸이 켜집니다. 출발할 때 두 번째 칸을 미리 기억해 둘 필요도 없어졌습니다.
+
+산타를 구하러 다닐 때는 이 번호가 바뀌면 카메라가 한 칸 따라왔습니다. 이번에 보안관이 올라탄 건 약탈당한 보급열차입니다. 승객칸에서 화물칸으로 건너가는 순간, 같은 바닥 번호로 화물을 되찾는 데 얼마나 걸리는지까지 재기 시작합니다.

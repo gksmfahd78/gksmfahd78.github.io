@@ -2,21 +2,53 @@
 layout: default
 nav: home
 ---
-{% assign post = site.posts.first %}
-{% if post %}
+{% assign events = site.posts | where: "kind", "대회 후기" %}
+{% assign lead = events.first | default: site.posts.first %}
+{% if lead %}
+{% assign post = lead %}
 <article class="lead">
   <a class="leadlink" href="{{ post.url }}">
     <div class="cover"><img fetchpriority="high" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}" width="1672" height="941"></div>
     <div class="intro">
       {% include meta.html %}
       <h1>{{ post.title | escape }}</h1>
-      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 135 | escape }}</p>
+      <p>{{ post.description | default: post.excerpt | strip_html | escape }}</p>
       <span class="more">글 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></span>
     </div>
   </a>
 </article>
 {% endif %}
+{% capture recent_cards %}
+  {% assign shown = 0 %}
+  {% for post in site.posts %}
+    {% if post.kind != '대회 후기' and post.url != lead.url %}
+      {% include card.html %}
+      {% assign shown = shown | plus: 1 %}
+      {% if shown == 6 %}{% break %}{% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if shown > 0 %}
 <section class="recent" aria-label="최근 글">
   <div class="rowhead"><h2>최근 글</h2><a class="more" href="/posts/">모든 글 보기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
-  <div class="grid">{% for post in site.posts offset:1 limit:6 %}{% include card.html %}{% endfor %}</div>
+  <div class="grid">{{ recent_cards }}</div>
 </section>
+{% endif %}
+{% if events.size > 1 %}
+<section class="recent event-shelf" aria-labelledby="events">
+  <div class="rowhead">
+    <h2 id="events">대회 후기</h2>
+    <a class="more" href="/posts/?kind=대회+후기">후기 전체 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+  </div>
+  <div class="events-grid">
+    {% for post in events offset:1 limit:4 %}
+    <a class="event-entry" href="{{ post.url }}">
+      <img src="{{ post.cover | escape }}" alt="" width="160" height="104" loading="lazy">
+      <div><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y. %m. %d' }}</time>
+        <h3>{{ post.title | escape }}</h3>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

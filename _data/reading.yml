@@ -1,0 +1,51 @@
+appjam-railroad:
+  slug: wasteland-cargo
+  context: 7년 뒤 같은 열차로 만든 게임
+wasteland-cargo:
+  slug: appjam-railroad
+  context: 객차를 무작위로 연결했던 첫 게임
+stork-delivery:
+  slug: stork-two-timers
+  context: 황새에게 두 가지 명령을 내리면
+stork-two-timers:
+  slug: stork-delivery
+  context: 황새에게 점프를 가르친 과정
+once-review-order:
+  slug: memetic-ocr
+  context: 같은 기록장에 특성을 등록하는 방법
+memetic-ocr:
+  slug: once-review-order
+  context: 같은 기록장에 거래 채팅을 넣은 이야기
+pubg-three-names:
+  slug: pubg-replay
+  context: 배틀그라운드 경기 기록으로 만든 지도
+pubg-replay:
+  slug: pubg-three-names
+  context: 배틀그라운드 닉네임으로 만든 전적 조회기
+ourroad:
+  slug: wayo-plan
+  context: 여행을 준비하는 사람을 위한 이동 안내
+wayo-plan:
+  slug: ourroad
+  context: 이동 조건에 맞춰 보행 경로를 고르는 방법
+yogul-studio:
+  slug: discord-voice
+  context: 디스코드에서 봇이 다음 문장을 읽는 순서
+discord-voice:
+  slug: yogul-studio
+  context: 녹음한 대사에서 원하는 장면을 찾으려면
+doc3d:
+  slug: ourroad
+  context: 항공사진의 한 픽셀을 보행로와 연결하기
+amicom-return:
+  slug: wayo-plan
+  context: 두 여행자의 일정이 섞이지 않게 저장하는 방법
+ajoullm-width:
+  slug: memetic-ocr
+  context: 공백 한 칸이 인식 결과를 바꾸는 경우
+xor-four-errors:
+  slug: amicom-return
+  context: 투자금 지급 시점과 수익률 계산의 관계
+fido-android:
+  slug: once-review-order
+  context: 뒤늦게 온 확인 결과를 화면에 반영하는 방법

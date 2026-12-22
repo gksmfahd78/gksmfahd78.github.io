@@ -91,3 +91,39 @@
   .slots div{font-size:14px;padding:9px}
   .clockline{font-size:14px;gap:6px}
 }
+
+/* Article masthead and companion piece */
+.posthead{max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:6%;align-items:center}
+.posthead h1{font-size:clamp(32px,3.4vw,41px);margin-bottom:0;line-height:1.32}
+.posthead .landscape{aspect-ratio:1.72;object-fit:cover}
+.text a{font-weight:inherit;text-decoration-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.text a:hover{text-decoration-color:currentColor}
+.text p{text-wrap:pretty}
+.text h2{text-wrap:balance}
+.related-post{display:grid;grid-template-columns:21% minmax(0,1fr) 22px;gap:21px;align-items:center;margin:32px 0 0;border-block:1px solid var(--border);padding:21px 0}
+.related-post small{display:block;font-weight:580;color:var(--green)}
+.related-post strong{display:block;font-size:19px;line-height:1.45;margin-top:6px;text-wrap:pretty}
+@media(max-width:800px){
+  .entry .posthead{max-width:650px;grid-template-columns:minmax(0,1fr) 36%;gap:4%}
+  .posthead h1{font-size:30px}
+}
+@media(max-width:665px){
+  .entry .posthead{display:block}
+  .posthead h1{font-size:clamp(26px,6.6vw,31px);margin:14px 0 20px;text-wrap:pretty}
+  .posthead .landscape{aspect-ratio:2.18}
+  .related-post{grid-template-columns:24% minmax(0,1fr);gap:13px}
+  .related-post svg{display:none}
+  .related-post small{font-size:13px}
+  .related-post strong{font-size:16px;margin-top:4px}
+  .related-post img{aspect-ratio:1.1}
+}
+
+/* Countdown comparison */
+.timelines{font-size:14px;font-variant-numeric:tabular-nums;margin:14px 0 21px}
+.timelines div{display:grid;grid-template-columns:4.1em 1fr 3.5em;align-items:center;gap:8px;margin:8px 0}
+.timelines span:last-child{text-align:right}
+.timelines i{position:relative;background:var(--paper);border-radius:4px;height:10px}
+.timelines b{position:absolute;inset:0 auto 0 0;width:27.7778%;background:var(--purple);border-radius:4px}
+.timelines div+div b{left:11.1111%;width:83.3333%;background:var(--green)}
+.timelines i::after{content:"";position:absolute;height:20px;width:2px;top:-5px;left:var(--time);background:var(--ink);border-radius:2px}
+[data-lab=timers] .lab-note{line-height:1.8}

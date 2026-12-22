@@ -3,6 +3,6 @@
     <div class="cover"><img src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}" loading="lazy" width="1672" height="941"></div>
     {% include meta.html %}
     <h2>{{ post.title | escape }}</h2>
-    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 95 | escape }}</p>
+    <p>{{ post.description | default: post.excerpt | strip_html | escape }}</p>
   </a>
 </article>

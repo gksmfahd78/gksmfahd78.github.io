@@ -4,11 +4,12 @@ layout: default
 <div class="track" aria-hidden="true"></div>
 <article class="entry">
   <header class="posthead">
-    {% assign post = page %}{% include meta.html %}
-    <h1>{{ page.title | escape }}</h1>
-    <p>{{ page.description | escape }}</p>
+    <div>
+      {% assign post = page %}{% include meta.html %}
+      <h1>{{ page.title | escape }}</h1>
+    </div>
+    <img class="landscape" src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}" width="1672" height="941">
   </header>
-  <img class="landscape" src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}" width="1672" height="941">
   <details class="contents" hidden>
     <summary>이 글의 목차<span></span></summary>
     <ol></ol>
@@ -41,10 +42,22 @@ layout: default
       {% if page.repo %}<a class="more" href="https://github.com/{{ page.repo | escape }}">GitHub에서 보기 <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}
       <button class="more" id="copy-link"><svg aria-hidden="true"><use href="#link"></use></svg><span role="status">링크 복사</span></button>
     </div>
+    {% assign reading = site.data.reading[page.slug] %}
+    {% assign follow = site.posts | where: "slug", reading.slug | first %}
+    {% if reading and follow %}
+    <a class="related-post" href="{{ follow.url }}">
+      <img loading="lazy" width="144" height="94" src="{{ follow.cover | escape }}" alt="">
+      <div><small>이어서 읽기 · {{ reading.context | escape }}</small>
+        <strong>{{ follow.title | escape }}</strong>
+      </div>
+      <svg aria-hidden="true"><use href="#arrow"></use></svg>
+    </a>
+    {% else %}
     <div class="nextrow">
       {% if page.previous %}<a href="{{ page.previous.url }}"><small>이전 글</small>{{ page.previous.title | escape }}</a>{% endif %}
       {% if page.next %}<a href="{{ page.next.url }}"><small>다음 글</small>{{ page.next.title | escape }}</a>{% endif %}
     </div>
+    {% endif %}
     <a class="back" href="/posts/">모든 글 보기</a>
   </footer>
 </article>
