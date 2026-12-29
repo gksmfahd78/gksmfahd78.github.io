@@ -290,6 +290,14 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 .project-detail .text h2{margin-top:36px}
 .project-detail figure{margin-block:28px}
 .project-detail figcaption{margin-top:10px}
+.news-screens{display:grid;grid-template-columns:minmax(0,3.79fr) minmax(0,1fr);gap:12px;margin:32px 0;align-items:start}
+.news-screens figcaption{grid-column:1/-1;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+.news-screens .zoomable svg{width:25px;height:25px;right:6px;bottom:6px}
+.text img[src$="/news-flow.png"],#photo-viewer img[src$="/news-flow.png"]{background:#fff}
+@media(max-width:570px){
+  .news-screens{grid-template-columns:1fr;justify-items:center;gap:16px}
+  .news-screens .zoomable:nth-child(2){max-width:235px}
+}
 .work,.honor{scroll-margin-top:24px}
 .work:target h2,.honor:target h2{color:var(--green)}
 .worklinks{gap:8px 18px;margin-top:14px}
