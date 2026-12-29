@@ -1,0 +1,13 @@
+{% assign topics = site.posts | where: "series", include.series | sort: "part" %}
+<section class="development" id="development" aria-label="{{ include.series | escape }}">
+  <h2>{{ include.series | escape }}</h2>
+  <ol>
+  {% for note in topics %}
+    <li><a href="{{ note.url }}">
+      <img src="{{ note.cover }}" width="96" height="54" alt="" loading="lazy" decoding="async">
+      <span><small>{{ note.subject | escape }}</small><strong>{{ note.title | escape }}</strong></span>
+      <svg aria-hidden="true"><use href="#arrow"></use></svg>
+    </a></li>
+  {% endfor %}
+  </ol>
+</section>

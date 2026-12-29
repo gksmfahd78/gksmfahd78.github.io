@@ -26,7 +26,7 @@ ourroad:
   slug: wayo-plan
   context: 여행을 준비하는 사람을 위한 이동 안내
 wayo-plan:
-  slug: ourroad
+  slug: ourroad-walk
   context: 이동 조건에 맞춰 보행 경로를 고르는 방법
 yogul-studio:
   slug: discord-voice
@@ -35,7 +35,7 @@ discord-voice:
   slug: yogul-studio
   context: 녹음한 대사에서 원하는 장면을 찾으려면
 doc3d:
-  slug: ourroad
+  slug: ourroad-land
   context: 항공사진의 한 픽셀을 보행로와 연결하기
 amicom-return:
   slug: wayo-plan

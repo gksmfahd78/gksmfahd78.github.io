@@ -7,9 +7,23 @@ layout: default
   <header>
     <a class="more" href="/projects/#{{ page.project }}">프로젝트 소개</a>
     <h1>{{ page.title | escape }}</h1>
+    {% if project.role %}
+    <p class="project-intro">{{ page.summary | escape }}</p>
+    <dl class="project-facts">
+      {% if snapshot %}<dt>수상</dt><dd><a href="/awards/#{{ snapshot.id }}">{{ snapshot.date_label | slice: 0, 4 }} {{ snapshot.title | escape }} {{ snapshot.award | escape }}</a><span>{{ snapshot.category | escape }}</span></dd>{% endif %}
+      <dt>팀 구성</dt><dd>{{ project.team | escape }}</dd>
+      <dt>담당 업무</dt><dd>{{ project.role | escape }}</dd>
+      <dt>사용 기술</dt><dd>{{ project.stack | escape }}</dd>
+    </dl>
+    <nav class="project-jump" aria-label="프로젝트 주요 내용">
+      <a href="#demo">시연 영상</a><a href="#screens">앱 화면</a><a href="#architecture">시스템 구성</a><a href="#development">개발 노트</a>
+    </nav>
+    {% else %}
     <div class="meta"><span>{{ page.category | escape }}</span>{% if project.stack %}<span>{{ project.stack | escape }}</span>{% endif %}</div>
+    {% endif %}
   </header>
   <div class="text">{{ content }}</div>
+  {% if project.series %}{% include development.html series=project.series %}{% endif %}
   <footer class="record-links">
     {% if snapshot %}
       <a href="{{ snapshot.article }}">{{ snapshot.title | escape }} 회고록 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>

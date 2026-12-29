@@ -9,6 +9,9 @@
     - file: ourroad-buses.png
       alt: 진주 시내버스의 노선 번호와 위치를 보여 주는 지도
   demo: /projects/ourroad/#demo
+  series: 모두의 길 개발 노트
+  team: 4인 팀
+  role: 토지피복 모델 · 경로 탐색 모델 · 버스 위치 보정 · Android 음성 검색 개선
   desc: 이동약자가 계단과 급경사를 피해 걷기 편한 길을 찾고, 정류장에서 휴대폰 카메라로 버스 번호를 확인할 수 있는 서비스입니다.
   stack: Python · C++ · TypeScript · React Native
 - name: Stork Delivery

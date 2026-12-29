@@ -290,6 +290,41 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 .project-detail .text h2{margin-top:36px}
 .project-detail figure{margin-block:28px}
 .project-detail figcaption{margin-top:10px}
+.project-intro{font-size:18px;line-height:1.75;color:var(--text)}
+.project-facts{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px 14px;margin:20px 0 12px;padding:17px 0;border-block:1px solid var(--border);font-size:16px;line-height:1.55}
+.project-facts dt{font-weight:650;color:var(--text)}
+.project-facts dd{margin:0}
+.project-facts dd a{font-weight:720;color:var(--green)}
+.project-facts span{display:block;color:var(--text);font-size:14px;margin-top:2px}
+.project-jump,.note-origin{display:flex;gap:6px 20px;flex-wrap:wrap;color:var(--green);font-size:15px;font-weight:650}
+.project-jump a,.note-origin a{display:inline-flex;min-height:36px;align-items:center}
+.project-jump a:hover,.note-origin a:hover,.project-facts dd a:hover{text-decoration:underline;text-underline-offset:4px}
+.note-origin{margin-top:10px}
+.road-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:15px;line-height:1.55;text-align:center}
+.road-flow>div{--route-color:var(--green);--route-tint:var(--mint);background:var(--route-tint);padding:18px;border-radius:14px}
+.road-flow>div+div{--route-color:var(--blue);--route-tint:var(--sky)}
+.road-flow>div strong{color:var(--route-color);font-size:17px}
+.text .road-flow ol{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:24px}
+.text .road-flow li{position:relative;background:var(--paper);padding:11px 7px;border-radius:9px;margin:0}
+.road-flow li b{display:block;color:var(--ink)}
+.road-flow li+li::before{content:"↓";position:absolute;top:-24px;line-height:24px;left:0;right:0;color:var(--route-color);font-weight:700}
+.road-flow figcaption{grid-column:1/-1}
+.development{margin:42px 0 32px}
+.development h2{font-size:23px;margin-bottom:12px;color:var(--ink)}
+.development ol{margin:0;list-style:none;padding:0;border-top:1px solid var(--border)}
+.development li+li{border-top:1px solid var(--border)}
+.development a{display:grid;grid-template-columns:96px minmax(0,1fr) 18px;align-items:center;gap:16px;padding:14px 0;font-size:17px;line-height:1.5}
+.development img{border-radius:8px;width:100%;height:auto}
+.development small{display:block;color:var(--green);font-size:13px;font-weight:650;margin-bottom:2px}
+.development svg{color:var(--muted);width:17px;height:17px}
+@media(max-width:610px){
+  .project-facts{grid-template-columns:4.4em minmax(0,1fr);gap:10px;font-size:15px}
+  .project-intro{font-size:17px}
+  .project-jump{gap:3px 14px;font-size:14px}
+  .road-flow{grid-template-columns:1fr}
+  .development a{grid-template-columns:76px minmax(0,1fr);font-size:16px;gap:12px}
+  .development svg{display:none}
+}
 .road-demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#111}
 .road-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .text .road-chapters a{display:flex;justify-content:center;align-items:center;gap:7px;background:var(--wash);border-radius:9px;min-height:44px;padding:7px 2px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.45}

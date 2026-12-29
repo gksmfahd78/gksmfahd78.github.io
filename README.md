@@ -55,6 +55,8 @@ tags: ["프론트엔드", "모바일"]
 
 3분-뉴스의 검색 결과와 PC·모바일 화면은 [당시 발표 자료](https://github.com/kbs4674/news-summary/blob/master/public/PPT_8_Team.pptx) 6~7쪽에 실린 캡처입니다. [서비스 흐름도](https://github.com/kbs4674/news-summary/blob/master/public/work_process.png)와 [시연 영상](https://youtu.be/XbJwVf-J9js)은 팀 저장소에 남아 있습니다.
 
-대회 및 프로젝트 글은 공개 코드와 수상 기록을 바탕으로 작성했습니다. 글 표지의 그림은 AI로 만든 삽화입니다. 수상 사진은 직접 참여한 대회에서 찍었고, 게임 소개와 본문에는 실제 실행 화면을 실었습니다. [Pretendard](assets/diary/LICENSE.txt)의 글꼴 라이선스와 기존 템플릿의 [MIT 라이선스](LICENSE)를 함께 보관합니다.
+대회 및 프로젝트 글은 공개 코드와 수상 기록을 바탕으로 작성했습니다. 표지에는 AI 삽화와 직접 그린 도식을 사용합니다. 수상 사진은 직접 참여한 대회에서 찍었고, 게임 소개와 본문에는 실제 실행 화면을 실었습니다. [Pretendard](assets/diary/LICENSE.txt)의 글꼴 라이선스와 기존 템플릿의 [MIT 라이선스](LICENSE)를 함께 보관합니다.
+
+[모두의 길 개발 노트](https://gksmfahd78.github.io/projects/ourroad/#development)는 각 글의 `part` 순서로 정렬합니다. 토지피복 글의 도식은 표본 추출 원리를 설명하는 예시입니다. 구간별 막대그래프에는 [수원 공개 보행망 자료](https://github.com/ajoupj/OurRoad/tree/95ba92bb08c6e964f80022c24a595985c13b1165/apps/mobile/assets/offline)를 사용했습니다. 도보 경로와 버스 위치 실험은 테스트용 지도에서 작동합니다.
 
 프로젝트 목록의 지문 확인 화면 세 장은 [FIDO 해커톤 팀의 초기 시안](https://github.com/lattemariadb/android-prototype/tree/16da7a430a297ad5b5235eafa40fd0da2cc230ac)입니다. 딥러닝 실습 그림은 [XOR 진리표와 그래프](https://github.com/gksmfahd78/deep-learning-study/blob/master/ch10/img/xorgraphandxorgate.png)를 사용했습니다. PUBG Total의 도식은 [세 명을 차례로 조회한 예시](_posts/2026-12-21-pubg-three-names.md)를 바탕으로 그렸습니다.

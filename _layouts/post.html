@@ -22,6 +22,7 @@ layout: default
     {{ content }}
   </div>
   <footer class="postfoot">
+    {% if page.development %}{% include development.html series=page.development %}{% endif %}
     {% if page.kind == '대회 후기' %}
       {% assign snapshot = site.data.awards | where: "article", page.url | first %}
       <div class="record-links post-record" id="award">
@@ -36,6 +37,7 @@ layout: default
     {% endif %}
     {% if page.series %}
       {% assign series_posts = site.posts | where: "series", page.series %}
+      {% if page.part %}{% assign series_posts = series_posts | sort: "part" %}{% endif %}
       <aside class="reading-list" aria-label="{{ page.series | escape }}">
         <h2>{{ page.series | escape }} · {{ series_posts | size }}편</h2>
         <ol>
@@ -43,6 +45,7 @@ layout: default
           <li>{% if part.url == page.url %}<strong aria-current="page">{{ part.title | escape }}</strong>{% else %}<a href="{{ part.url }}">{{ part.title | escape }}</a>{% endif %}</li>
           {% endfor %}
         </ol>
+        {% if page.project %}<div class="note-origin"><a href="/projects/{{ page.project }}/">프로젝트 소개</a><a href="/posts/{{ page.project }}/">대회 회고</a></div>{% endif %}
       </aside>
     {% endif %}
     {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}

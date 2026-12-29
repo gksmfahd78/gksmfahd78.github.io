@@ -1,0 +1,17 @@
+<svg viewBox="0 0 800 450" width="800" height="450" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>두 방향의 노선 사이에 수신된 GPS와 정류장을 지난 버스</title>
+<rect width="800" height="450" fill="#d8e8f4"/>
+<g fill="#c4d8e8"><rect x="10" y="170" width="140" height="110" rx="12"/><rect x="170" y="170" width="75" height="110" rx="12"/><rect x="590" y="170" width="145" height="110" rx="12"/></g>
+<path d="M43 -50L464 513M620 -30L830 226" stroke="#f4fafc" fill="none" stroke-width="24"/>
+<path d="M0 91H800M0 353H800" stroke="#516d89" stroke-width="98"/>
+<path d="M0 91H800M0 353H800" stroke="#e9f4ff" stroke-width="5" stroke-dasharray="32 20"/>
+<g stroke="white" stroke-width="11" fill="none"><path d="M186 67L159 91L186 115M664 67L637 91L664 115M676 328L703 353L676 378"/></g>
+<path d="M365 91V353" stroke="#355b87" stroke-width="4" stroke-dasharray="6 8"/>
+<circle cx="365" cy="222" r="74" fill="#2575ff" opacity=".14"/>
+<circle cx="365" cy="222" r="38" fill="#2575ff" opacity=".25"/>
+<circle cx="365" cy="222" r="20" fill="#2764c9" stroke="white" stroke-width="7"/>
+<g transform="translate(86 243)"><rect x="24" y="10" width="10" height="115" rx="4" fill="#132e58"/><circle cx="29" cy="15" r="32" stroke="#fff" stroke-width="6" fill="#175d91"/><path d="M19 0V30M20 1Q46 -1 34 14Q54 26 20 28" fill="none" stroke="white" stroke-width="5"/></g>
+<g transform="translate(386 274)"><rect width="233" height="103" rx="17" fill="#ffbc52"/><rect x="0" y="61" width="233" height="25" fill="#ffe3a5"/>
+<g fill="#1a3d61"><rect x="14" y="14" width="48" height="41" rx="6"/><rect x="72" y="14" width="48" height="41" rx="6"/><rect x="130" y="14" width="23" height="41" rx="5"/><rect x="163" y="14" width="56" height="76" rx="5"/><circle cx="41" cy="100" r="21"/><circle cx="190" cy="100" r="21"/></g>
+<g fill="white"><circle cx="41" cy="100" r="9"/><circle cx="190" cy="100" r="9"/></g></g>
+</svg>

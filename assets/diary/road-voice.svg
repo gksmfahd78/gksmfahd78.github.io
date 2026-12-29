@@ -1,0 +1,37 @@
+<svg viewBox="0 0 800 450" width="800" height="450" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>음성 파형과 역 이름에서 달라진 초성 ㄴ과 ㅇ</title>
+<rect width="800" height="450" fill="#f0e8ff"/>
+<circle cx="55" cy="425" r="182" fill="#e0d6fa"/><circle cx="740" cy="42" r="152" fill="#ddd7fe"/>
+<path d="M100 53H695Q730 53 730 88V202Q730 236 695 236H214L155 275V236H100Q65 236 65 202V88Q65 53 100 53Z" fill="#fff"/>
+<circle cx="164" cy="145" r="65" fill="#6356ad"/>
+<rect x="149" y="105" width="30" height="55" rx="15" fill="#fff"/>
+<path d="M136 142A28 28 0 0 0 192 142M164 170V184M148 184H180" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="7"/>
+<g stroke-linecap="round" stroke-width="9"><path d="M267 136v18" stroke="#756bca"/>
+<path d="M284 129v32" stroke="#756bca"/>
+<path d="M301 124v42" stroke="#756bca"/>
+<path d="M318 102v86" stroke="#756bca"/>
+<path d="M335 121v48" stroke="#756bca"/>
+<path d="M352 126v38" stroke="#756bca"/>
+<path d="M369 110v70" stroke="#756bca"/>
+<path d="M386 90v110" stroke="#756bca"/>
+<path d="M403 109v72" stroke="#756bca"/>
+<path d="M420 137v16" stroke="#756bca"/>
+<path d="M437 131v28" stroke="#756bca"/>
+<path d="M454 121v48" stroke="#756bca"/>
+<path d="M471 133v24" stroke="#756bca"/>
+<path d="M488 111v68" stroke="#756bca"/>
+<path d="M505 94v102" stroke="#756bca"/>
+<path d="M522 122v46" stroke="#756bca"/>
+<path d="M539 113v64" stroke="#c87151"/>
+<path d="M556 88v114" stroke="#c87151"/>
+<path d="M573 113v64" stroke="#c87151"/>
+<path d="M590 125v40" stroke="#c87151"/>
+<path d="M607 118v54" stroke="#c87151"/>
+<path d="M624 136v18" stroke="#c87151"/>
+<path d="M641 117v56" stroke="#c87151"/>
+<path d="M658 124v42" stroke="#c87151"/>
+<path d="M675 132v26" stroke="#c87151"/></g>
+<rect x="304" y="270" width="143" height="128" rx="23" fill="#fff"/>
+<rect x="584" y="270" width="143" height="128" rx="23" fill="#fff"/>
+<g fill="none" stroke-width="12" stroke-linejoin="round"><path d="M344 300V365H408" stroke="#c87151"/><path d="M479 334H550M526 310L550 334L526 358" stroke="#887cb9" stroke-width="8"/><circle cx="655" cy="334" r="36" stroke="#6356ad"/></g>
+</svg>
