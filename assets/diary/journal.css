@@ -125,7 +125,19 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .posthead{margin-bottom:36px}
 .posthead h1{font-size:clamp(32px,4vw,46px);line-height:1.25;margin:19px 0;letter-spacing:-.053em;text-wrap:balance}
 .text{font-size:18px;color:var(--text);line-height:1.95;margin-top:48px;letter-spacing:-.017em}
-.about .text{margin-top:26px}
+.about h1 span{color:var(--green)}
+.about header p{font-size:clamp(18px,2vw,21px);font-weight:560;line-height:1.65;margin-top:14px;letter-spacing:-.035em;text-wrap:balance}
+.about .text{margin-top:32px;line-height:1.85;text-wrap:pretty}
+.about-links{margin-top:34px;border-top:1px solid var(--border);padding-top:20px}
+.about-links .record-links{margin-top:0;gap:0 22px;font-style:normal}
+.about-links .record-links a{min-height:38px}
+.about-links nav a{color:var(--text);font-weight:520}
+.about-links .former-award:not(:target){display:none}
+.about-links .former-award:target{flex-basis:100%;color:var(--green)}
+@media(max-width:480px){
+  .about-links address a:first-child{flex-basis:100%}
+  .about-links nav.record-links{justify-content:flex-start;gap:0 16px}
+}
 .text h2,.text h3{font-size:27px;color:var(--ink);margin:52px 0 16px}
 .text h3{font-size:22px}
 .text p,.text ul,.text ol,.text blockquote,.text pre,.text table{margin-bottom:1.32em}

@@ -1,24 +1,40 @@
 ---
 layout: default
-title: 소개
+title: 이동현 소개
 nav: about
-description: Unity로 게임을 만들고, 모바일 앱과 방송 도구를 개발하는 이동현입니다.
+description: 사진 속 문서와 글자를 읽는 소프트웨어를 개발하는 이동현입니다. 게임을 즐기고, 일상에서 직접 써 보고 싶은 도구를 만듭니다.
 ---
 <article class="shelf about">
-  <h1>개발자 이동현입니다.</h1>
+  <header>
+    <h1>안녕하세요, <span>이동현</span>입니다.</h1>
+    <p>“이런 게 하나 있으면 편하겠다” 싶은 걸 직접 만드는 개발자입니다.</p>
+  </header>
+
   <div class="text">
-    <p>게임을 만들기도 하고, 게임하다가 필요한 게 생기면 그걸 만들기도 합니다.</p>
-    <p>Once Human에서는 같은 팀에 특성을 배운 사람이 있어도 어느 캐릭터로 접속해야 하는지까지 알아야 합니다. 그래서 <a href="/posts/memetic-ocr/">메메틱 기록장</a>에 게임 화면을 붙여 넣으면 특성을 읽어서 캐릭터별로 찾아볼 수 있게 했습니다. 녹화한 게임에서 기억나는 대사로 장면을 찾는 기능은 제가 만든 방송 앱 <a href="/posts/yogul-studio/">요굴스튜디오</a>에 넣었습니다.</p>
-    <h2 id="awards">대회와 프로젝트</h2>
-    <p>대회에서 만든 게임을 몇 년 뒤에 다시 꺼내 쓰기도 합니다. 2018년 인디게임 위크엔드에서 만든 <a href="https://github.com/gksmfahd78/unity-rule-platformer">Unity to Unity</a>의 이동 코드는 2020년 하이톤에서 <a href="/projects/stork-delivery/">황새를 움직일 때</a> 다시 썼습니다.</p>
-    <p id="appjam">2019년 앱잼에서 만든 <a href="/posts/appjam-railroad/">Railroad</a>는 7년 뒤에 <a href="/posts/wasteland-cargo/">Unity 6로 옮겼습니다</a>. 주인공은 같은 보안관인데, 이번에는 산타 대신 열차를 구합니다.</p>
-    <p>단국대학교 소확행 해커톤에서는 기사 요약을 웹과 카카오톡으로 전하는 <a id="dankook" href="/projects/three-line-news/">3분-뉴스</a>를 만들었습니다. 이동약자를 위한 길안내 서비스 <a id="space" href="/projects/ourroad/">모두의 길</a>에서는 토지피복 모델과 경로 탐색 모델을 맡았습니다.</p>
-    <div class="record-links">
-      <a href="/awards/">수상 기록</a>
-      <a href="/retrospectives/">대회 회고록</a>
-      <a href="/projects/">프로젝트 소개</a>
-    </div>
-    <h2>연락처</h2>
-    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a>　·　<a href="https://github.com/{{ site.github_username }}">GitHub</a>　·　<a href="{{ site.portfolio }}">포트폴리오</a></p>
+    <p>회사에서는 사진 속 문서와 글자를 인식하는 소프트웨어를 만들어요. 휴대폰으로 비스듬히 찍은 신분증을 반듯하게 펴고, 거기에 적힌 글자를 읽는 게 제 일입니다. 요즘은 직접 학습한 모델을 C++ 영상처리 엔진에 연결하고 있어요.</p>
+
+    <p>저는 게임을 하는 것도, 만드는 것도 좋아합니다. 한번은 친구들과 게임을 하다가 누가 어떤 특성을 배웠는지 매번 물어보는 게 번거로워서 같이 쓸 <a href="/posts/memetic-ocr/">기록장</a>을 만들었어요.</p>
+
+    <p>그런데 캐릭터가 셋이면 채울 칸만 서른 개예요. 게임 화면에 다 적혀 있는 걸 굳이 손으로 옮겨 적어야 하나 싶었죠. 그래서 게임 화면을 붙여 넣으면 기록장이 특성 이름을 읽고 빈칸을 채우도록 했습니다. 회사에서 다루던 문자 인식을 게임에도 써먹게 된 거죠.</p>
+
+    <p>제가 좋아하는 건 이렇게 직접 써 보면서 더 편한 방법을 찾아가는 과정이에요. 어떤 기능이 필요할지 기획하고 화면을 그리는 일에도, 서비스를 운영하면서 조금씩 고쳐 나가는 일에도 관심이 많습니다.</p>
+
+    <p>이곳에는 그 과정을 남기고 있어요. 해커톤에서 팀원들과 어떤 고민을 했는지, 몇 년 전에 짠 코드를 다시 꺼내 보니 뭐가 아쉬웠는지도 씁니다.</p>
   </div>
+
+  <footer class="about-links">
+    <address class="record-links" aria-label="연락처와 프로필">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub <svg aria-hidden="true"><use href="#out"></use></svg></a>
+      <a href="{{ site.portfolio }}">포트폴리오 <svg aria-hidden="true"><use href="#out"></use></svg></a>
+    </address>
+    <nav class="record-links" aria-label="블로그 둘러보기">
+      <a href="/projects/">프로젝트 소개</a>
+      <a href="/retrospectives/">대회 회고록</a>
+      <a id="awards" href="/awards/">수상 기록</a>
+      {% for award in site.data.awards %}
+      <a class="former-award" id="{{ award.id }}" href="/awards/#{{ award.id }}">{{ award.subject | escape }} 수상 기록 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      {% endfor %}
+    </nav>
+  </footer>
 </article>
