@@ -22,7 +22,7 @@
   function busDemo(box) {
     box.innerHTML = `
       <div class="lab-caption">모두의 길 · 가상 노선</div>
-      <div class="lab-title">마지막 정류장을 알면 어느 길일까?</div>
+      <div class="lab-title">마지막으로 지난 정류장과 버스 위치</div>
       <div class="buttons" role="group" aria-label="마지막 정류장 정보">
         <button type="button" aria-pressed="false">정보 없음</button>
         <button type="button" aria-pressed="true">1001번 통과</button>
@@ -73,7 +73,7 @@
     const catalogue = ['연료 정제 시설 강화','전기로: 비용 절감, 효율 증가'];
     box.innerHTML = `
       <div class="lab-caption">메메틱 기록장 · 자동 배정 예시</div>
-      <div class="lab-title">공백과 순서를 바꿔 보세요</div>
+      <div class="lab-title">공백에 따라 달라지는 등록 결과</div>
       <div class="buttons" role="group" aria-label="두 이름 사이 공백">
         <button type="button" value="1">한 칸</button>
         <button type="button" value="2">두 칸</button>
@@ -131,7 +131,7 @@
     ];
     box.innerHTML = `
       <div class="lab-caption">모두의 길 · 보행 경로 탐색</div>
-      <div class="lab-title">정류장까지 어느 길로 갈까요?</div>
+      <div class="lab-title">정류장까지 가는 두 길</div>
       <div class="buttons" role="group" aria-label="경로 선택 기준">
         <button type="button" value="distance">거리만</button>
         <button type="button" value="green">녹지 선호</button>
@@ -223,7 +223,7 @@
   function namesDemo(box) {
     box.innerHTML = `
       <div class="lab-caption">화면에 추가한 기록 · 모든 조회가 성공한 경우</div>
-      <label>인식 결과를 A, B, C로 입력해 보세요.
+      <label>인식한 닉네임 순서 (A, B, C)
         <input type="text" maxlength="12" value="ABC" autocomplete="off" spellcheck="false">
       </label>
       <div class="buttons" role="group" aria-label="예시 입력">
