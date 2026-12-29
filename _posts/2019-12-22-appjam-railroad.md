@@ -13,60 +13,31 @@ tags:
 - C#
 - 게임잼
 written: '2026-12-21'
+development: Railroad 개발 노트
 ---
 
 2019년 크리스마스를 나흘 앞두고 제19회 앱잼에 참가했다. 주제가 ‘선물’이었다. 우리 팀은 선물 상자에 총을 넣었다.
 
 ![객차에서 선물 상자를 발견한 보안관](/assets/diary/railroad.jpg)
 
-악당들이 크리스마스를 없애겠다며 산타를 납치하고 선물까지 훔쳐 열차로 도망간다. 그 뒤를 쫓아 열차에 올라탄 보안관이 플레이어다. 상자를 열어 총을 구하고 적을 잡아 탄창을 채운다. 마지막엔 보스를 잡고 조종실에 들어가 폭주하는 열차를 멈춰야 한다.
+악당들이 크리스마스를 없애겠다며 산타를 납치하고 선물까지 훔쳐 열차로 도망간다. 플레이어는 악당을 쫓아 열차에 올라탄 보안관이다. 상자를 열어 총을 구하고 적을 잡아 탄창을 채운다. 마지막엔 보스를 잡고 조종실에 들어가 폭주하는 열차를 멈춰야 한다.
 
-총 말고도 아이템을 여럿 만들었다. [앱잼 발표 자료](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Public/%EA%B2%8C%EC%9E%84_%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8_%EB%A0%88%EC%9D%BC%EB%A1%9C%EB%93%9C.pptx)에 필요할 때 꺼내 쓰는 것과 갖고만 있어도 효과가 있는 걸 나눠서 적어 뒀다.
+그 밖에 상자에서 나오는 아이템은 [앱잼 발표 자료](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Public/%EA%B2%8C%EC%9E%84_%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8_%EB%A0%88%EC%9D%BC%EB%A1%9C%EB%93%9C.pptx)에 두 종류로 나눠 적어 뒀다. 필요할 때 꺼내 쓰는 것과 갖고만 있어도 효과가 생기는 것.
 
-그렇게 다섯 명이 12월 21일부터 22일까지 24시간 동안 2D 로그라이크 액션 게임 **Railroad**를 만들었다. 엔터테인먼트 부문 장려상(3위)을 받았다.
+12월 21일부터 22일까지 다섯 명이 24시간 동안 만든 게임이 [Railroad](/projects/railroad/)다. 내가 맡은 건 열차를 조립하고 그 안에 적을 배치하는 일이었다.
 
 ## 열차 한 대를 만드는 순서
 
-내가 맡은 건 열차와 적 배치였다. 보스까지 갔다가 죽으면 열차 맨 뒤부터 다시 시작해야 한다. 어차피 다시 가야 할 길이라면 갈 때마다 조금씩 달라지게 해 봤다.
+보스 앞에서 죽으면 열차 맨 뒤부터 다시 시작한다. 다음 판에서도 같은 방을 지나 같은 자리의 적을 잡아야 한다면, 보스 방까지 가는 길이 금방 지루해진다.
 
-처음엔 [출발칸 하나, 보스 방, 조종실](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L142-L190)만 자리가 정해져 있다. 보스를 잡고 나면 바로 조종실로 가야 하니까 그 두 칸을 맨 끝에 붙였다. 출발칸에서 보스 방까지는 Unity에서 미리 만들어 둔 객차 중에 하나씩 무작위로 뽑아서 이어 붙인다.
+그래도 순서를 바꿀 수 없는 곳이 있었다. 시작부터 조종실이 나와 버리면 산타를 구하기도 전에 열차를 세우게 된다. 그래서 [출발칸 하나와 마지막 두 칸](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L142-L190)은 고정했다. 나머지는 미리 만들어 둔 객차 중에서 한 칸씩 뽑아 통로로 이었다.
 
-연달아 같은 객차가 걸릴 때도 있다. 통로를 건넜는데 방금 잡은 적이 똑같은 자리에 또 서 있으면 옆 칸에 오긴 한 건지 헷갈릴 만하다. 그래서 객차를 다 붙인 다음에 적의 종류와 위치를 따로 뽑았다.
+객차 중심에서 다음 칸 중심까지는 14.2유닛이다. 맨 뒤 객차의 중심을 0에 두고 다음 칸을 14.2에 놓았다. 그 사이 7.1에 통로를 붙였다. 같은 객차를 연달아 뽑으면 통로를 건넜는데 방금 있던 방으로 돌아온 것처럼 보인다. 가구 배치가 같아도 적은 다른 데서 튀어나올 수 있게 몬스터 종류와 등장 위치를 따로 뽑았다.
 
-객차 사이에는 짧은 통로가 있다. 객차 중심에서 옆 칸 중심까지 14.2유닛이라 통로는 절반인 7.1유닛을 옮겨 붙였다.
-
-```csharp
-TrainPrefabX += 14.2f;
-BridgePrefabX += 7.1f;
-GameObject bridge = Instantiate(middle_Bridge, new Vector2(BridgePrefabX, -1.75f), Quaternion.identity);
-BridgePrefabX += 7.1f;
-```
-
-처음 두 칸이 가로 좌표 0과 14.2에 있으면 통로가 7.1에 놓인다. 거기서 반 칸 더 가서 두 번째 객차 중심에 맞춰 놓은 게 마지막 줄이다. 다음에 같은 코드를 돌리면 두 번째 통로는 21.3에 생긴다.
-
-객차가 생길 때마다 `Trains` 배열에 넣고 바닥에 순번을 붙였다. 세 번째 칸에서 네 번째 칸으로 넘어가면 바닥의 `groundIndex`가 2에서 3으로 바뀐다. 두 칸이 똑같이 생겨도 [카메라](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L83-L87)는 `Trains[3]`을 찾아가면 됐다.
-
-## 적이 나올 자리는 열 곳인데 쓴 건 아홉 곳
-
-2026년에 NHN 해커톤 예선을 준비하면서 내가 만들었던 열차를 Unity 6로 옮겼다. 앱잼 때 짠 적 배치 코드에는 이런 로그가 남아 있다.
-
-`Debug.Log("생성 + " + i);`
-
-객차 중심에서 [좌우로 범위](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawnPoint.cs#L24-L32)를 잡고 그 안에 [적이 나올 자리](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawnPoint.cs#L45-L63)를 열 군데 만든다. 자리를 하나 만들 때마다 찍히니까 마지막 줄은 ‘생성 + 9’다. 여기까지는 열 자리가 다 있다. 내가 잘못 쓴 건 이 중에서 [한 자리를 고르는 첫 줄](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MonsterSpawn.cs#L51-L80)이었다.
-
-```csharp
-int spawnpoint = Random.Range(0, monsterSpawnRule-1);
-int monsterspawn = Random.Range(0, Monsters.Length);
-```
-
-아래 줄에서 적의 종류를 뽑을 땐 배열 길이를 그대로 썼는데, 바로 위에선 1을 더 뺐다. 정수로 `Random.Range(0, 9)`를 호출하면 0부터 8까지만 나온다. 9번 자리는 매번 비었고, 한 번 쓴 자리도 계속 후보에 남겨 둬서 나머지 아홉 곳엔 적이 겹쳐 나올 수 있었다.
-
-지금이라면 로그를 한 줄 더 넣었을 것 같다. ‘생성 + 9’까지 찍히는 걸로 알 수 있는 건 자리가 열 개 만들어졌다는 것뿐이다. 실제로 적을 어디에 놓았는지는 그다음에 `spawnpoint`를 찍어 봐야 했다.
-
-[새 게임에서는](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MonsterSpawn.cs#L57-L82) 쓸 수 있는 자리를 `pointBag`에 담고 `Random.Range(0, pointBag.Count)`로 뽑았다. 적 하나를 놓을 때마다 그 자리를 목록에서 빼면 마지막 자리까지 쓸 수 있고 겹칠 일도 없다.
+[카메라가 따라갈 곳](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L83-L87)은 바닥에 써 뒀다. 첫 칸부터 0, 1, 2 순서로 번호를 붙였다. 똑같은 객차를 두 번 지나도 발밑의 번호가 2에서 3으로 바뀌면 카메라는 네 번째 칸으로 이동한다.
 
 <details markdown="1">
-<summary>카메라가 출발칸에 있을 때 앞뒤 객차를 켜는 문제</summary>
+<summary>출발칸에서 이전 칸을 찾으면 어떻게 될까?</summary>
 
 카메라 주변의 객차만 켜 두려고 현재 칸과 앞뒤 칸을 찾는 코드를 짰다. [앱잼 버전](https://github.com/gksmfahd78/railroad-santa-rescue/blob/master/Assets/LeeDongHyun/Script/MapSpawn.cs#L100-L125)에서는 앞뒤 칸을 같은 `try` 안에서 찾았다. 출발칸에서 이전 칸인 `Trains[-1]`을 읽다가 예외가 나면 다음 칸을 읽는 줄도 건너뛴다. 예외 처리에서는 이전 칸만 출발칸으로 바꿨다.
 
@@ -76,4 +47,10 @@ int monsterspawn = Random.Range(0, Monsters.Length);
 
 </details>
 
-바닥에 붙인 번호는 [Wasteland Railroad](/posts/wasteland-cargo/)에서도 그대로 썼다. 이번엔 그 번호가 바뀔 때마다 객차 양쪽 문을 닫아 봤는데, 보안관이 문에 끼었다.
+이렇게 만든 게임으로 **제19회 앱잼 엔터테인먼트 부문 장려상(3위)**을 받았다. [당시 팀 사진](/awards/#appjam)도 남아 있다.
+
+<h2 id="적이-나올-자리는-열-곳인데-쓴-건-아홉-곳">7년 뒤에 다시 탄 열차</h2>
+
+2026년 NHN 해커톤 예선을 준비하면서 이 열차를 Unity 6로 옮겼다. 예전 코드에 남겨 둔 로그 하나가 눈에 들어왔다. `생성 + 9`. 적이 나올 자리를 0번부터 9번까지 잘 만들었다고 찍어 둔 줄이었다. 그런데 [정작 마지막 자리엔 적이 나올 수 없게 짜 놨다](/posts/railroad-spawn/).
+
+앱잼 때 바닥에 붙인 번호는 새 게임에서도 요긴했다. 이번에는 번호가 바뀌면 카메라를 옮기면서 객차 양쪽 문도 닫았다. 그랬더니 [보안관이 문에 끼었다](/posts/wasteland-cargo/).

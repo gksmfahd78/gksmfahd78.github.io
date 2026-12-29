@@ -5,6 +5,9 @@ description: "Stork Delivery의 이동 코드로 두 명령이 겹칠 때를 따
 cover: /assets/diary/storkgame.webp
 alt: 초록 언덕 위 징검다리에서 마주 보고 있는 황새와 고양이
 repo: gksmfahd78/stork-delivery
+project: stork-delivery
+subject: 달리기와 대기 타이머
+part: 2
 tags:
 - Unity
 - C#
@@ -14,9 +17,11 @@ date: 2026-12-21 16:52:51 +0900
 series: 직접 해 보는 코드 실험
 ---
 
-황새 앞에 표지판을 두 개 놓는다. 첫 번째에는 ‘1초간 달리기’, 두 번째에는 ‘3초간 기다리기’. 두 표지판 사이를 0.4초 만에 달려가면 황새는 두 번째 표지판 앞에서 **0.6초만 멈췄다가 남은 2.4초 동안 서 있는 자세로 미끄러진다.**
+황새에게 1초 동안 달리라고 했다. 출발한 지 0.4초 만에 ‘3초간 기다리기’ 명령을 받으면 얼마나 멈춰 있을까? 내가 짠 이동 코드대로 시간을 계산해 보니 **0.6초만 멈췄다가 남은 2.4초 동안은 서 있는 자세로 미끄러진다.**
 
-2020년 하이톤에서 [Stork Delivery](https://gksmfahd78.github.io/posts/stork-delivery/)의 황새 이동을 맡았을 때 [Unity to Unity에서 쓰던 코드](https://github.com/gksmfahd78/unity-rule-platformer/blob/master/Assets/Donghyun/Script/MoveAi.cs#L223-L288)를 가져다 썼다. 이번에 그 코드를 읽다가 달리는 중에 다른 명령이 들어오면 어떻게 될지 계산해 봤다. 평지에서 [행동 편집기](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/AiEditor.cs#L89-L110)가 두 명령을 한 번씩만 내리는 경우다.
+2020년 하이톤에서 [Stork Delivery](https://gksmfahd78.github.io/posts/stork-delivery/)의 황새 이동을 맡으면서 [Unity to Unity의 이동 코드](https://github.com/gksmfahd78/unity-rule-platformer/blob/master/Assets/Donghyun/Script/MoveAi.cs#L223-L288)를 다시 썼다. [행동 편집기](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/AiEditor.cs#L89-L110)는 행동을 고를 때 지속 시간도 뽑는다. 장면에 설정한 범위는 [달리기 0.5~1.5초](https://github.com/gksmfahd78/stork-delivery/blob/3c553bff14d156397699e150d1a52fadcc851253/Assets/Scenes/AiEditor.unity#L1296-L1301), [기다리기 2.5~3.5초](https://github.com/gksmfahd78/stork-delivery/blob/3c553bff14d156397699e150d1a52fadcc851253/Assets/Scenes/AiEditor.unity#L9470-L9475)다.
+
+아래 예제에서는 두 범위의 가운데 값인 1초와 3초를 썼다. 평지에서 각 명령이 한 번씩만 들어온다고 가정하고, 속도가 반영되기까지 한 프레임 걸리는 시간은 생략했다.
 
 <div class="reading-demo" data-lab="timers"></div>
 
@@ -52,11 +57,11 @@ void stopWaiting()
 
 자세를 고르는 [`UpdateGraphic`](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L140-L164)에서는 땅을 딛고 있는 황새에게 대기 시간이 얼마나 남았는지부터 확인한다. 출발한 지 1.1초가 됐을 때도 2.3초가 남아 있으니 `LateUpdate`에서 고르는 동작은 여전히 `Stay`다.
 
-실제 움직임은 속도가 바뀐 다음 프레임부터다. [`Update` 앞부분](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L137)에서 가로 속도 `AiVelocity.x`를 계산한 뒤에 타이머를 처리하기 때문이다. 위 예시는 0.1초씩 끊어 계산하면서 이 한 프레임 차이를 생략했다.
+실제 움직임은 속도가 바뀐 다음 프레임부터다. [`Update` 앞부분](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L137)에서 가로 속도 `AiVelocity.x`를 계산한 뒤에 타이머를 처리하기 때문이다.
 
-## 두 번째 표지판을 조금 더 멀리 옮기면
+<h2 id="두-번째-표지판을-조금-더-멀리-옮기면">달리기가 끝난 뒤에 기다리라고 하면</h2>
 
-달리기가 다 끝난 다음에 도착하도록 놓으면 황새는 거기서 3초를 꼬박 기다린다. 표지판이 가까울 때도, 멀 때도 대기 시간이 끝나고 나면 잘 걷는다. 마지막에 걷는지만 확인하는 테스트라면 지금 코드도 통과한다.
+달리기가 끝나고 기다리기 명령이 들어오면 황새는 3초를 꼬박 기다린다. 두 명령이 겹쳤을 때도, 따로 실행됐을 때도 대기 시간이 끝나고 나면 잘 걷는다. 마지막에 걷는지만 확인하는 테스트라면 지금 코드도 통과한다.
 
 고친다면 두 종료 함수에서 각각 속도를 바꾸는 부분을 빼고, 타이머를 둘 다 갱신한 뒤 자세와 속도를 한 번에 정하겠다.
 
@@ -66,4 +71,4 @@ void stopWaiting()
 둘 다 끝났으면             → 걷기 속도, 걷기 자세
 ```
 
-테스트에 한 장면만 더 넣으면 된다. 표지판을 원래 간격으로 돌려놓고 1.1초에 멈춘다. 이때 황새는 `Stay` 자세이고 가로 속도도 0이어야 한다. 3.4초가 지나면 `Walk`로 바뀌면서 걷기 시작한다.
+그래서 테스트를 하나 더 쓴다면 출발한 지 0.4초에 기다리라고 한 뒤 1.1초에 멈춰 보겠다. 이때 황새는 `Stay` 자세이고 가로 속도도 0이어야 한다. 3.4초가 지나면 `Walk`로 바뀌면서 걷기 시작한다.

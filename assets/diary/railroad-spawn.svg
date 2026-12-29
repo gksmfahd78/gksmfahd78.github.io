@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">정수 난수의 상한이 9일 때는 8번까지, 10일 때는 9번까지 뽑힌다.</title>
+  <rect width="640" height="360" fill="#f6f1e7"/>
+  <g font-family="monospace" font-size="24" font-weight="bold" fill="#304054">
+    <text x="36" y="69">Range(0, 9)</text><text x="36" y="207">Range(0, 10)</text>
+    <path stroke="#cec8bc" stroke-width="6" d="M42 122H598M42 260H598"/>
+    <g transform="translate(36 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">0</text></g>
+<g transform="translate(93 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">1</text></g>
+<g transform="translate(150 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">2</text></g>
+<g transform="translate(207 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">3</text></g>
+<g transform="translate(264 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">4</text></g>
+<g transform="translate(321 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">5</text></g>
+<g transform="translate(378 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">6</text></g>
+<g transform="translate(435 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">7</text></g>
+<g transform="translate(492 92)" fill="#304054"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">8</text></g>
+<g transform="translate(549 92)" fill="#efe9dd" stroke="#b04c36" stroke-width="3" stroke-dasharray="5 4"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#a03829" stroke="none">9</text></g>
+<g transform="translate(36 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">0</text></g>
+<g transform="translate(93 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">1</text></g>
+<g transform="translate(150 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">2</text></g>
+<g transform="translate(207 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">3</text></g>
+<g transform="translate(264 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">4</text></g>
+<g transform="translate(321 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">5</text></g>
+<g transform="translate(378 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">6</text></g>
+<g transform="translate(435 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">7</text></g>
+<g transform="translate(492 230)" fill="#235451"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">8</text></g>
+<g transform="translate(549 230)" fill="#11816a"><rect width="49" height="60" rx="8"/><text x="24.5" y="40" font-size="28" text-anchor="middle" fill="#fff" stroke="none">9</text></g>
+  </g>
+</svg>

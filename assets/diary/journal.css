@@ -299,6 +299,16 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 .project-jump,.note-origin{display:flex;gap:6px 20px;flex-wrap:wrap;color:var(--green);font-size:15px;font-weight:650}
 .project-jump a,.note-origin a{display:inline-flex;min-height:36px;align-items:center}
 .project-jump a:hover,.note-origin a:hover,.project-facts dd a:hover{text-decoration:underline;text-underline-offset:4px}
+.project-detail .train-order{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;list-style:none;padding:0;gap:16px;margin:26px 0;line-height:1.5}
+.project-detail .train-order li{position:relative;margin:0;padding:14px 3px;background:var(--wash);color:var(--ink);font-size:16px;text-align:center;font-weight:700;border-radius:10px}
+.train-order li+li::before{content:"";position:absolute;right:100%;width:16px;height:4px;top:calc(50% - 2px);background:var(--border)}
+.project-detail .train-order li:nth-child(2){background:var(--mint);color:var(--green)}
+.train-order small{display:block;font-size:14px;font-weight:520;margin-top:2px}
+@media(max-width:530px){
+  .project-detail .train-order{grid-template-columns:1fr;gap:10px}
+  .project-detail .train-order li{display:flex;align-items:center;justify-content:space-between;padding:9px 16px}
+  .train-order li+li::before{top:auto;bottom:100%;left:28px;height:10px;width:4px}
+}
 .note-origin{margin-top:10px}
 .road-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:15px;line-height:1.55;text-align:center}
 .road-flow>div{--route-color:var(--green);--route-tint:var(--mint);background:var(--route-tint);padding:18px;border-radius:14px}

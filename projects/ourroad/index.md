@@ -4,6 +4,10 @@ project: ourroad
 nav: projects
 title: 모두의 길 (Our Road)
 category: 이동약자 맞춤형 길안내
+sections:
+  - {id: demo, label: 시연 영상}
+  - {id: screens, label: 앱 화면}
+  - {id: architecture, label: 시스템 구성}
 cover: /assets/diary/ourroad-poster.jpg
 alt: 휴대폰에서 도보 경로를 고르는 모습과 모두의 길 앱을 나란히 보여 주는 시연 장면
 summary: 휠체어가 지나갈 수 있는 보도를 찾고, 정류장에서 휴대폰 카메라로 버스 번호를 확인할 수 있는 이동약자 맞춤형 길안내 서비스입니다.

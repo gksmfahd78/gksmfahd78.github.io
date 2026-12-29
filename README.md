@@ -42,6 +42,8 @@ tags: ["프론트엔드", "모바일"]
 - 프로젝트 사진은 `assets/diary/`에 넣고 목록의 `images`에 `file`과 `alt`를 한 쌍씩 적습니다. 여러 장은 나란히 표시합니다. `caption`으로 설명을 붙일 수 있습니다. `images`를 생략하면 같은 저장소를 다룬 최근 글의 표지를 사용합니다.
 - [수상 기록](_data/awards.yml)은 수상한 작품만 추가합니다. `project`에는 작품의 `slug`를, `article`에는 회고록 주소를 씁니다. 팀 사진을 함께 올리려면 `assets/diary/award-아이디.webp`의 아이디를 `id`와 맞추고 `alt`, `width`, `height`를 적습니다.
 
+수상작 소개 페이지는 소개 문구를 `summary`에, 바로가기를 `sections`에 적습니다. 프로젝트 목록의 `team`과 `role`에 팀 구성과 담당 업무를 따로 적고 확인된 항목만 표시합니다. 개발 노트를 모으려면 목록의 `series`와 회고록의 `development`에 같은 묶음 제목을 적습니다. 각 개발 노트에는 소개 페이지의 `project` 값과 목록에 보일 `subject`, 순서인 `part`를 지정합니다.
+
 ## 사이트 구성
 
 - [_posts](_posts)에서 글을 관리합니다. [소개](about/index.html)와 [프로젝트 목록](_data/diary.yml)은 각각 독립적으로 편집할 수 있습니다.
@@ -50,6 +52,8 @@ tags: ["프론트엔드", "모바일"]
 - 로컬에서 확인하려면 Ruby와 Bundler 환경에서 `bundle install` 후 `bundle exec jekyll serve`를 실행합니다.
 
 ## 출처
+
+[황새의 점프 판정](https://gksmfahd78.github.io/posts/stork-cliff/#experiment)과 [객차의 적 배치](https://gksmfahd78.github.io/posts/railroad-spawn/#experiment)는 원본 코드의 동작을 고정된 입력으로 설명하는 예제입니다. 각 회고록에는 게임잼에서 했던 작업을, 개발 노트에는 조건을 바꿨을 때의 결과와 코드 출처를 적었습니다.
 
 [모두의 길 소개](projects/ourroad/index.md)에는 앱 화면 네 장과 [시연 영상](assets/diary/ourroad-demo.mp4)을 실었습니다. 동영상은 웹 재생용 H.264로 변환했고, 시연과 무관한 휴대폰 알림은 같은 장면의 앱 상단으로 가렸습니다. 영상을 교체하면 [한국어 자막](assets/diary/ourroad-demo.ko.vtt)과 소개 페이지의 구간별 재생 시간도 함께 확인합니다.
 

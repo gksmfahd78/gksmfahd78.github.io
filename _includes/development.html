@@ -1,4 +1,5 @@
-{% assign topics = site.posts | where: "series", include.series | sort: "part" %}
+{% assign featured_project = site.data.diary | where: "series", include.series | first %}
+{% assign topics = site.posts | where: "project", featured_project.slug | sort: "part" %}
 <section class="development" id="development" aria-label="{{ include.series | escape }}">
   <h2>{{ include.series | escape }}</h2>
   <ol>

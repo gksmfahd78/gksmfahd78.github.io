@@ -1,15 +1,21 @@
 appjam-railroad:
   slug: wasteland-cargo
   context: 7년 뒤 같은 열차로 만든 게임
+railroad-spawn:
+  slug: wasteland-cargo
+  context: 적 배치가 끝나기 전에 객차 문을 열 수 있었던 이유
 wasteland-cargo:
   slug: appjam-railroad
   context: 객차를 무작위로 연결했던 첫 게임
 stork-delivery:
+  slug: appjam-railroad
+  context: 하이톤 한 달 전, 열차를 만들던 주말
+stork-cliff:
   slug: stork-two-timers
-  context: 황새에게 두 가지 명령을 내리면
+  context: 달리기와 기다리기가 겹치면
 stork-two-timers:
-  slug: stork-delivery
-  context: 황새에게 점프를 가르친 과정
+  slug: stork-cliff
+  context: 같은 절벽에서 두 번 뛰지 않게 하려면
 once-review-order:
   slug: memetic-ocr
   context: 같은 기록장에 특성을 등록하는 방법

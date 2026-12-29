@@ -45,8 +45,14 @@ layout: default
           <li>{% if part.url == page.url %}<strong aria-current="page">{{ part.title | escape }}</strong>{% else %}<a href="{{ part.url }}">{{ part.title | escape }}</a>{% endif %}</li>
           {% endfor %}
         </ol>
-        {% if page.project %}<div class="note-origin"><a href="/projects/{{ page.project }}/">프로젝트 소개</a><a href="/posts/{{ page.project }}/">대회 회고</a></div>{% endif %}
       </aside>
+    {% endif %}
+    {% if page.project %}
+      {% assign event = site.data.awards | where: "project", page.project | first %}
+      <div class="note-origin">
+        <a href="/projects/{{ page.project }}/">프로젝트 소개</a>
+        {% if event %}<a href="{{ event.article }}">대회 회고</a>{% endif %}
+      </div>
     {% endif %}
     {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
     <div class="byline">이동현 {% if page.written %}<span>· {{ page.written | date: '%Y. %m. %d' }} 작성</span>{% endif %}</div>

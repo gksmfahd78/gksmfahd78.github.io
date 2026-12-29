@@ -142,6 +142,19 @@
   .related-post strong{font-size:16px;margin-top:4px}
 }
 
+.cliff-steps,.draws{font-variant-numeric:tabular-nums;margin-top:20px}
+.cliff-steps>div,.draws>div:not(.draw-numbers){display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px}
+.cliff-steps>div{padding:10px 0;border-top:1px solid var(--border)}
+.cliff-steps b{padding:3px 7px;background:var(--paper);border-radius:6px}
+.draw-numbers{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:5px 0 16px}
+.draw-numbers span{border-radius:6px;text-align:center;background:var(--paper);padding:4px 0;font-weight:600}
+.draw-numbers .chosen,.cliff-steps .chosen{color:var(--paper);background:var(--green)}
+@media(max-width:470px){
+  .cliff-steps>div,.draws>div:not(.draw-numbers){font-size:13.5px}
+  .cliff-steps b{padding:3px 4px}
+  .draw-numbers{gap:3px;font-size:14px}
+  [data-lab=cliff] .buttons button,[data-lab=spawn] .buttons button{font-size:13px;padding:8px}
+}
 /* Countdown comparison */
 .timelines{font-size:14px;font-variant-numeric:tabular-nums;margin:14px 0 21px}
 .timelines div{display:grid;grid-template-columns:4.1em 1fr 3.5em;align-items:center;gap:8px;margin:8px 0}

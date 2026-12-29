@@ -184,10 +184,82 @@
     refresh();
   }
 
+  // Keep the example draws fixed so the difference between runs stays visible.
+  function cliffDemo(box) {
+    box.innerHTML = `
+      <div class="lab-caption">Stork Delivery · 점프 규칙 한 줄</div>
+      <div class="lab-title">같은 절벽을 세 번 감지한다면</div>
+      <div class="buttons" role="group" aria-label="마지막 검사에서 만난 지형">
+        <button type="button" aria-pressed="true">같은 절벽</button>
+        <button type="button" aria-pressed="false">발판 놓기</button>
+        <button type="button" aria-pressed="false">다른 절벽</button>
+      </div>
+      <div class="cliff-steps"></div>
+      <div class="lab-note" role="status"></div>
+      <small>거리 조건을 충족한다고 가정한 예제입니다. 마지막 검사에서 만난 지형만 바뀝니다.</small>`;
+    const buttons = [...box.querySelectorAll('button')];
+    function show(mode) {
+      const seen = new Set();
+      const rows = [52, 12, 8].map((draw, index) => {
+        const covered = index === 2 && mode === 1;
+        const cliff = index === 2 && mode === 2 ? 'B' : 'A';
+        const result = covered ? '발판 감지' : draw >= 30 ? '선택 없음' :
+          seen.has(cliff) ? '이미 점프함' : '점프';
+        if (result === '점프') seen.add(cliff);
+        return `<div><span>${index + 1}차 · 절벽 ${cliff}</span>
+          <span>${covered ? '추첨 생략' : '난수 ' + draw}</span>
+          <b class="${result === '점프' ? 'chosen' : ''}">${result}</b></div>`;
+      });
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === mode));
+      box.querySelector('.cliff-steps').innerHTML = rows.join('');
+      box.querySelector('.lab-note').textContent = [
+        '8이 나와도 A에서 이미 뛰었기 때문에 점프 명령을 다시 실행하지 않습니다.',
+        '아래에 발판이 있습니다. 이동 코드는 편집기에 점프 여부를 묻지 않고 지나갑니다.',
+        'B에서 뛴 기록은 없습니다. 8이 나오면 이번에는 점프합니다.'
+      ][mode];
+    }
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    show(0);
+  }
+
+  function spawnDemo(box) {
+    box.innerHTML = `
+      <div class="lab-caption">Railroad · 후보 열 곳, 적 두 마리</div>
+      <div class="lab-title">첫 번째로 4번을 뽑은 뒤 남은 후보</div>
+      <div class="buttons" role="group" aria-label="두 번째 추첨에서 사용할 인덱스">
+        <button type="button" aria-pressed="true">또 인덱스 4</button>
+        <button type="button" aria-pressed="false">마지막 인덱스</button>
+      </div>
+      <div class="draws" aria-hidden="true"></div>
+      <div class="lab-note" role="status"></div>
+      <small>색칠한 칸은 두 번째로 뽑힌 자리입니다. 숫자는 처음 붙인 위치 번호이고, 칸 사이 간격은 실제 좌표와 무관합니다.</small>`;
+    const buttons = [...box.querySelectorAll('button')];
+    const ids = Array.from({length: 10}, (_, i) => i);
+    const rules = [
+      ['앱잼', ids.slice(0, -1)],
+      ['상한만 수정', ids],
+      ['Unity 6', ids.filter(id => id !== 4)]
+    ];
+    function show(last) {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === last));
+      const rows = rules.map(([label, pool]) => {
+        const index = last ? pool.length - 1 : 4;
+        const cells = pool.map((id, i) => `<span class="${index === i ? 'chosen' : ''}">${id}</span>`);
+        return `<div><strong>${label}</strong>인덱스 ${index} → ${pool[index]}번</div><div class="draw-numbers">${cells.join('')}</div>`;
+      });
+      box.querySelector('.draws').innerHTML = rows.join('');
+      box.querySelector('.lab-note').textContent = last ?
+        '마지막 후보는 앱잼에서 8번, 상한만 바꾸거나 Unity 6 방식으로 뽑으면 9번입니다.' :
+        '앱잼과 상한만 바꾼 경우에는 또 4번입니다. Unity 6에서는 먼저 뽑은 4번을 빼서 5번이 뽑힙니다.';
+    }
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    show(0);
+  }
+
   // A continuous timeline for two timer writes, ignoring a one-frame delay.
   function timerDemo(box) {
     box.innerHTML = `
-      <div class="lab-caption">두 표지판을 지나는 황새</div>
+      <div class="lab-caption">달리기와 기다리기가 겹친 0.6초 · 계산 예제</div>
       <div class="timelines" aria-hidden="true">
         <div><span>달리기</span><i><b></b></i><span data-dash></span></div>
         <div><span>기다리기</span><i><b></b></i><span data-wait></span></div>
@@ -306,6 +378,8 @@
   }
 
   for (const box of document.querySelectorAll('.text [data-lab]')) {
+    if (box.dataset.lab==='cliff') cliffDemo(box);
+    if (box.dataset.lab==='spawn') spawnDemo(box);
     if (box.dataset.lab==='timers') timerDemo(box);
     if (box.dataset.lab==='names') namesDemo(box);
     if (box.dataset.lab==='xor') compareDemo(box, '20번째 에포크 · 정답 0 1 1 0',

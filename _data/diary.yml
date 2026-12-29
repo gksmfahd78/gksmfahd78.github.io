@@ -16,6 +16,9 @@
   stack: Python · C++ · TypeScript · React Native
 - name: Stork Delivery
   slug: stork-delivery
+  team: 개발 2명 · 디자인 1명
+  role: 지형 감지 · 행동 규칙에 따른 황새 이동
+  series: Stork Delivery 개발 노트
   images:
     - file: stork.png
       alt: 발판 위 황새와 화면 아래에 놓인 행동 블록
@@ -24,6 +27,9 @@
   stack: Unity · C#
 - name: Railroad
   slug: railroad
+  team: 5인 팀
+  role: 객차 생성과 연결 · 몬스터 배치
+  series: Railroad 개발 노트
   images:
     - file: railroad.jpg
       alt: 열차 안에서 보안관이 선물 상자를 발견한 게임 화면
@@ -32,11 +38,13 @@
   stack: Unity · C#
 - name: 3분-뉴스(3줄 요약 뉴스)
   slug: three-line-news
+  team: 4인 팀
+  demo: https://youtu.be/XbJwVf-J9js
   repo: kbs4674/news-summary
   images:
     - file: news-desktop.png
       alt: 고양이 배너 아래에 뉴스 검색창과 요약 기사가 보이는 3분-뉴스 PC 화면
-  desc: 네이버 주요 기사의 본문을 세 줄로 요약해 웹과 카카오톡으로 전했습니다. 제목으로 기사를 검색하고 요약 아래에서 원문을 열 수 있습니다.
+  desc: 네이버 주요 기사를 세 항목으로 요약해 웹과 카카오톡으로 전했습니다. 웹에서는 제목을 검색하고 요약 아래에서 원문을 열 수 있습니다.
   stack: Ruby on Rails · Nokogiri · Mechanize · JavaScript
 - name: AjouLLM CLI
   repo: gksmfahd78/ajoullm-cli
