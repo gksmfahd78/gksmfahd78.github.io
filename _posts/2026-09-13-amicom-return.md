@@ -2,8 +2,6 @@
 title: 아미콤 모의투자에서 투자금을 줄 때 계좌를 두 번 기록한 이유
 kind: 프로젝트
 description: 스터디 도중에 가상 투자금을 더 줄 수 있게 만들었다. 지급 내역이 남아 있어도 그 직전의 계좌 평가액을 모르면 수익률을 계산할 수 없는 경우가 생겼다.
-cover: /assets/diary/amicom.webp
-alt: 캠퍼스가 보이는 창가에서 돼지 저금통에 동전을 넣는 검은 고양이
 repo: gksmfahd78/amicom-paper-trading
 tags:
 - 아미콤

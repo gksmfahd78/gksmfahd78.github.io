@@ -2,8 +2,6 @@
 title: 앱잼에서 만든 열차를 Unity 6로 옮겨 NHN 해커톤에 냈다
 kind: 대회 후기
 description: Wasteland Railroad로 NHN 해커톤 예선에 참가했다. 2019년에 내가 짠 객차 생성 코드에 객차별 임무를 추가하면서 문을 닫는 시점부터 다시 정했다.
-cover: /assets/diary/cargo.webp
-alt: 황야를 가로지르는 열차에서 자물쇠가 달린 두 상자를 마주한 검은 고양이
 repo: gksmfahd78/wasteland-railroad
 tags:
 - NHN

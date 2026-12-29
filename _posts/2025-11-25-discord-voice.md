@@ -2,8 +2,6 @@
 title: "Discord TTS 0.2.0에서 MP3를 지우는 시점"
 kind: 개발 노트
 description: "파일을 지우다 오류가 나도 다음 문장을 읽을 수 있었다. 정작 두 요청이 모두 멈춘 곳은 재생 종료 콜백 안이었다."
-cover: /assets/diary/speech.webp
-alt: 마이크와 음향 장비가 놓인 방에서 소리를 듣는 검은 고양이
 repo: gksmfahd78/discord-tts
 tags:
 - Discord TTS

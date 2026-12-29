@@ -2,8 +2,6 @@
 title: "Once Human 메메틱 기록장에 스크린샷으로 특성 등록하기"
 kind: 프로젝트
 description: "게임 화면을 붙여 넣으면 특성 85종 가운데 일치하는 이름을 찾아 빈 레벨에 등록한다. 글자를 정확히 읽어도 이름 사이에 남은 공백에 따라 저장되는 개수가 달라진다."
-cover: /assets/diary/memetics.webp
-alt: 숲속 책상 위의 그림 노트를 돋보기로 살피는 고양이
 repo: gksmfahd78/oncehuman-memeticnote
 tags:
 - Once Human

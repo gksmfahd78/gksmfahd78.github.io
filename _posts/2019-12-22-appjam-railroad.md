@@ -2,8 +2,8 @@
 title: 제19회 앱잼에서 만든 열차 게임 Railroad
 kind: 대회 후기
 description: 선물 상자에서 총을 꺼내 산타를 구하러 가는 게임을 만들었다. 내가 짠 코드에는 적이 나올 자리가 열 곳 있는데, 마지막 자리는 아무리 기다려도 비어 있다.
-cover: /assets/diary/railroad.webp
-alt: 노을을 등지고 설원 위 다리를 건너는 증기기관차
+cover: /assets/diary/railroad.jpg
+alt: Railroad의 보안관이 선물 상자를 발견한 열차 안 게임 화면
 repo: gksmfahd78/railroad-santa-rescue
 award_photo: appjam
 award_caption: 2019년 12월 · 제19회 앱잼 엔터테인먼트 부문 장려상을 받은 Railroad 팀

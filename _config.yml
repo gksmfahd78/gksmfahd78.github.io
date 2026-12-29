@@ -22,6 +22,4 @@ defaults:
       layout: post
       nav: posts
       kind: 개발 노트
-      cover: /assets/diary/ajoucli.webp
-      alt: ""
 exclude: [README.md, Gemfile, Gemfile.lock, gulpfile.js, package.json, yarn.lock, node_modules, docs, vendor, assets/css, assets/js, assets/img, assets/favicon, assets/particles.json]

@@ -4,11 +4,8 @@ layout: default
 <div class="track" aria-hidden="true"></div>
 <article class="entry">
   <header class="posthead">
-    <div>
-      {% assign post = page %}{% include meta.html %}
-      <h1>{{ page.title | escape }}</h1>
-    </div>
-    <img class="landscape" src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}" width="1672" height="941">
+    {% assign post = page %}{% include meta.html %}
+    <h1>{{ page.title | escape }}</h1>
   </header>
   <details class="contents" hidden>
     <summary>이 글의 목차<span></span></summary>
@@ -37,7 +34,7 @@ layout: default
       </aside>
     {% endif %}
     {% if page.tags.size > 0 %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}
-    <div class="byline"><img width="27" height="27" src="/assets/diary/cat.svg" alt=""> 이동현 {% if page.written %}<span>· {{ page.written | date: '%Y. %m. %d' }} 작성</span>{% endif %}</div>
+    <div class="byline">이동현 {% if page.written %}<span>· {{ page.written | date: '%Y. %m. %d' }} 작성</span>{% endif %}</div>
     <div class="postlinks">
       {% if page.repo %}<a class="more" href="https://github.com/{{ page.repo | escape }}">GitHub에서 보기 <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}
       <button class="more" id="copy-link"><svg aria-hidden="true"><use href="#link"></use></svg><span role="status">링크 복사</span></button>
@@ -46,7 +43,6 @@ layout: default
     {% assign follow = site.posts | where: "slug", reading.slug | first %}
     {% if reading and follow %}
     <a class="related-post" href="{{ follow.url }}">
-      <img loading="lazy" width="144" height="94" src="{{ follow.cover | escape }}" alt="">
       <div><small>이어서 읽기 · {{ reading.context | escape }}</small>
         <strong>{{ follow.title | escape }}</strong>
       </div>

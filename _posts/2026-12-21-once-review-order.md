@@ -2,8 +2,6 @@
 title: "Once Human 거래 채팅에서 후기 작성 버튼이 다시 뜨지 않게 하기"
 kind: 개발 노트
 description: "거래가 끝난 뒤에도 채팅창은 3초마다 갱신된다. 메메틱 기록장에서 후기 조회 두 건의 응답 순서가 뒤바뀌는 경우를 따로 처리했다."
-cover: /assets/diary/memetics.webp
-alt: 숲속 책상 위의 그림 노트를 돋보기로 살피는 고양이
 repo: gksmfahd78/oncehuman-memeticnote
 tags:
 - React

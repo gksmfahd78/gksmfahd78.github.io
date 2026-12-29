@@ -2,8 +2,6 @@
 title: 예전 XOR 실습 코드에서 잘못 찍고 있던 loss
 kind: 개발 노트
 description: 퍼셉트론이 네 번 다 틀렸는데 로그에는 0.25가 찍혔다. 내가 나눗셈에 쓴 두 변수 중 한쪽에 마지막 오차만 남아 있었다.
-cover: /assets/diary/ajoucli.webp
-alt: 밤하늘이 보이는 책상 위 레트로 컴퓨터와 잠든 고양이
 repo: gksmfahd78/deep-learning-study
 tags:
 - Python

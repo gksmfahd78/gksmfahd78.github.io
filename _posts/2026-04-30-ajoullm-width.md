@@ -2,8 +2,6 @@
 title: AjouLLM CLI의 한글 줄바꿈과 테스트에서 놓친 한 단어
 kind: 개발 노트
 description: 한글 한 글자를 두 칸으로 세도 단어 중간에서 줄이 꺾이는 건 그대로였다. 터미널의 오른쪽 테두리를 맞추면서 띄어쓰기를 살려 본 기록.
-cover: /assets/diary/ajoucli.webp
-alt: 밤하늘이 보이는 책상 위 레트로 컴퓨터와 잠든 고양이
 repo: gksmfahd78/ajoullm-cli
 tags:
 - AjouLLM CLI

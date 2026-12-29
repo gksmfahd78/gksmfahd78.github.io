@@ -2,8 +2,6 @@
 title: "배그 전적 조회기에서 앞사람의 전적이 따라붙던 버그"
 kind: 개발 노트
 description: "중복 검사도 넣어 뒀는데 A, B, C를 한 번씩 읽으면 창에는 AABABC가 찍혔다. Windows Forms에서 문자열을 두 번 이어 붙이고 있었다."
-cover: /assets/diary/replay.webp
-alt: 섬 모형 위의 위치 표시를 앞발로 짚는 검은 고양이
 repo: gksmfahd78/pubg-stats-ocr
 tags:
 - C#

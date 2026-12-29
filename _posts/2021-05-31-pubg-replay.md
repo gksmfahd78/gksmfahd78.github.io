@@ -2,8 +2,6 @@
 title: "배틀그라운드 경기 기록으로 웹 리플레이 만들기"
 kind: 프로젝트
 description: "10배속으로 재생하면 한 화면에 경기 시간 2초가 지나간다. 그사이에 총을 맞은 플레이어와 쏜 사람을 지도에 선으로 이었다."
-cover: /assets/diary/replay.webp
-alt: 섬 모형 위의 위치 표시를 앞발로 짚는 검은 고양이
 repo: gksmfahd78/pubg-map-replay
 tags:
 - PUBG

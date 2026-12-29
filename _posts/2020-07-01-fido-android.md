@@ -2,8 +2,6 @@
 title: FIDO 해커톤에서 만든 QR 로그인 앱을 다시 열어 봤다
 kind: 대회 후기
 description: PC의 QR 코드를 스캔하고 지문을 대면 ‘로그인 요청을 보냅니다’가 떴다. 그때 내가 만든 안드로이드 앱은 거기서 멈췄다.
-cover: /assets/diary/fido.webp
-alt: QR 코드가 보이는 모니터 옆에서 지문 표시가 뜬 휴대폰을 든 검은 고양이
 repo: lattemariadb/android-app
 tags:
 - 라떼는 MariaDB

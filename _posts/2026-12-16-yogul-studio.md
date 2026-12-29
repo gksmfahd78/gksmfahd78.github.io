@@ -2,8 +2,6 @@
 title: 요굴스튜디오 첫 배포와 ‘나중에 받기’ 버튼
 kind: 프로젝트
 description: 게임을 녹화하고 대사로 장면을 찾는 Windows 앱을 만들었다. 클립 편집에 쓸 모델은 한 판 끝나고 받아도 된다.
-cover: /assets/diary/studio.webp
-alt: 노을이 지는 창가에서 헤드폰을 쓴 검은 고양이가 게임 영상을 편집하는 모습
 repo: gksmfahd78/yogul-studio-releases
 tags:
 - 요굴스튜디오

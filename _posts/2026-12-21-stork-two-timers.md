@@ -2,8 +2,6 @@
 title: Stork Delivery에 남아 있는 달리기 타이머 버그
 kind: 개발 노트
 description: 달리던 황새를 멈춰 세우면 가만히 선 자세로 미끄러질 수 있다. 대기 시간이 남아 있는데도 걷는 속도로 돌아가는 구간을 따져 봤다.
-cover: /assets/diary/storkgame.webp
-alt: 초록 언덕 위 징검다리에서 마주 보고 있는 황새와 고양이
 repo: gksmfahd78/stork-delivery
 tags:
 - Unity
