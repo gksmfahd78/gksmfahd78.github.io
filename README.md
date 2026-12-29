@@ -51,6 +51,8 @@ tags: ["프론트엔드", "모바일"]
 
 ## 출처
 
+[모두의 길 소개](projects/ourroad/index.md)에는 앱 화면 네 장과 [시연 영상](assets/diary/ourroad-demo.mp4)을 실었습니다. 동영상은 웹 재생용 H.264로 변환했고, 시연과 무관한 휴대폰 알림은 같은 장면의 앱 상단으로 가렸습니다. 영상을 교체하면 [한국어 자막](assets/diary/ourroad-demo.ko.vtt)과 소개 페이지의 구간별 재생 시간도 함께 확인합니다.
+
 3분-뉴스의 검색 결과와 PC·모바일 화면은 [당시 발표 자료](https://github.com/kbs4674/news-summary/blob/master/public/PPT_8_Team.pptx) 6~7쪽에 실린 캡처입니다. [서비스 흐름도](https://github.com/kbs4674/news-summary/blob/master/public/work_process.png)와 [시연 영상](https://youtu.be/XbJwVf-J9js)은 팀 저장소에 남아 있습니다.
 
 대회 및 프로젝트 글은 공개 코드와 수상 기록을 바탕으로 작성했습니다. 글 표지의 그림은 AI로 만든 삽화입니다. 수상 사진은 직접 참여한 대회에서 찍었고, 게임 소개와 본문에는 실제 실행 화면을 실었습니다. [Pretendard](assets/diary/LICENSE.txt)의 글꼴 라이선스와 기존 템플릿의 [MIT 라이선스](LICENSE)를 함께 보관합니다.

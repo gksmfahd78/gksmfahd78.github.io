@@ -1,7 +1,15 @@
 - name: 모두의 길 (Our Road)
   slug: ourroad
   repo: ajoupj/OurRoad
-  desc: 계단과 보도 폭, 경사도에 따라 지나갈 수 있는 길을 찾고 녹지와 그늘을 고려해 경로를 추천하는 이동약자용 길안내 서비스입니다.
+  images:
+    - file: ourroad-start.png
+      alt: 모두의 길 앱 시작 화면
+    - file: ourroad-routes.png
+      alt: 수원의 도보 경로 네 개를 비교하는 지도
+    - file: ourroad-buses.png
+      alt: 진주 시내버스의 노선 번호와 위치를 보여 주는 지도
+  demo: /projects/ourroad/#demo
+  desc: 이동약자가 계단과 급경사를 피해 걷기 편한 길을 찾고, 정류장에서 휴대폰 카메라로 버스 번호를 확인할 수 있는 서비스입니다.
   stack: Python · C++ · TypeScript · React Native
 - name: Stork Delivery
   slug: stork-delivery

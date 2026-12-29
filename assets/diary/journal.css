@@ -290,6 +290,24 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 .project-detail .text h2{margin-top:36px}
 .project-detail figure{margin-block:28px}
 .project-detail figcaption{margin-top:10px}
+.road-demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#111}
+.road-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.text .road-chapters a{display:flex;justify-content:center;align-items:center;gap:7px;background:var(--wash);border-radius:9px;min-height:44px;padding:7px 2px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.45}
+.road-chapters span{font-size:13px;color:var(--green);font-variant-numeric:tabular-nums}
+.text .road-chapters a:hover,.text .road-chapters a[aria-current]{background:var(--mint);color:var(--green)}
+.road-screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px auto}
+.project-detail .road-screens figure{margin:0}
+.road-screens figcaption{font-weight:600;color:var(--text)}
+.road-example{margin:32px auto;max-width:520px}
+.road-example .zoomable{max-width:238px;margin:0 auto}
+.road-example figcaption{margin-top:12px;font-size:15px;line-height:1.6;text-align:center;color:var(--muted)}
+.road-screens .zoomable img,.road-example .zoomable img,.work#ourroad .work-media img{aspect-ratio:auto 1440/2996}
+.road-screens .zoomable svg,.road-example .zoomable svg{width:24px;height:24px;right:6px;bottom:6px;padding:5px}
+@media(max-width:620px){
+  .road-screens{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;row-gap:20px}
+  .text .road-chapters a{flex-direction:column;gap:1px;font-size:clamp(12px,3.55vw,15px)}
+  .road-example .zoomable{max-width:216px}
+}
 .news-screens{display:grid;grid-template-columns:minmax(0,3.79fr) minmax(0,1fr);gap:12px;margin:32px 0;align-items:start}
 .news-screens figcaption{grid-column:1/-1;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
 .news-screens .zoomable svg{width:25px;height:25px;right:6px;bottom:6px}

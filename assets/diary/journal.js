@@ -59,6 +59,31 @@
   });
 
   // Preserve ordinary image links when dialog support is unavailable.
+  for (const demo of document.querySelectorAll('.road-demo')) {
+    const video = demo.querySelector('video');
+    const chapters = [...demo.querySelectorAll('[data-video-time]')];
+    if (!video?.canPlayType('video/mp4')) continue;
+    for (const link of chapters) {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || video.error) return;
+        event.preventDefault();
+        video.currentTime = Number(link.dataset.videoTime);
+        video.play().catch(error => {
+          if (error.name !== 'AbortError') video.focus();
+        });
+      });
+    }
+    const showChapter = () => {
+      const active = chapters.filter(link => Number(link.dataset.videoTime) <= video.currentTime).pop();
+      for (const link of chapters) {
+        if (link === active && !video.ended) link.setAttribute('aria-current', 'time');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    video.addEventListener('timeupdate', showChapter);
+    video.addEventListener('ended', showChapter);
+  }
+
   const photos = document.querySelectorAll('[data-award-photo], [data-project-image]');
   if (photos.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     const viewer = document.createElement('dialog');

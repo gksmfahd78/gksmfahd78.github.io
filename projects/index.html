@@ -35,6 +35,7 @@ description: 이동현이 만든 게임과 앱, 개발 도구를 소개합니다
         <p>{{ project.desc | escape }}</p>
         <div class="worklinks">
           {% if project.slug %}<a href="/projects/{{ project.slug }}/">프로젝트 소개 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}
+          {% if project.demo %}<a href="{{ project.demo | escape }}">시연 영상</a>{% endif %}
           {% if snapshot %}<a href="/awards/#{{ snapshot.id }}">수상 기록</a>{% endif %}
           {% if project.repo %}<a href="https://github.com/{{ project.repo }}{% if project.release %}/releases{% endif %}">{% if project.release %}설치 파일{% else %}GitHub{% endif %} <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}
           {% for post in site.posts %}
