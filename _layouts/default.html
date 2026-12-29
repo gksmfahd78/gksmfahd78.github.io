@@ -28,7 +28,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('journal-theme')==='dark'?'dark':'light'}catch(e){}</script>
   <link rel="stylesheet" href="/assets/diary/journal.css">
   <script src="/assets/diary/journal.js" defer></script>
-  {% if page.layout == 'post' %}
+  {% if page.layout == 'post' or page.demo %}
   <link rel="stylesheet" href="/assets/diary/article.css">
   <script src="/assets/diary/article.js" defer></script>
   {% endif %}

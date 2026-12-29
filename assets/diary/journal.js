@@ -59,12 +59,11 @@
   });
 
   // Preserve ordinary image links when dialog support is unavailable.
-  const photos = document.querySelectorAll('[data-award-photo]');
+  const photos = document.querySelectorAll('[data-award-photo], [data-project-image]');
   if (photos.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     const viewer = document.createElement('dialog');
     viewer.id = 'photo-viewer';
-    viewer.setAttribute('aria-label', '수상 사진 크게 보기');
-    viewer.innerHTML = '<img alt=""><button type="button" aria-label="사진 닫기"><svg aria-hidden="true"><use href="#close"></use></svg></button>';
+    viewer.innerHTML = '<img alt=""><button type="button" aria-label="이미지 닫기"><svg aria-hidden="true"><use href="#close"></use></svg></button>';
     document.body.append(viewer);
     const image = viewer.querySelector('img');
     viewer.addEventListener('click', () => viewer.close());
@@ -73,6 +72,7 @@
       link.addEventListener('click', e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
+        viewer.setAttribute('aria-label', link.getAttribute('aria-label'));
         image.alt = link.querySelector('img').alt;
         image.src = link.href;
         viewer.showModal();

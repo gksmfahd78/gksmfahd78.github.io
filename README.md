@@ -39,6 +39,7 @@ tags: ["프론트엔드", "모바일"]
 
 - [회고록](_posts)에는 대회에서 겪은 일과 선택한 이유를 씁니다. `kind: 대회 후기`로 저장하면 수상 여부와 관계없이 회고록 목록에 올라옵니다.
 - [프로젝트 목록](_data/diary.yml)에 작품명과 기능 설명을 적습니다. 별도 소개 페이지가 필요하면 `slug`를 정하고 [3줄 요약 뉴스 소개](projects/three-line-news/index.md)처럼 `projects/영문이름/index.md`를 만듭니다. 폴더명과 머리말의 `project` 값은 `slug`와 맞춥니다. 공개 코드가 없으면 `repo`는 생략합니다.
+- 프로젝트 사진은 `assets/diary/`에 넣고 목록의 `images`에 `file`과 `alt`를 한 쌍씩 적습니다. 여러 장은 나란히 표시합니다. `caption`으로 설명을 붙일 수 있습니다. `images`를 생략하면 같은 저장소를 다룬 최근 글의 표지를 사용합니다.
 - [수상 기록](_data/awards.yml)은 수상한 작품만 추가합니다. `project`에는 작품의 `slug`를, `article`에는 회고록 주소를 씁니다. 팀 사진을 함께 올리려면 `assets/diary/award-아이디.webp`의 아이디를 `id`와 맞추고 `alt`, `width`, `height`를 적습니다.
 
 ## 사이트 구성
@@ -51,3 +52,5 @@ tags: ["프론트엔드", "모바일"]
 ## 출처
 
 대회 및 프로젝트 글은 공개 코드와 수상 기록을 바탕으로 작성했습니다. 글 표지의 그림은 AI로 만든 삽화입니다. 수상 사진은 직접 참여한 대회에서 찍었고, 게임 소개와 본문에는 실제 실행 화면을 실었습니다. [Pretendard](assets/diary/LICENSE.txt)의 글꼴 라이선스와 기존 템플릿의 [MIT 라이선스](LICENSE)를 함께 보관합니다.
+
+프로젝트 목록의 지문 확인 화면 세 장은 [FIDO 해커톤 팀의 초기 시안](https://github.com/lattemariadb/android-prototype/tree/16da7a430a297ad5b5235eafa40fd0da2cc230ac)입니다. 딥러닝 실습 그림은 [XOR 진리표와 그래프](https://github.com/gksmfahd78/deep-learning-study/blob/master/ch10/img/xorgraphandxorgate.png)를 사용했습니다. PUBG Total의 도식은 [세 명을 차례로 조회한 예시](_posts/2026-12-21-pubg-three-names.md)를 바탕으로 그렸습니다.

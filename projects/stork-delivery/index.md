@@ -11,7 +11,7 @@ alt: 황새 앞에 놓인 발판과 화면 아래의 행동 블록
 
 새해 첫날, 황새가 배달하던 아기를 잃어버렸습니다. 아기를 찾으러 가는 황새에게 플레이어가 길을 만들어 주고, 장애물을 만날 때 어떻게 움직일지도 알려 주는 게임입니다.
 
-![황새와 발판, 플레이어가 사용할 수 있는 블록들](/assets/diary/stork.png)
+{% include project-image.html src=page.cover alt=page.alt eager="yes" %}
 
 ## 블록으로 만드는 조건문
 

@@ -1,0 +1,4 @@
+<a class="zoomable" data-project-image href="{{ include.src | escape }}" aria-label="{{ include.alt | escape }} 크게 보기">
+  <img src="{{ include.src | escape }}" alt="{{ include.alt | escape }}" decoding="async" {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></svg>
+</a>

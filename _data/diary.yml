@@ -5,16 +5,25 @@
   stack: Python · C++ · TypeScript · React Native
 - name: Stork Delivery
   slug: stork-delivery
+  images:
+    - file: stork.png
+      alt: 발판 위 황새와 화면 아래에 놓인 행동 블록
   repo: gksmfahd78/stork-delivery
   desc: 행동 블록을 조립하고 발판을 놓아 황새가 아기를 찾도록 돕는 블록 코딩 교육용 게임입니다.
   stack: Unity · C#
 - name: Railroad
   slug: railroad
+  images:
+    - file: railroad.jpg
+      alt: 열차 안에서 보안관이 선물 상자를 발견한 게임 화면
   repo: gksmfahd78/railroad-santa-rescue
   desc: 폭주하는 열차에서 산타를 구하는 2D 로그라이크 액션 게임입니다. 다시 시작할 때마다 객차와 적의 배치가 달라집니다.
   stack: Unity · C#
 - name: 3줄 요약 뉴스
   slug: three-line-news
+  images:
+    - file: award-dankook.webp
+      alt: 단국대학교 소확행 해커톤에서 장려상을 받은 3줄 요약 뉴스 팀
   desc: 긴 기사 한 편의 핵심을 세 줄로 줄여, 바쁜 시간에도 여러 기사의 내용을 빠르게 읽을 수 있게 만든 뉴스 요약 서비스입니다.
 - name: AjouLLM CLI
   repo: gksmfahd78/ajoullm-cli
@@ -52,14 +61,29 @@
   stack: PHP · JavaScript
 - name: PUBG Total
   repo: gksmfahd78/pubg-stats-ocr
+  caption: 세 명을 연달아 조회했을 때 전적이 중복된 사례
+  images:
+    - file: ocr-results.svg
+      alt: 닉네임 A, B, C를 차례로 조회할 때 결과가 A, AB, ABC 순으로 중복 추가되는 예시
   desc: 게임 화면에서 닉네임을 읽어 배틀그라운드 일반전과 경쟁전 전적을 조회하는 Windows 프로그램입니다.
   stack: C# · Windows Forms · OpenCvSharp · Tesseract
 - name: 딥러닝 실습
   repo: gksmfahd78/deep-learning-study
+  images:
+    - file: xor-gate.png
+      alt: 두 입력값이 다르면 1이 되는 XOR의 네 가지 입력과 출력, 진리표
   desc: NumPy로 퍼셉트론과 신경망을 구현하고 같은 XOR 입력으로 두 모델의 학습 과정과 예측을 비교했습니다.
   stack: Python · NumPy
 - name: 라떼는 MariaDB
   repo: lattemariadb/android-app
+  caption: 지문 입력, 재시도, 확인 단계의 초기 시안
+  images:
+    - file: fido-request.png
+      alt: 지문과 기기 식별 번호 입력을 요청하는 초기 화면 시안
+    - file: fido-retry.png
+      alt: 빨간 지문 아이콘으로 재입력을 요청하는 초기 화면 시안
+    - file: fido-confirmed.png
+      alt: 파란 지문 아이콘으로 확인 결과를 알리는 초기 화면 시안
   event: 2020 FIDO 해커톤
   desc: PC 로그인을 휴대폰에서 승인하는 서비스의 안드로이드 시연 앱입니다. QR 코드를 읽고 기기에서 지문을 확인한 뒤 안내를 표시합니다.
   stack: Android · Java · ZXing

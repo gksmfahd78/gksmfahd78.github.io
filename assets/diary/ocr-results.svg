@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">PUBG Total 전적 조회 예시</title>
+  <desc id="desc">닉네임 A, B, C를 하나씩 읽을 때 새로 출력한 결과는 A, AB, ABC로 앞사람의 전적이 중복된다.</desc>
+  <rect width="960" height="540" fill="#14243a"/>
+  <g font-family="system-ui, sans-serif" font-size="36" font-weight="600" text-anchor="middle">
+    <g fill="#d3dfeb">
+      <text x="183" y="81">읽은 닉네임</text>
+      <text x="643" y="81">추가된 전적</text>
+    </g>
+    <path stroke="#40556c" stroke-width="3" d="M66 113H894"/>
+    <g stroke="#92aac6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path id="arrow" d="M300 196h82m-20-20 20 20-20 20"/>
+      <use href="#arrow" y="122"/><use href="#arrow" y="244"/>
+    </g>
+    <g fill="#9be7c6">
+      <rect id="cell" x="118" y="150" width="130" height="92" rx="15"/>
+      <use href="#cell" x="312"/><use href="#cell" x="312" y="122"/><use href="#cell" x="312" y="244"/>
+    </g>
+    <g fill="#a6ccff">
+      <use href="#cell" y="122"/><use href="#cell" x="460" y="122"/><use href="#cell" x="460" y="244"/>
+    </g>
+    <g fill="#ffd391"><use href="#cell" y="244"/><use href="#cell" x="608" y="244"/></g>
+    <g fill="#101f33" font-size="54" font-weight="700">
+      <text x="183" y="215">A</text><text x="495" y="215">A</text>
+      <text x="183" y="337">B</text><text x="495" y="337">A</text><text x="643" y="337">B</text>
+      <text x="183" y="459">C</text><text x="495" y="459">A</text><text x="643" y="459">B</text><text x="791" y="459">C</text>
+    </g>
+  </g>
+</svg>

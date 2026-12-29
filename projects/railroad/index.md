@@ -11,7 +11,7 @@ alt: 열차 안에서 적과 선물 상자를 만난 보안관
 
 악당들이 산타를 납치하고 선물을 훔쳐 열차로 달아났습니다. 플레이어는 열차 맨 뒤에 올라탄 보안관이 되어 산타를 구하고 폭주하는 열차를 멈춰야 합니다.
 
-![Railroad에서 무기와 선물 상자를 발견한 보안관](/assets/diary/railroad.jpg)
+{% include project-image.html src=page.cover alt=page.alt eager="yes" %}
 
 ## 열차 안에서 무기 구하기
 

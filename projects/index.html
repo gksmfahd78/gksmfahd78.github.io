@@ -2,6 +2,8 @@
 layout: default
 title: 프로젝트 소개
 nav: projects
+cover: /assets/diary/ourroad.webp
+alt: 모두의 길 프로젝트를 그린 강변 도시와 버스 정류장 삽화
 description: 이동현이 만든 게임과 앱, 개발 도구를 소개합니다. 프로젝트마다 사용 방법과 담당한 기능, 코드와 개발 기록을 모았습니다.
 ---
 <section class="shelf projects">
@@ -10,12 +12,26 @@ description: 이동현이 만든 게임과 앱, 개발 도구를 소개합니다
   {% for project in site.data.diary %}
     {% assign project_id = project.slug | default: project.repo | split: '/' | last %}
     {% assign snapshot = site.data.awards | where: "project", project_id | first %}
+    {% assign related = nil %}
+    {% if project.repo %}{% assign related = site.posts | where: "repo", project.repo | first %}{% endif %}
     <article class="work" id="{{ project_id }}">
-      <div>
+      {% if project.images or related.cover %}
+        <figure class="work-media">
+          {% assign first_project = forloop.first %}
+          {% if project.images %}
+            {% for picture in project.images %}
+              {% assign src = picture.file | prepend: '/assets/diary/' %}
+              {% include project-image.html src=src alt=picture.alt eager=first_project %}
+            {% endfor %}
+          {% else %}
+            {% include project-image.html src=related.cover alt=related.alt eager=first_project %}
+          {% endif %}
+          {% if project.caption %}<figcaption>{{ project.caption | escape }}</figcaption>{% endif %}
+        </figure>
+      {% endif %}
+      <div class="work-info">
         <h2>{% if project.slug %}<a href="/projects/{{ project.slug }}/">{{ project.name | escape }}</a>{% else %}<a href="https://github.com/{{ project.repo }}">{{ project.name | escape }} <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}</h2>
         {% if project.stack %}<span class="stack">{{ project.stack | escape }}</span>{% endif %}
-      </div>
-      <div>
         <p>{{ project.desc | escape }}</p>
         <div class="worklinks">
           {% if project.slug %}<a href="/projects/{{ project.slug }}/">프로젝트 소개 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}
