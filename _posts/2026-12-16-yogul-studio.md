@@ -2,6 +2,8 @@
 title: "요굴스튜디오에 대사 검색을 넣었다"
 kind: 프로젝트
 description: "게임 한 판을 녹화하고 나면 친구가 한 말은 기억나도 그게 몇 분쯤이었는지는 잘 모른다. 이제 그 말을 검색해서 클립을 자를 수 있다."
+cover: /assets/diary/studio.webp
+alt: 노을이 지는 창가에서 헤드폰을 쓴 검은 고양이가 게임 영상을 편집하는 모습
 repo: gksmfahd78/yogul-studio-releases
 tags:
 - 요굴스튜디오

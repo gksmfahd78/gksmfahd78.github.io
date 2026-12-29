@@ -2,6 +2,8 @@
 title: "배그 지도 리플레이에서 총격 장면 되감기"
 kind: 프로젝트
 description: "2분 9초에 맞은 총알이 10배속으로 볼 땐 보이는데, 2분 10초로 되감으면 안 보인다. 내가 총격선을 그린 조건에 두 시각을 넣어 봤다."
+cover: /assets/diary/replay.webp
+alt: 섬 모형 위의 위치 표시를 앞발로 짚는 검은 고양이
 repo: gksmfahd78/pubg-map-replay
 tags:
 - PUBG

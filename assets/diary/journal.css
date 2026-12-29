@@ -53,8 +53,9 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 /* A recent competition and the latest writing */
 .lead{margin:52px 0 58px}
 .leadlink{display:block}
-.leadlink.with-photo{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:7%;align-items:center}
-.lead-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.leadlink.with-photo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:center}
+.lead-photo,.thumbnail,.event-entry img{aspect-ratio:auto 1672/941}
+.lead-photo{width:100%;border-radius:12px}
 .meta{gap:11px;color:var(--muted);font-size:14px;line-height:1.5;letter-spacing:0;font-variant-numeric:tabular-nums}
 .kind{display:inline-flex;align-items:center;gap:11px;color:var(--green);font-weight:660;letter-spacing:-.015em}
 .kind::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.7}
@@ -77,7 +78,7 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .card .meta{margin-bottom:8px;font-size:13.5px}
 .card h2{font-size:22px;font-weight:710;line-height:1.4;letter-spacing:-.036em;text-wrap:pretty}
 .card p{font-size:16px;line-height:1.7;margin-top:7px}
-.thumbnail{max-width:26%;max-height:144px;border-radius:7px}
+.thumbnail{width:28%;flex:none;border-radius:8px}
 .event-entry{display:block;padding:24px 0}
 .event-entry time{display:block;color:var(--muted);font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums}
 .event-entry h3{font-size:18px;font-weight:660;line-height:1.5;margin-top:6px;letter-spacing:-.028em;text-wrap:pretty}
@@ -210,7 +211,7 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
   .card a{padding:22px 0;flex-direction:column;align-items:start;gap:14px}
   .card h2{font-size:20px}
   .card p{margin-top:7px}
-  .thumbnail{max-width:min(100%,300px);max-height:170px}
+  .card .thumbnail{order:-1;width:100%}
   .events-grid{display:block}
   .event-entry{padding:20px 0}
   .event-entry h3{font-size:18px;margin-top:4px}
@@ -258,7 +259,8 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 .journal-year h2{font-size:26px;padding:30px 0 0;letter-spacing:-.035em}
 .memoir{padding:34px 0}
 .memoir+.memoir{border-top:1px solid var(--border)}
-.memoir-main{display:block}
+.memoir-main{display:flex;align-items:center;gap:5%}
+.memoir-main>div{min-width:0;flex:1}
 .memoir .meta,.project-detail .meta{flex-wrap:wrap;gap:6px 12px}
 .memoir time{white-space:nowrap}
 .memoir h3{font-size:24px;margin:10px 0 8px;line-height:1.4;text-wrap:pretty}
@@ -297,6 +299,8 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
   .journal-year{display:block}
   .journal-year h2{padding-top:25px;font-size:22px}
   .journal-year .memoir:first-child{padding-top:14px}
+  .memoir-main{display:block}
+  .memoir-main .thumbnail{width:100%;margin-top:14px}
   .record-links{gap:9px 17px;margin-top:14px;font-size:14px}
   .record-links.post-record{padding:20px 0}
   .project-detail .meta{font-size:14px}

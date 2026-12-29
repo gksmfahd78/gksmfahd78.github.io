@@ -2,6 +2,8 @@
 title: "FIDO 해커톤 때 만든 안드로이드 로그인 앱"
 kind: 대회 후기
 description: "처음 그린 화면에는 기기 번호를 직접 적는 칸이 있었다. 시연할 때는 그 칸을 없애고 휴대폰으로 PC의 QR 코드를 찍게 했다."
+cover: /assets/diary/fido.webp
+alt: QR 코드가 보이는 모니터 옆에서 지문 표시가 뜬 휴대폰을 든 검은 고양이
 repo: lattemariadb/android-app
 tags:
 - 라떼는 MariaDB

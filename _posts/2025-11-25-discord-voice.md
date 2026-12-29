@@ -2,6 +2,8 @@
 title: "Discord TTS에서 두 번째 문장이 안 들릴 때"
 kind: 개발 노트
 description: "첫 문장 재생이 끝난 뒤에도 봇은 임시 MP3를 정리했다는 신호를 기다렸다. 재생 종료 콜백을 다른 스레드에서 불러 보고 알게 된 문제다."
+cover: /assets/diary/speech.webp
+alt: 마이크와 음향 장비가 놓인 방에서 소리를 듣는 검은 고양이
 repo: gksmfahd78/discord-tts
 tags:
 - Discord TTS

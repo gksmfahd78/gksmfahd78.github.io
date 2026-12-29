@@ -2,6 +2,8 @@
 title: "아미콤 모의투자에서 추가 투자금 처리하기"
 kind: 프로젝트
 description: "테스트에 쓴 계좌는 10만 원을 잃고 19만 원을 벌었다. 손익은 9만 원 흑자인데 수익률은 −1%가 나와야 맞는다."
+cover: /assets/diary/amicom.webp
+alt: 캠퍼스가 보이는 창가에서 돼지 저금통에 동전을 넣는 검은 고양이
 repo: gksmfahd78/amicom-paper-trading
 tags:
 - 아미콤

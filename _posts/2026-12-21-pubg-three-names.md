@@ -2,6 +2,8 @@
 title: "배그 전적 조회기에 앞사람의 전적이 따라붙었다"
 kind: 개발 노트
 description: "디버그 모드에선 닉네임 하나로만 확인했다. A, B, C 세 명을 차례로 조회하니 결과 창에 AABABC가 찍혔다."
+cover: /assets/diary/replay.webp
+alt: 섬 모형 위의 위치 표시를 앞발로 짚는 검은 고양이
 repo: gksmfahd78/pubg-stats-ocr
 tags:
 - C#

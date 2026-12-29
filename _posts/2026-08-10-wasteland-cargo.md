@@ -2,6 +2,8 @@
 title: "앱잼부터 NHN 해커톤까지, 7년 만에 다시 만든 열차 게임"
 kind: 대회 후기
 description: "예전에 짠 객차 생성 코드를 Unity 6로 옮겨 Wasteland Railroad를 만들었다. 다음 칸에 들어서자마자 문을 닫았더니 보안관이 문에 끼었다."
+cover: /assets/diary/cargo.webp
+alt: 황야를 가로지르는 열차에서 자물쇠가 달린 두 상자를 마주한 검은 고양이
 repo: gksmfahd78/wasteland-railroad
 tags:
 - NHN

@@ -2,6 +2,8 @@
 title: "AjouLLM CLI의 한글 줄바꿈 테스트"
 kind: 개발 노트
 description: "문장이 테두리를 넘지는 않았다. 다만 ‘화면’에서 ‘면’만 다음 줄로 넘어가도 내가 짠 테스트는 통과했다."
+cover: /assets/diary/ajoucli.webp
+alt: 밤하늘이 보이는 책상 위 레트로 컴퓨터와 잠든 고양이
 repo: gksmfahd78/ajoullm-cli
 tags:
 - AjouLLM CLI

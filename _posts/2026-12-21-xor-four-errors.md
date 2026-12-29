@@ -2,6 +2,8 @@
 title: "XOR 실습에서 네 번 다 틀렸는데 loss가 0.25였다"
 kind: 개발 노트
 description: "예전에 쓴 코드에 error와 errors가 나란히 있다. 이름에 s까지 붙여 놓고 마지막 오차 하나만 저장하고 있었다."
+cover: /assets/diary/ajoucli.webp
+alt: 밤하늘이 보이는 책상 위 레트로 컴퓨터와 잠든 고양이
 repo: gksmfahd78/deep-learning-study
 tags:
 - Python

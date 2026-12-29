@@ -2,6 +2,8 @@
 title: "원스휴먼 메메틱 기록장에 게임 화면을 붙여 넣으면"
 kind: 프로젝트
 description: "캐릭터 셋이면 특성을 적을 칸만 서른 개다. 한꺼번에 등록하려고 OCR을 붙였는데 ‘전기로’를 제대로 읽고도 저장하지 못하는 경우가 있었다."
+cover: /assets/diary/memetics.webp
+alt: 숲속 책상 위의 그림 노트를 돋보기로 살피는 고양이
 repo: gksmfahd78/oncehuman-memeticnote
 tags:
 - Once Human

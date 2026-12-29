@@ -2,6 +2,8 @@
 title: "원스휴먼 거래 채팅의 ‘후기 작성하기’ 버튼"
 kind: 개발 노트
 description: "후기를 쓴 뒤에 예전 조회 결과가 오면 사라진 버튼이 다시 뜰 수 있다. 같은 거래를 두 창에서 열어 놓고 한쪽에서만 후기를 쓰는 경우다."
+cover: /assets/diary/memetics.webp
+alt: 숲속 책상 위의 그림 노트를 돋보기로 살피는 고양이
 repo: gksmfahd78/oncehuman-memeticnote
 tags:
 - React

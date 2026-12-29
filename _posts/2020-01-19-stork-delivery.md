@@ -2,8 +2,8 @@
 title: "하이톤에서 만든 Stork Delivery"
 kind: 대회 후기
 description: "플레이어가 황새에게 점프를 가르치는 게임을 만들었다. 황새를 움직이는 데는 2018년 인디게임 위크엔드에서 짠 코드를 다시 썼다."
-cover: /assets/diary/stork.png
-alt: Stork Delivery에서 황새와 이동 규칙을 배치하는 게임 화면
+cover: /assets/diary/storkgame.webp
+alt: 초록 언덕 위 징검다리에서 마주 보고 있는 황새와 고양이
 repo: gksmfahd78/stork-delivery
 tags:
 - 블록 코딩

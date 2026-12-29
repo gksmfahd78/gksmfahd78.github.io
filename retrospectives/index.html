@@ -22,9 +22,14 @@ description: 단국대 소확행 해커톤부터 스페이스 해커톤까지, �
     {% endif %}
     <article class="memoir">
       <a class="memoir-main" href="{{ post.url }}">
-        <div class="meta"><span class="kind">{{ snapshot.title | default: project.event | default: post.event | default: "대회 회고" | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% if post.date_label %}{{ post.date_label | escape }} {% endif %}{{ post.date | date: "%m. %d" }}</time></div>
-        <h3>{{ post.title | escape }}</h3>
-        <p>{{ post.description | escape }}</p>
+        <div>
+          <div class="meta"><span class="kind">{{ snapshot.title | default: project.event | default: post.event | default: "대회 회고" | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% if post.date_label %}{{ post.date_label | escape }} {% endif %}{{ post.date | date: "%m. %d" }}</time></div>
+          <h3>{{ post.title | escape }}</h3>
+          <p>{{ post.description | escape }}</p>
+        </div>
+        {% if post.cover and post.cover != empty %}
+          <img class="thumbnail" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}" loading="lazy" decoding="async">
+        {% endif %}
       </a>
       <div class="record-links">
         <a href="{{ post.url }}">회고 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>

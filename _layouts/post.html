@@ -3,9 +3,16 @@ layout: default
 ---
 <div class="track" aria-hidden="true"></div>
 <article class="entry">
-  <header class="posthead">
-    {% assign post = page %}{% include meta.html %}
-    <h1>{{ page.title | escape }}</h1>
+  {% assign header_cover = page.cover %}
+  {% if page.cover and content contains page.cover %}{% assign header_cover = nil %}{% endif %}
+  <header class="posthead{% if header_cover and header_cover != empty %} with-cover{% endif %}">
+    <div>
+      {% assign post = page %}{% include meta.html %}
+      <h1>{{ page.title | escape }}</h1>
+    </div>
+    {% if header_cover and header_cover != empty %}
+      <img class="landscape" src="{{ header_cover | escape }}" alt="{{ page.alt | escape }}" fetchpriority="high">
+    {% endif %}
   </header>
   <details class="contents" hidden>
     <summary>이 글의 목차<span></span></summary>
@@ -48,6 +55,9 @@ layout: default
     {% assign follow = site.posts | where: "slug", reading.slug | first %}
     {% if reading and follow %}
     <a class="related-post" href="{{ follow.url }}">
+      {% if follow.cover and follow.cover != empty and follow.cover != page.cover %}
+        <img src="{{ follow.cover | escape }}" alt="" loading="lazy" decoding="async">
+      {% endif %}
       <div><small>이어서 읽기 · {{ reading.context | escape }}</small>
         <strong>{{ follow.title | escape }}</strong>
       </div>

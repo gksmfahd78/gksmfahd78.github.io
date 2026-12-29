@@ -2,8 +2,8 @@
 title: "앱잼에서 만든 Railroad, 선물 상자를 열면 총이 나온다"
 kind: 대회 후기
 description: "2019년 크리스마스 직전, 제19회 앱잼에서 다섯 명이 산타를 구하는 게임을 만들었다. 나는 객차를 이어 붙이고 그 안에 적을 배치했다."
-cover: /assets/diary/railroad.jpg
-alt: Railroad의 보안관이 선물 상자를 발견한 열차 안 게임 화면
+cover: /assets/diary/railroad.webp
+alt: 노을을 등지고 설원 위 다리를 건너는 증기기관차
 repo: gksmfahd78/railroad-santa-rescue
 tags:
 - 로그라이크

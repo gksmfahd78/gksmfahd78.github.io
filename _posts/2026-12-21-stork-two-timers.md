@@ -2,6 +2,8 @@
 title: "달리던 황새한테 3초만 기다리라고 했다"
 kind: 개발 노트
 description: "Stork Delivery의 이동 코드로 두 명령이 겹칠 때를 따져 봤다. 계산대로라면 황새는 0.6초만 서 있다가 발도 떼지 않고 미끄러진다."
+cover: /assets/diary/storkgame.webp
+alt: 초록 언덕 위 징검다리에서 마주 보고 있는 황새와 고양이
 repo: gksmfahd78/stork-delivery
 tags:
 - Unity
