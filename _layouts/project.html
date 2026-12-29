@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign project = site.data.diary | where: "slug", page.project | first %}
+{% assign snapshot = site.data.awards | where: "project", page.project | first %}
+<article class="shelf project-detail">
+  <header>
+    <a class="more" href="/projects/#{{ page.project }}">프로젝트 소개</a>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="meta"><span>{{ page.category | escape }}</span>{% if project.stack %}<span>{{ project.stack | escape }}</span>{% endif %}</div>
+  </header>
+  <div class="text">{{ content }}</div>
+  <footer class="record-links">
+    {% if snapshot %}
+      <a href="{{ snapshot.article }}">{{ snapshot.title | escape }} 회고록 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      <a href="/awards/#{{ snapshot.id }}">수상 기록</a>
+    {% endif %}
+    {% if project.repo %}<a href="https://github.com/{{ project.repo }}">GitHub <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}
+  </footer>
+</article>

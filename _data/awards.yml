@@ -4,29 +4,37 @@
   date_label: '2026. 11. 26'
   category: 위성활용 비즈니스 모델 부문 · 우주항공청장상
   subject: 모두의 길
-  body: 저희 네 명은 수원과 진주에서 이동약자가 이용할 길안내 서비스를 만들었습니다. 저는 항공사진으로 길 주변의 녹지 비율을 구했습니다. 계단이나 보도 폭 때문에 지나기 힘든 곳을 걸러 낸 뒤, 녹지를 선호하는 사람에게 나무가 많은 길을 먼저 보여 주는 데 이 값을 썼습니다.
+  project: ourroad
   article: /posts/ourroad/
   alt: 스페이스 해커톤 대상 수상 후 꽃다발과 상금 팻말을 든 모두의 길 팀
   width: 1800
   height: 1350
+- id: highthon
+  title: 제6회 하이톤
+  award: 대상
+  date_label: '2020. 01. 18 – 19'
+  category: 게임 부문 1위
+  subject: Stork Delivery
+  project: stork-delivery
+  article: /posts/stork-delivery/
 - id: appjam
   title: 제19회 앱잼
   award: 장려상
   date_label: '2019. 12. 21 – 22'
-  category: 엔터테인먼트 부문 · 3위
+  category: 엔터테인먼트 부문 3위
   subject: Railroad
-  body: ‘선물’이 대회 주제였습니다. 저희 다섯 명은 산타를 구하러 열차에 오른 보안관이 선물 상자에서 무기를 꺼내는 게임을 만들었습니다. 제가 맡은 객차와 적 배치는 다시 시작할 때마다 달라집니다. 마지막 두 칸에는 언제나 보스 방과 조종실이 나옵니다.
+  project: railroad
   article: /posts/appjam-railroad/
   alt: 제19회 앱잼 엔터테인먼트 부문 장려상 팻말을 들고 찍은 팀 사진
   width: 1438
   height: 1410
 - id: dankook
-  title: 단국대학교 소확행 해커톤
+  title: 제9회 단국대학교 소확행 해커톤
   award: 장려상
   date_label: '2019. 05. 31 – 06. 01'
-  category: 제9회 단국대학교 소확행 해커톤
-  subject: 단국대학교 글로컬산학협력관
-  body: 5월 31일부터 6월 1일까지 팀으로 참가한 대회입니다. 행사장에서 팀원들과 장려상 팻말을 들고 찍은 사진입니다.
-  alt: 제9회 단국대학교 소확행 해커톤 행사 배너 옆에서 장려상 팻말을 든 팀
+  subject: 3줄 요약 뉴스
+  project: three-line-news
+  article: /posts/three-line-news/
+  alt: 단국대학교 소확행 해커톤 행사 배너 옆에서 장려상 팻말을 든 3줄 요약 뉴스 팀
   width: 1438
   height: 672

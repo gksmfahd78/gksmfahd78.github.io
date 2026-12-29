@@ -25,7 +25,7 @@ written: '2026-12-21'
 
 예전 게임에도 보안관이 옆 칸으로 넘어가는 순간을 알아내는 코드가 있었다. 바닥마다 [`groundIndex`](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MapSpawn.cs#L100-L163)라는 번호를 붙여 놓고 번호가 바뀌면 카메라를 옮겼다. [열차를 조립할 때](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MapSpawn.cs#L195-L243) 세 번째 칸에는 [3번이나 8번 프리팹](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/TrainRoomMetadata.cs#L111-L129)이 들어간다. 어느 쪽이 뽑혀도 화물칸이다. 출발칸을 0으로 세니까 바닥 번호가 2가 되는 순간부터 화물칸 임무를 시작하면 됐다.
 
-번호가 2로 바뀔 때 양쪽 문까지 같이 닫았더니 보안관이 문에 끼었다. 발이 화물칸 바닥에 닿는 순간에는 몸이 아직 문에 걸쳐 있을 수 있었다.
+번호가 2로 바뀔 때 양쪽 문까지 같이 닫았더니 보안관이 입구에 끼었다. 앱잼 때 정해 둔 ‘다음 칸에 들어왔다’는 기준을 그대로 쓴 탓이었다. 카메라를 옮길 때는 발 하나만 넘어오면 충분했지만, 문을 닫으려면 뒷발까지 기다려야 했다.
 
 그래서 [객차에 발을 들였을 때](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L319-L344)는 일단 반대편 출구부터 막았다. 진입 시각을 기록하고 봉인 두 개도 이때 등록한다. [들어온 쪽 문](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Core/TrainRunDirector.cs#L511-L545)만 나중에 닫았다.
 

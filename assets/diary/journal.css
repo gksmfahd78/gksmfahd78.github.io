@@ -99,11 +99,10 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .work h2{font-size:22px;margin-bottom:8px}
 .work h2 svg{width:16px;height:16px;color:var(--muted)}
 .stack{font-size:14px;color:var(--muted)}
-.work strong{display:inline-block;color:var(--green);font-weight:680;font-size:14px;margin-bottom:5px}
 .work p{color:var(--text);line-height:1.65}
 .worklinks{gap:9px 19px;flex-wrap:wrap;font-size:14px;font-weight:620;margin-top:12px}
 .worklinks a{display:flex;gap:5px;align-items:center}
-.worklinks a+a{color:var(--green)}
+.worklinks a{color:var(--green)}
 .lost{text-align:center;padding-top:7vh}
 .lost img{margin:0 auto 24px}
 .lost a{margin-top:24px}
@@ -130,43 +129,15 @@ nav [aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:
 .text td,.text th{padding:7px 14px;border:1px solid var(--border)}
 .text blockquote{margin-inline:0;padding:3px 22px;border-left:3px solid var(--green);color:var(--muted)}
 .text blockquote p:last-child{margin-bottom:0}
-.awards{list-style:none;padding-left:0}
-.awards li{margin:0 0 20px}
 .award-photo{display:block;position:relative;cursor:zoom-in;border-radius:14px}
 .award-photo img,.text .award-photo img{width:100%;height:auto;max-height:none;margin:0;border-radius:inherit}
 .award-photo svg{position:absolute;right:12px;bottom:12px;width:32px;height:32px;padding:6px;color:white;background:#101b27a6;border-radius:50%;transition:background .2s}
 .award-photo:hover svg,.award-photo:focus-visible svg{background:#101b27e6}
-.award-memory{max-width:620px;margin:46px auto 0}
-.award-memory:has([data-award-photo=appjam]){max-width:490px}
-.award-memory figcaption{margin-top:13px;text-align:center;font-size:15px;color:var(--muted);line-height:1.7}
-.awards .award-photo{margin-top:18px}
-.album{max-width:1040px}
-.album-head,.album-jump{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
-.album-head{justify-content:space-between;margin-bottom:30px}
-.album-head h1{font-size:clamp(31px,4.3vw,52px);letter-spacing:-.055em}
-.album-jump a,.album .more{font-weight:640;color:var(--green);font-size:15px;text-decoration:underline;text-underline-offset:4px}
-.album section{border-top:1px solid var(--border);padding:32px 0 54px}
-.album section header{font-size:15px;color:var(--muted)}
-.album section header span{font-weight:620;letter-spacing:.025em}
-.album h2{font-size:clamp(24px,3vw,34px);margin:5px 0;color:var(--ink)}
-.album em{color:var(--green);font-style:normal}
-.album h3{font-size:23px;color:var(--ink)}
-.album-pair{display:grid;grid-template-columns:57% 39%;gap:4%;align-items:start;margin-top:22px}
-.album #appjam .album-pair{grid-template-columns:45% 51%}
-.album-pair>div{padding-top:6px}
-.album-pair p{font-size:17px;line-height:1.75;color:var(--text);margin:10px 0 16px}
 #photo-viewer{width:fit-content;max-width:96vw;max-height:94vh;max-height:94dvh;background:transparent;position:fixed;inset:0;margin:auto;overflow:hidden;border:0;border-radius:12px}
 #photo-viewer::backdrop{background:#090f18d9}
 #photo-viewer img{max-width:96vw;max-height:94vh;max-height:94dvh;cursor:zoom-out}
 #photo-viewer button{position:absolute;top:10px;right:10px;display:grid;place-items:center;border-radius:50%;color:#fff;background:#101b27cf;width:40px;height:40px}
 #photo-viewer button:focus-visible{outline-color:white;outline-offset:2px}
-@media(max-width:730px){
-  .album-pair,.album #appjam .album-pair{grid-template-columns:1fr;gap:16px}
-  .album h3{font-size:20px}
-  .album section{padding:24px 0 34px}
-  .album-head{margin-bottom:24px}
-  .album-jump{gap:16px}
-}
 .postfoot{margin-top:48px}
 .tags{flex-wrap:wrap;gap:5px 14px;color:var(--green);font-size:14px;font-weight:620}
 .byline{font-weight:650;gap:9px;margin-top:22px}
@@ -219,10 +190,10 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
   .lead{margin:36px 0 48px}
   .text,.posthead,.postfoot,.about{max-width:650px}
 }
-@media(max-width:665px){
+@media(max-width:755px){
   .bar{flex-wrap:wrap;justify-content:space-between;padding-top:11px}
   .brand{height:43px;font-size:21px}
-  nav{order:3;width:100%;height:48px;margin:6px 0 0;gap:clamp(8px,5vw,28px)}
+  nav{order:3;width:100%;height:48px;margin:6px 0 0;gap:clamp(8px,3.4vw,26px);justify-content:space-between;max-width:440px}
   .actions{margin-left:0}
   .actions::before{display:none}
   .actions button{width:37px}
@@ -267,7 +238,72 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
-/* Project reading links */
-.worklinks{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+/* Competition results, personal accounts and project pages */
+.honors,.memoirs{max-width:888px}
+.honors>.rowhead,.memoirs>.rowhead{padding-bottom:26px;align-items:baseline;gap:12px}
+.honor,.journal-year{border-bottom:1px solid var(--border)}
+.honor{display:grid;grid-template-columns:minmax(0,1fr) 202px;gap:8%;align-items:center;padding:33px 0}
+.honor>div:only-child{grid-column:1/-1}
+.honor h2{margin:9px 0 4px;font-size:clamp(22px,2.4vw,28px);text-wrap:pretty}
+.honor em{font-style:normal;color:var(--green);white-space:nowrap}
+.honor p{font-size:16px;color:var(--text);margin-top:4px}
+.honor .meta{font-weight:550}
+.honor .award-photo{border-radius:9px}
+.record-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;margin-top:20px}
+.record-links a,.text .record-links a{display:inline-flex;align-items:center;gap:6px;font-weight:620;color:var(--green);text-decoration:none}
+.record-links a:hover,.worklinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.record-links svg{width:1.08em;height:1.08em}
+.post-record,.project-detail footer{padding:22px 0;border-block:1px solid var(--border);margin:34px 0 25px}
+.journal-year{display:grid;grid-template-columns:17% minmax(0,1fr)}
+.journal-year h2{font-size:26px;padding:30px 0 0;letter-spacing:-.035em}
+.memoir{padding:34px 0}
+.memoir+.memoir{border-top:1px solid var(--border)}
+.memoir-main{display:block}
+.memoir .meta,.project-detail .meta{flex-wrap:wrap;gap:6px 12px}
+.memoir time{white-space:nowrap}
+.memoir h3{font-size:24px;margin:10px 0 8px;line-height:1.4;text-wrap:pretty}
+.memoir p{max-width:650px;color:var(--text);line-height:1.75;text-wrap:pretty}
+.memoir .record-links{font-size:14px;margin-top:14px}
+.memoir .record-links a+a{color:var(--text);font-weight:530}
+.project-detail{max-width:708px}
+.project-detail header .more{color:var(--green)}
+.project-detail h1{margin:12px 0}
+.project-detail .meta{font-size:15px}
+.project-detail .meta span+span{padding-left:12px;border-left:1px solid var(--border)}
+.project-detail .text{margin-top:32px}
+.project-detail .text h2{margin-top:36px}
+.work,.honor{scroll-margin-top:24px}
+.work:target h2,.honor:target h2{color:var(--green)}
+.worklinks{gap:8px 18px;margin-top:14px}
 .worklinks a{align-items:baseline}
 .worklinks svg{flex:none;align-self:center}
+.postlinks{flex-wrap:wrap}
+@media(max-width:755px){
+  .honor{grid-template-columns:minmax(0,1fr) 146px;gap:20px}
+  .honor h2{font-size:22px}
+  .honor p{font-size:15px}
+  .memoir h3{font-size:21px}
+  .journal-year{grid-template-columns:15% minmax(0,1fr)}
+  .journal-year h2{font-size:21px}
+  .memoir{padding:26px 0}
+}
+@media(max-width:570px){
+  .honors>.rowhead,.memoirs>.rowhead{padding-bottom:18px}
+  .honors h1,.memoirs h1{font-size:27px}
+  .honors h1 small,.memoirs h1 small{font-size:16px;margin-left:1px}
+  .honors .rowhead .more,.memoirs .rowhead .more{font-size:13px;flex:none}
+  .honor{display:flex;flex-direction:column-reverse;align-items:stretch;padding:25px 0;gap:18px}
+  .honor .award-photo{max-width:360px}
+  .journal-year{display:block}
+  .journal-year h2{padding-top:25px;font-size:22px}
+  .journal-year .memoir:first-child{padding-top:14px}
+  .record-links{gap:9px 17px;margin-top:14px;font-size:14px}
+  .record-links.post-record{padding:20px 0}
+  .project-detail .meta{font-size:14px}
+  .project-detail .meta span+span{border:0;padding-left:0}
+  .project-detail .meta{align-items:start;flex-direction:column}
+  .project-detail .text{margin-top:22px}
+  .project-detail .text h2{margin-top:28px}
+  .kind{flex-wrap:wrap;gap:6px}
+  .memoir .meta{font-size:13.5px}
+}

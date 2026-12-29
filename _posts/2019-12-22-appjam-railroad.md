@@ -5,8 +5,6 @@ description: "2019년 크리스마스 직전, 제19회 앱잼에서 다섯 명�
 cover: /assets/diary/railroad.jpg
 alt: Railroad의 보안관이 선물 상자를 발견한 열차 안 게임 화면
 repo: gksmfahd78/railroad-santa-rescue
-award_photo: appjam
-award_caption: 2019년 12월 · 제19회 앱잼 엔터테인먼트 부문 장려상을 받은 Railroad 팀
 tags:
 - 로그라이크
 - Railroad
@@ -61,7 +59,9 @@ int spawnpoint = Random.Range(0, monsterSpawnRule-1);
 int monsterspawn = Random.Range(0, Monsters.Length);
 ```
 
-아래 줄에서 적의 종류를 뽑을 때는 배열 길이를 그대로 썼는데 바로 위에선 1을 더 뺐다. 정수를 뽑는 `Random.Range`는 끝값을 빼니까 `Random.Range(0, 9)`로는 0부터 8까지만 나온다. 9번 자리는 비어 있고, 나머지 아홉 자리 중엔 적이 겹쳐 나올 수도 있었다. 한 번 쓴 자리도 계속 후보로 뒀기 때문이다.
+아래 줄에서 적의 종류를 뽑을 땐 배열 길이를 그대로 썼는데, 바로 위에선 1을 더 뺐다. 정수로 `Random.Range(0, 9)`를 호출하면 0부터 8까지만 나온다. 9번 자리는 매번 비었고, 한 번 쓴 자리도 계속 후보에 남겨 둬서 나머지 아홉 곳엔 적이 겹쳐 나올 수 있었다.
+
+지금이라면 로그를 한 줄 더 넣었을 것 같다. ‘생성 + 9’까지 찍히는 걸로 알 수 있는 건 자리가 열 개 만들어졌다는 것뿐이다. 실제로 적을 어디에 놓았는지는 그다음에 `spawnpoint`를 찍어 봐야 했다.
 
 [새 게임에서는](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Train/MonsterSpawn.cs#L57-L82) 쓸 수 있는 자리를 `pointBag`에 담고 `Random.Range(0, pointBag.Count)`로 뽑았다. 적 하나를 놓을 때마다 그 자리를 목록에서 빼면 마지막 자리까지 쓸 수 있고 겹칠 일도 없다.
 

@@ -1,0 +1,40 @@
+---
+layout: default
+title: 대회 회고록
+nav: retrospectives
+description: 단국대 소확행 해커톤부터 스페이스 해커톤까지, 대회에서 팀과 함께 만든 것과 그때의 선택을 돌아봅니다.
+---
+{% assign journals = site.posts | where: "kind", "대회 후기" %}
+<section class="shelf memoirs">
+  <header class="rowhead">
+    <h1>대회 회고록 <small>{{ journals | size }}</small></h1>
+    <a class="more" href="/awards/">수상 기록 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+  </header>
+  {% for post in journals %}
+    {% assign snapshot = site.data.awards | where: "article", post.url | first %}
+    {% assign project = nil %}
+    {% if post.repo %}{% assign project = site.data.diary | where: "repo", post.repo | first %}{% endif %}
+    {% assign year = post.date | date: '%Y' %}
+    {% if year != previous_year %}
+      {% unless forloop.first %}</div></div>{% endunless %}
+      <div class="journal-year"><h2>{{ year }}</h2><div>
+      {% assign previous_year = year %}
+    {% endif %}
+    <article class="memoir">
+      <a class="memoir-main" href="{{ post.url }}">
+        <div class="meta"><span class="kind">{{ snapshot.title | default: project.event | default: post.event | default: "대회 회고" | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% if post.date_label %}{{ post.date_label | escape }} {% endif %}{{ post.date | date: "%m. %d" }}</time></div>
+        <h3>{{ post.title | escape }}</h3>
+        <p>{{ post.description | escape }}</p>
+      </a>
+      <div class="record-links">
+        <a href="{{ post.url }}">회고 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+        {% if snapshot %}
+          <a href="/projects/{{ snapshot.project }}/">{{ snapshot.subject | escape }} 소개</a>
+        {% elsif project %}
+          <a href="/projects/#{{ project.repo | split: '/' | last }}">{{ project.name | escape }} 소개</a>
+        {% endif %}
+      </div>
+    </article>
+    {% if forloop.last %}</div></div>{% endif %}
+  {% endfor %}
+</section>

@@ -13,15 +13,20 @@ layout: default
   </details>
   <div class="text">
     {{ content }}
-    {% if page.award_photo %}
-      {% assign snapshot = site.data.awards | where: "id", page.award_photo | first %}
-      <figure class="award-memory" id="award">
-        {% include award-photo.html %}
-        <figcaption>{{ page.award_caption | escape }}<br><a href="/awards/#{{ snapshot.id }}">수상 사진 모아보기</a></figcaption>
-      </figure>
-    {% endif %}
   </div>
   <footer class="postfoot">
+    {% if page.kind == '대회 후기' %}
+      {% assign snapshot = site.data.awards | where: "article", page.url | first %}
+      <div class="record-links post-record" id="award">
+        {% if snapshot %}
+          <a href="/projects/{{ snapshot.project }}/">{{ snapshot.subject | escape }} 소개</a>
+          <a href="/awards/#{{ snapshot.id }}">수상 기록{% if snapshot.alt %}과 사진{% endif %}</a>
+        {% elsif page.repo %}
+          <a href="/projects/#{{ page.repo | split: '/' | last }}">프로젝트 소개</a>
+        {% endif %}
+        <a href="/retrospectives/">대회 회고록 전체 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      </div>
+    {% endif %}
     {% if page.series %}
       {% assign series_posts = site.posts | where: "series", page.series %}
       <aside class="reading-list" aria-label="{{ page.series | escape }}">

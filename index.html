@@ -12,7 +12,7 @@ nav: home
       {% include meta.html %}
       <h1>{{ post.title | escape }}</h1>
       <p>{{ post.description | default: post.excerpt | strip_html | escape }}</p>
-      <span class="more">후기 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></span>
+      <span class="more">회고 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></span>
     </div>
     {% if post.cover and post.cover != empty %}
       <img class="lead-photo" fetchpriority="high" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}">
@@ -40,11 +40,11 @@ nav: home
 {% if events.size > 1 %}
 <section class="recent event-shelf" aria-labelledby="events">
   <div class="rowhead">
-    <h2 id="events">대회 후기</h2>
-    <a class="more" href="/posts/?kind=대회+후기">후기 전체 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+    <h2 id="events">대회 회고록</h2>
+    <a class="more" href="/retrospectives/">회고 전체 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
   </div>
   <div class="events-grid">
-    {% for post in events offset:1 limit:4 %}
+    {% for post in events offset:1 limit:5 %}
     <a class="event-entry" href="{{ post.url }}">
       {% if post.cover and post.cover != empty %}
         <img src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}" loading="lazy" decoding="async">

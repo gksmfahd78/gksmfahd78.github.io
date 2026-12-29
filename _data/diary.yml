@@ -1,66 +1,69 @@
 - name: 모두의 길 (Our Road)
+  slug: ourroad
   repo: ajoupj/OurRoad
-  desc: 수원과 진주의 이동약자를 위한 길안내 서비스. 항공사진을 분류하는 토지피복 모델과 휠체어 폭, 계단, 경사, 녹지 등을 고려하는 경로 탐색 모델을 맡았다.
+  desc: 계단과 보도 폭, 경사도에 따라 지나갈 수 있는 길을 찾고 녹지와 그늘을 고려해 경로를 추천하는 이동약자용 길안내 서비스입니다.
   stack: Python · C++ · TypeScript · React Native
-  award: 2026 스페이스 해커톤 대상
+- name: Stork Delivery
+  slug: stork-delivery
+  repo: gksmfahd78/stork-delivery
+  desc: 행동 블록을 조립하고 발판을 놓아 황새가 아기를 찾도록 돕는 블록 코딩 교육용 게임입니다.
+  stack: Unity · C#
+- name: Railroad
+  slug: railroad
+  repo: gksmfahd78/railroad-santa-rescue
+  desc: 폭주하는 열차에서 산타를 구하는 2D 로그라이크 액션 게임입니다. 다시 시작할 때마다 객차와 적의 배치가 달라집니다.
+  stack: Unity · C#
+- name: 3줄 요약 뉴스
+  slug: three-line-news
+  desc: 긴 기사 한 편의 핵심을 세 줄로 줄여, 바쁜 시간에도 여러 기사의 내용을 빠르게 읽을 수 있게 만든 뉴스 요약 서비스입니다.
 - name: AjouLLM CLI
   repo: gksmfahd78/ajoullm-cli
-  desc: 터미널에서 AI와 대화하며 파일을 찾고 코드 변경을 검토하는 도구다. 한글과 영어가 섞여도 대화창의 오른쪽 테두리가 밀리지 않게 줄바꿈을 손봤다.
+  desc: 터미널에서 AI와 대화하고 파일을 찾거나 코드 변경을 검토할 수 있습니다. 한글과 영어가 섞인 답변도 터미널 폭에 맞춰 줄을 나눕니다.
   stack: Node.js · JavaScript
 - name: Once Human 메메틱 기록장
   repo: gksmfahd78/oncehuman-memeticnote
-  desc: 우리 팀에 필요한 특성을 누가 배웠는지 캐릭터별로 찾을 수 있다. 등록할 때는 게임 화면을 붙여 넣으면 이름을 읽어서 레벨별로 빈칸을 채워 준다.
+  desc: 게임 화면을 붙여 넣으면 특성 이름을 읽어 캐릭터별로 등록합니다. 같은 하이브에서 필요한 특성을 배운 캐릭터를 검색할 수 있습니다.
   stack: React · Express · Tesseract.js
 - name: 요굴스튜디오
   repo: gksmfahd78/yogul-studio-releases
-  desc: Windows용 게임 방송·녹화 앱. 대사 한마디로 녹화본에서 장면을 찾아 앞뒤를 잘라낼 수 있다. 음성 인식 모델은 녹화가 끝나고 받아도 된다.
+  desc: 게임을 방송하고 녹화한 뒤, 함께 플레이한 사람의 대사로 장면을 찾아 클립으로 편집하는 Windows 앱입니다.
   stack: Windows · Qwen3-VL · Whisper
   release: true
 - name: Wayo
   repo: gksmfahd78/wayo-travel-planner
-  desc: 공항에서 숙소까지의 동선과 여행 일정을 관리하는 웹 앱 프로토타입이다. 일정은 여행자별로 따로 저장한다. 공항 출구까지 걸리는 시간은 시연용 예시다.
+  desc: 공항에서 숙소까지 가는 길과 하루 일정을 함께 보는 웹 앱 프로토타입입니다. 일정은 여행자별로 저장하며 공항 소요 시간은 시연용 예시를 사용합니다.
   stack: React · NestJS · PostgreSQL
 - name: Wasteland Railroad
   repo: gksmfahd78/wasteland-railroad
   event: NHN NAN 2026 Game × AI 해커톤 예선
-  desc: 앱잼에서 만든 열차를 Unity 6로 옮겼다. 이번엔 약탈단이 점령한 보급열차를 되찾아야 한다. 코드와 픽셀 아트 작업에 AI를 활용해 출품했고 예선에서 탈락했다.
+  desc: Railroad를 Unity 6로 옮기면서 객차마다 임무를 추가했습니다. 보급열차를 되찾으려면 적과 싸우면서 화물 봉인을 풀고 고장 난 설비도 고쳐야 합니다.
   stack: Unity 6 · C#
-- name: Stork Delivery
-  repo: gksmfahd78/stork-delivery
-  desc: 발판을 놓고 행동 블록을 조합해 황새가 아기를 찾도록 돕는 게임. 황새를 움직이는 데는 2018년에 만든 Unity to Unity의 이동 코드를 다시 썼다.
-  stack: Unity · C#
-  award: 2020 제6회 하이톤 대상 · 게임 부문 1위
-- name: Railroad
-  repo: gksmfahd78/railroad-santa-rescue
-  desc: 선물 상자를 열면 총이 나온다. 산타를 구하러 열차를 타는 게임에서 객차를 조립하고 적을 배치하는 부분을 맡았다.
-  stack: Unity · C#
-  award: 2019 제19회 앱잼 장려상 · 엔터테인먼트 부문 3위
 - name: 아미콤 스터디 투자실
   repo: gksmfahd78/amicom-paper-trading
-  desc: 모의투자 스터디에서 종목을 사고판 이유와 수익률을 같이 돌아보는 앱이다. 스터디 도중 추가로 받은 투자금이 손익에 섞이지 않게 했다.
+  desc: 매매할 때 적은 이유와 투자 성적을 함께 돌아보는 모의투자 앱입니다. 중간에 받은 추가 투자금은 손익에서 제외합니다.
   stack: TypeScript · React
 - name: Discord TTS
   repo: gksmfahd78/discord-tts
-  desc: 디스코드에서 봇이 채팅을 소리 내어 읽게 하는 파이썬 라이브러리. 앞 문장을 다 읽고 임시 파일 삭제에 실패하더라도 다음 문장은 읽을 수 있게 했다.
+  desc: 디스코드 채팅을 음성으로 읽어 주는 파이썬 라이브러리입니다. 문장마다 음량과 속도를 바꿀 수 있습니다.
   stack: Python · FFmpeg
 - name: PUBG 지도 리플레이
   repo: gksmfahd78/pubg-map-replay
-  desc: 배틀그라운드 한 판을 지도에서 다시 볼 수 있다. 10배속으로 돌려도 한 프레임 사이에 주고받은 총격이 보이게 했다.
+  desc: 경기 기록을 바탕으로 배틀그라운드 한 판을 지도에서 다시 재생합니다. 이동 경로와 총격이 오간 위치를 팀별로 볼 수 있습니다.
   stack: PHP · JavaScript
 - name: PUBG Total
   repo: gksmfahd78/pubg-stats-ocr
-  desc: 배틀그라운드 화면에서 닉네임을 읽고 일반전과 경쟁전 전적을 찾는 Windows 프로그램. 같은 이름이 화면에 계속 떠 있어도 전적은 한 번만 조회한다.
+  desc: 게임 화면에서 닉네임을 읽어 배틀그라운드 일반전과 경쟁전 전적을 조회하는 Windows 프로그램입니다.
   stack: C# · Windows Forms · OpenCvSharp · Tesseract
 - name: 딥러닝 실습
   repo: gksmfahd78/deep-learning-study
-  desc: NumPy로 퍼셉트론과 신경망을 구현했다. 예전에 XOR을 학습시키고 출력한 loss 값이 이상해서 가중치를 바꾸기 전과 후의 답을 다시 비교했다.
+  desc: NumPy로 퍼셉트론과 신경망을 구현하고 같은 XOR 입력으로 두 모델의 학습 과정과 예측을 비교했습니다.
   stack: Python · NumPy
 - name: 라떼는 MariaDB
   repo: lattemariadb/android-app
   event: 2020 FIDO 해커톤
-  desc: PC 로그인을 휴대폰으로 승인하는 서비스의 안드로이드 앱을 맡았다. 시연 버전에서는 QR 스캔과 기기 내 지문 확인까지 구현했다.
+  desc: PC 로그인을 휴대폰에서 승인하는 서비스의 안드로이드 시연 앱입니다. QR 코드를 읽고 기기에서 지문을 확인한 뒤 안내를 표시합니다.
   stack: Android · Java · ZXing
 - name: Doc3D Render
   repo: gksmfahd78/doc3d-render
-  desc: 구겨진 문서 이미지와 각 픽셀에 대응하는 좌표를 만드는 렌더러다. 기존 Doc3D 코드에서 종이 객체를 선택하고 카메라 구도를 검사하는 부분을 Blender 뷰 레이어에 맞췄다.
+  desc: Blender에서 구겨진 문서 이미지와 각 픽셀에 대응하는 좌표를 만듭니다. 기존 렌더러에서 종이 객체를 선택하고 카메라 구도를 검사하는 코드를 수정했습니다.
   stack: Python · Blender

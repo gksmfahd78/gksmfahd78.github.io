@@ -2,13 +2,13 @@
 
 게임과 모바일 앱을 만들며 풀었던 문제와 대회 경험을 기록하는 개인 블로그입니다.
 
-[블로그](https://gksmfahd78.github.io/) · [모든 글](https://gksmfahd78.github.io/posts/) · [프로젝트](https://gksmfahd78.github.io/projects/) · [소개](https://gksmfahd78.github.io/about/)
+[블로그](https://gksmfahd78.github.io/) · [모든 글](https://gksmfahd78.github.io/posts/) · [회고록](https://gksmfahd78.github.io/retrospectives/) · [프로젝트 소개](https://gksmfahd78.github.io/projects/) · [수상 기록](https://gksmfahd78.github.io/awards/) · [소개](https://gksmfahd78.github.io/about/)
 
 ## 글 한 편 올리기
 
 1. [새 글 작성](https://github.com/gksmfahd78/gksmfahd78.github.io/new/main/_posts)을 열고 파일 이름을 `YYYY-MM-DD-영문-제목.md` 형태로 입력합니다. 예를 들어 `2026-12-21-first-meetup.md`로 저장하면 주소는 `/posts/first-meetup/`입니다. 날짜가 달라도 주소가 겹치지 않게 영문 제목은 매번 다르게 씁니다.
-2. 아래 양식이나 [대회 후기](docs/contest.md) · [프로젝트 기록](docs/project.md) 양식을 복사한 뒤 제목과 본문을 교체합니다.
-3. `Commit changes`로 `main`에 저장합니다. [Pages 빌드](https://github.com/gksmfahd78/gksmfahd78.github.io/actions)가 끝나면 목록, 검색, 피드에 반영됩니다. 홈 맨 위에는 가장 최근 대회 후기가 올라옵니다. 그 아래에 다른 분류의 최신 글 여섯 편과 이전 대회 후기 네 편이 이어집니다.
+2. 아래 양식이나 [대회 회고록](docs/contest.md) · [프로젝트 개발기](docs/project.md) 양식을 복사한 뒤 제목과 본문을 교체합니다.
+3. `Commit changes`로 `main`에 저장합니다. [Pages 빌드](https://github.com/gksmfahd78/gksmfahd78.github.io/actions)가 끝나면 목록, 검색, 피드에 반영됩니다. 홈 맨 위에는 가장 최근 대회 회고가 올라옵니다. 그 아래에 다른 분류의 최신 글 여섯 편과 이전 회고 다섯 편이 이어집니다.
 
 ```markdown
 ---
@@ -27,13 +27,19 @@ tags: ["프론트엔드", "모바일"]
 
 ### 글에 덧붙일 수 있는 정보
 
-- `kind`에 `대회 후기`, `프로젝트`, `개발 노트` 등을 적습니다. 새 분류도 목록에 자동으로 추가됩니다.
+- `kind`에 `대회 후기`를 쓰면 블로그에는 ‘회고록’으로, `프로젝트`를 쓰면 ‘개발기’로 표시됩니다. `개발 노트` 등 다른 분류는 이름 그대로 표시됩니다.
 - `description`은 글 목록과 검색에서 쓰입니다. 본문 첫 문단은 제목만 읽은 독자도 이해할 수 있게 씁니다.
 - 후속 글을 연결하려면 [이어서 읽기 목록](_data/reading.yml)에 현재 글의 영문 제목을 키로 적습니다. 그 아래 `slug`에는 연결할 글의 영문 제목을, `context`에는 두 글의 관계를 한 줄로 적습니다. 날짜와 확장자는 뺍니다. 지정하지 않으면 이전 글과 다음 글을 보여 줍니다.
 - 사진이 없으면 제목과 본문만으로 발행할 수 있습니다. 목록과 링크 공유에 쓸 사진이나 실행 화면이 있다면 `cover`에 `/assets/diary/파일명.png`, `alt`에 설명을 적습니다. 글 안에서는 필요한 문단에 `![설명](/assets/diary/파일명.png)`을 넣습니다.
 - `repo: "ajoupj/OurRoad"`처럼 저장소를 지정하면 글 아래에 GitHub 링크가 붙습니다. [프로젝트 목록](_data/diary.yml)과 이름이 같으면 프로젝트 페이지에서도 해당 글로 연결됩니다.
 - 보통은 파일명에 작성일을 씁니다. 과거 경험을 소급해 기록할 때는 파일명에 활동일을 쓰고 머리말에 `written: "2026-12-21"`처럼 실제 작성일을 따로 적습니다. 파일명에 배포일이나 커밋 날짜를 썼다면 `date_label: "배포일"` 또는 `date_label: "커밋일"`로 본문 상단에 표시할 수 있습니다.
 - `published: false`는 사이트에서 글을 숨기지만 이 저장소의 파일은 공개됩니다. 비공개 초안이나 개인정보가 있는 사진은 올리기 전에 확인하세요.
+
+## 대회 기록 연결하기
+
+- [회고록](_posts)에는 대회에서 겪은 일과 선택한 이유를 씁니다. `kind: 대회 후기`로 저장하면 수상 여부와 관계없이 회고록 목록에 올라옵니다.
+- [프로젝트 목록](_data/diary.yml)에 작품명과 기능 설명을 적습니다. 별도 소개 페이지가 필요하면 `slug`를 정하고 [3줄 요약 뉴스 소개](projects/three-line-news/index.md)처럼 `projects/영문이름/index.md`를 만듭니다. 폴더명과 머리말의 `project` 값은 `slug`와 맞춥니다. 공개 코드가 없으면 `repo`는 생략합니다.
+- [수상 기록](_data/awards.yml)은 수상한 작품만 추가합니다. `project`에는 작품의 `slug`를, `article`에는 회고록 주소를 씁니다. 팀 사진을 함께 올리려면 `assets/diary/award-아이디.webp`의 아이디를 `id`와 맞추고 `alt`, `width`, `height`를 적습니다.
 
 ## 사이트 구성
 

@@ -52,7 +52,9 @@ startActivity(intent);
 
 지문을 대고 나면 안내는 꽤 자세하다. 기기에서 보내는 도움말과 오류도 보여 주고, 지문이 맞지 않으면 ‘등록되지 않은 지문입니다.’라고 띄운다. 정작 손가락을 대야 하는 순간에는 화면이 비어 있다.
 
-[레이아웃 파일](https://github.com/lattemariadb/android-app/blob/master/app/src/main/res/layout/activity_fingerprint.xml)에 화면을 꽉 채운 `ConstraintLayout` 하나만 있고 그 안에 아무것도 안 넣었다. 시안에 그려 뒀던 지문 아이콘도 빠졌다. 앱은 벌써 지문을 기다리고 있는데, 휴대폰을 든 사람한테는 ‘센서에 손가락을 대 주세요’라는 말 한 줄을 안 해 줬다.
+[레이아웃 파일](https://github.com/lattemariadb/android-app/blob/master/app/src/main/res/layout/activity_fingerprint.xml)을 열어 보니 화면을 꽉 채운 `ConstraintLayout` 하나가 전부였다. 시안에서 기기 번호 입력칸을 빼도 됐던 건 QR 코드로 대신할 수 있어서였다. 같이 빠진 지문 아이콘은 대신할 게 없었다.
+
+시연 화면을 다시 만든다면 ‘센서에 손가락을 대 주세요’부터 적겠다. 앱은 이미 지문을 기다리는데, 처음 쓰는 사람은 스캔을 마치고 왜 빈 화면이 떴는지 알 길이 없다.
 
 지문이 맞으면 메인 화면으로 돌아와 [이 안내](https://github.com/lattemariadb/android-app/blob/master/app/src/main/java/com/dt/lattedb/fido/FingerPrintHandler.java#L50-L56)를 띄웠다.
 
