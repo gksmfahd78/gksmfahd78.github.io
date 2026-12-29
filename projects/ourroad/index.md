@@ -12,7 +12,10 @@ description: 위성데이터와 공공데이터, AI를 활용해 이동 조건�
 
 **모두의 길**은 이동약자가 자신의 이동 조건에 맞춰 길을 찾을 수 있도록 만든 서비스입니다. 수원과 진주를 대상으로 시민용 앱과 웹, 지자체용 대시보드를 개발했습니다.
 
+<figure>
 {% include project-image.html src=page.cover alt=page.alt eager="yes" %}
+<figcaption>정류장까지 걸어가는 길을 그린 프로젝트 삽화</figcaption>
+</figure>
 
 ## 집에서 버스에 오르기까지
 

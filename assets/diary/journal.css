@@ -288,7 +288,7 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 .project-detail .meta span+span{padding-left:12px;border-left:1px solid var(--border)}
 .project-detail .text{margin-top:32px}
 .project-detail .text h2{margin-top:36px}
-.project-detail .text>.zoomable,.project-detail figure{margin-block:28px}
+.project-detail figure{margin-block:28px}
 .project-detail figcaption{margin-top:10px}
 .work,.honor{scroll-margin-top:24px}
 .work:target h2,.honor:target h2{color:var(--green)}
