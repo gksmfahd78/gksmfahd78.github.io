@@ -1,7 +1,7 @@
 ---
-title: 하이톤에서 만든 황새 배달 게임 Stork Delivery
+title: "하이톤에서 만든 Stork Delivery"
 kind: 대회 후기
-description: 플레이어가 발판을 옮길 때마다 황새가 뛸 자리도 달라진다. 2018년 인디게임 위크엔드에서 만든 캐릭터 이동 코드를 여기에 다시 썼다.
+description: "플레이어가 황새에게 점프를 가르치는 게임을 만들었다. 황새를 움직이는 데는 2018년 인디게임 위크엔드에서 짠 코드를 다시 썼다."
 cover: /assets/diary/stork.png
 alt: Stork Delivery에서 황새와 이동 규칙을 배치하는 게임 화면
 repo: gksmfahd78/stork-delivery
@@ -15,29 +15,29 @@ tags:
 written: '2026-12-21'
 ---
 
-2020년 1월 18일부터 19일까지 열린 제6회 하이톤에서 황새가 잃어버린 아기를 찾아가는 게임을 만들었다. 나는 황새를 움직이는 쪽을 맡았다. 당시 [이동 코드](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L94)에 이런 주석이 남아 있다.
-
 > 처음 바닥에 착지하면 움직이기 시작하자. 시작은 위에서 떨어지는게 재미있음
 
-바로 밑에는 ‘일단 오른쪽으로 걷자’라고 적혀 있다. 여기까지는 내가 정했다. 걷다가 절벽을 만나면 어떻게 할지는 플레이어가 정한다.
+2020년 하이톤에서 만든 **Stork Delivery**의 [황새 이동 코드](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L94)에 붙어 있는 주석이다. 그 아래엔 ‘일단 오른쪽으로 걷자’고 써 놨다. 주석을 쓴 건 2018년이다.
+
+그해 인디게임 위크엔드에서 [Unity to Unity](https://github.com/gksmfahd78/unity-rule-platformer)를 만들 때, 블록을 조립해서 캐릭터한테 행동을 가르칠 수 있게 했다. 하이톤에서도 같은 방식으로 황새를 움직이기로 해서 [그때 짜 둔 이동 코드](https://github.com/gksmfahd78/unity-rule-platformer/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L137)를 가져다 썼다.
+
+## 새해 첫날, 아기를 잃어버린 황새
+
+제6회 하이톤이 열린 건 1월 18일과 19일이었다. 주제는 ‘복덩이’. 우리 팀이 생각한 복덩이는 새해 첫날 황새가 배달하던 아기였다. 황새가 그 아기를 잃어버려서 다시 찾으러 가는 게임이다. [발표 자료](https://github.com/gksmfahd78/stork-delivery/blob/master/Public/ppt/3%EB%AA%85%EA%B0%99%EC%9D%802%EB%AA%85.pptx)에는 제목도 ‘Baby delivery’라고 적혀 있다.
+
+개발자 둘에 디자이너 한 명, 셋이서 이 게임을 만들어 하이톤 대상(게임 부문 1위)을 받았다. 내가 맡은 건 황새의 움직임이었다.
 
 ![황새가 서 있는 발판과 화면 아래의 블록들](/assets/diary/stork.png)
 
-개발자 두 명과 디자이너 한 명이 ‘복덩이’라는 주제로 만든 게임이다. 우리가 떠올린 복덩이는 새해 첫날 황새가 배달하던 아기였다. [발표 자료](https://github.com/gksmfahd78/stork-delivery/blob/master/Public/ppt/3%EB%AA%85%EA%B0%99%EC%9D%802%EB%AA%85.pptx)에는 제목이 ‘Baby delivery’로 남아 있다. 이 게임 **Stork Delivery**로 하이톤 대상(게임 부문 1위)을 받았다.
+`Tab`을 눌러 편집기를 열고 ‘1m쯤 앞에 낭떠러지가 있으면’ 옆에 ‘점프한다’를 붙인다. 그러면 황새는 걷다가 낭떠러지를 만날 때마다 점프를 시도한다. 멀리 뛰어야 하면 점프 강도를 바꾸면 된다.
 
-## 예전에 만든 캐릭터의 이동 코드
+화면 아래엔 행동 블록 말고도 평평한 발판이나 빗면이 있다. 발판 하나를 끌어다가 낭떠러지를 메우면, 점프 규칙은 그대로 둬도 황새가 걸어서 건너야 한다.
 
-2018년 인디게임 위크엔드에서 [Unity to Unity](https://github.com/gksmfahd78/unity-rule-platformer)라는 게임을 만들었다. 그때도 블록으로 캐릭터에게 행동 규칙을 가르쳤다. 발밑에 땅이 있는지, 앞으로 얼마나 더 가면 벽이나 낭떠러지가 나오는지 알아내서 플레이어가 정한 대로 움직이는 부분이 필요했다. 하이톤에선 [그때 짠 이동 코드](https://github.com/gksmfahd78/unity-rule-platformer/blob/master/Assets/Donghyun/Script/MoveAi.cs#L78-L137)를 황새에 가져다 썼다. 위에 적은 주석도 그때부터 있던 거다.
+## 절벽 앞에서 아래를 한 번 더 본다
 
-`Tab`을 누르면 열리는 편집기에서 ‘1m쯤 앞에 낭떠러지가 있으면’ 옆에 ‘점프한다’를 놓는다. 한 줄이면 된다. 멀리 뛰어야 하는 곳이라면 점프 강도를 바꿀 수 있다.
+황새 발밑에 땅이 있는지는 [`GetIsGrounded`](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L140-L184)에서 이미 확인하고 있었다. 발밑이 비는 순간에 점프를 시키기엔 늦다. 그땐 황새가 떨어지고 있다.
 
-그런데 화면 아래를 보면 행동 블록 말고도 평평한 발판과 빗면이 있다. 이걸 끌어다 놓으면 길 자체가 바뀐다. 아까는 뛰어야 건널 수 있던 곳을 발판으로 메웠다면, 점프 블록을 지우지 않아도 황새가 그냥 걸어서 건너야 한다.
-
-## 발판 하나를 놓으면
-
-황새 바로 밑에 땅이 있는지는 [`GetIsGrounded`](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L140-L184)에서 확인한다. 이걸로는 절벽 앞에서 뛸 시점을 잡을 수 없다. 발밑에 땅이 없다는 걸 알았을 때는 이미 떨어지고 있으니까.
-
-그래서 [황새 앞쪽으로](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L95-L129) `Physics2D.Raycast`를 쏴서 미리 세워 둔 절벽 표시를 찾았다. 이 표시는 플레이어가 발판을 놓아도 그대로 남아 있다. [표시를 찾은 뒤에 하는 일](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L95-L129)을 줄여 쓰면 이렇다.
+그래서 낭떠러지마다 미리 표시를 해 두고 황새 앞쪽으로 `Physics2D.Raycast`를 쏴서 [그 표시까지의 거리](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L95-L129)를 구했다. 문제는 플레이어가 그 위에 발판을 덮어도 표시가 남는다는 거다.
 
 ```csharp
 var below = Physics2D.Raycast(
@@ -48,20 +48,23 @@ if (below.collider == null)
     MoveByAiPattern(CONDITION.ThereIsCliff, hit.distance, hit.collider);
 ```
 
-두 번째 선은 **절벽 표시가 있는 자리**에서 아래로 쐈다. 플레이어가 놓은 발판에 닿으면 여기서 끝이다. 낭떠러지가 있다는 얘기가 편집기까지 가지 않으니 황새도 계속 걷는다.
+두 번째 `Raycast`는 절벽 표시가 있는 자리에서 아래로 쐈다. 발판이 걸리면 점프할 이유가 없어졌으니 그냥 지나간다. 아래가 비어 있을 때만 편집기에 절벽까지 남은 거리(`hit.distance`)와 어떤 절벽인지(`hit.collider`)를 넘겼다.
 
-아래가 비어 있을 때만 편집기로 절벽까지의 거리인 `hit.distance`를 보냈다. 마지막 인자 `hit.collider`는 같은 절벽을 두 번 만났는지 구분하려고 넘겼다.
+<details markdown="1">
+<summary>편집기에서 ‘1m쯤’은 어디까지일까?</summary>
 
-## 점프를 한 번만 시키려면
+편집기에는 [한 줄에 두 칸씩 총 16줄](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/AiEditor.cs#L35-L55)이 있다. 칸 번호를 2로 나눈 몫이 같으면 한 쌍이다. 낭떠러지를 0번에 놓고 점프를 3번에 놓으면 두 줄 모두 짝이 없다. 점프를 1번으로 옮겨야 [`GetWhatToDo`](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/AiEditor.cs#L89-L110)에서 첫 줄을 쓸 수 있다.
 
-편집기 쪽에서는 [`GetWhatToDo`](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/AiEditor.cs#L89-L110)가 황새한테 시킬 행동을 골라 준다. [총 16줄](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/AiEditor.cs#L35-L55)에 한 줄당 두 칸씩, 칸 번호를 2로 나눈 몫이 같아야 조건과 행동이 한 쌍이다. 낭떠러지를 0번 칸에 놓고 점프를 3번 칸에 놓으면 두 줄 다 반쪽짜리다. 점프를 1번으로 옮겨야 첫 줄이 완성된다.
+[장면에 설정한 값](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Scenes/AiEditor.unity#L8791-L8796)에 따라 감지한 거리를 120으로 나눠서 [낭떠러지 블록에 지정한 범위](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Scenes/AiEditor.unity#L9210-L9215)와 비교한다. [거리 비교식](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/CodeItem.cs#L75-L89)을 풀면 0보다 크고 1.5보다 작아야 한다. 181을 120으로 나누면 약 1.51이라 아직 멀고 180도 딱 1.5라 통과하지 못한다. 120이면 1이니 범위 안이다.
 
-‘1m쯤’에서 ‘쯤’도 꽤 넓다. 감지한 거리를 [장면에 설정한 120](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Scenes/AiEditor.unity#L8791-L8796)으로 나눈 뒤 [낭떠러지 블록의 범위](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Scenes/AiEditor.unity#L9210-L9215) 안에 드는지 본다. [거리 비교](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Jaehan/Scripts/CodeItem.cs#L75-L89)에서 허용하는 값은 0보다 크고 1.5보다 작은 수다. 감지 거리가 181일 때는 약 1.51이라 멀다. 180도 딱 1.5라서 한 발 더 가야 한다. 120이면 1이라 통과한다.
+</details>
 
-이 거리 안에 들어오고도 황새가 바로 안 뛸 수 있다. 편집기가 0부터 99까지 숫자를 하나 뽑아 [30 미만일 때](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Scenes/AiEditor.unity#L8791-L8796)만 행동을 돌려준다. 여기서 30%는 **그 한 줄을 한 번 검사할 때**의 확률이다. 절벽을 열 번 만나면 세 번쯤 뛰도록 해 둔 게 아니다.
+## 같은 절벽에서 두 번 뛰지 않게
 
-거리를 검사하는 동안에는 매 프레임 같은 절벽이 보인다. 처음 본 순간에 처리했다고 적어 두면 그때 52가 나온 황새는 더 이상 점프를 시도하지 못한다. 반대로 아무 기록도 남기지 않으면 뛰어오르는 중에도 같은 절벽이 보여서 [점프할 때 주는 힘](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L290-L294)이 또 들어갈 수 있다.
+낭떠러지가 1m 앞에 있어도 황새는 한 걸음 더 걸을 수 있다. 편집기에서 0부터 99까지 숫자를 하나 뽑아 30 미만일 때만 행동을 돌려주기 때문이다. 한 줄을 한 번 검사할 때의 확률이 30%다. 황새가 걸어가는 동안 같은 절벽을 여러 프레임에 걸쳐 검사하니 절벽 하나를 건널 때도 기회가 여러 번 있다.
 
-그래서 [`_checkedTriggers`](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L186-L221)에는 절벽의 충돌체와 편집기가 고른 행동을 한 쌍으로 넣었다. 52가 나와서 `None`을 받으면 아무것도 안 적는다. 다음 프레임에 12가 나와서 점프하면 그제야 이 절벽에 점프를 썼다고 적는다.
+첫 프레임에 52가 나오면 행동은 `None`이다. 이때 절벽을 한 번 봤다고 표시해 버리면 기회는 그걸로 끝이다. 그렇다고 매번 시키는 대로 다 뛰게 두면, 이미 떠 있는 황새한테 [점프하는 힘](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L290-L294)을 또 줄 수도 있다.
 
-다음 절벽에 가면 충돌체가 바뀐다. 처음에 써 둔 한 줄로 거기서도 뛸 수 있다. 그중 한 군데만 걸어서 지나가게 하고 싶으면 그 자리에 발판 하나 놓아 주면 된다.
+그래서 [`_checkedTriggers`](https://github.com/gksmfahd78/stork-delivery/blob/master/Assets/Donghyun/Script/MoveAi.cs#L186-L221)에 기록하는 건 실제로 한 행동과 그때 만난 절벽이다. 52가 나왔을 땐 아무것도 안 적는다. 다음 프레임에 12가 나와서 뛰면 그제야 이 절벽에서 점프했다고 적어 둔다.
+
+다음 절벽에선 `hit.collider`가 바뀌니 아까 넣은 규칙 한 줄로 또 뛸 수 있다. 두 번째 절벽에서만 점프를 건너뛰게 하려면 그 자리에 발판 하나를 놓으면 된다.

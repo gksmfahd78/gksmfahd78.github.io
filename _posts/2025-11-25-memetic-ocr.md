@@ -1,7 +1,7 @@
 ---
-title: "Once Human 메메틱 기록장에 스크린샷으로 특성 등록하기"
+title: "원스휴먼 메메틱 기록장에 게임 화면을 붙여 넣으면"
 kind: 프로젝트
-description: "게임 화면을 붙여 넣으면 특성 85종 가운데 일치하는 이름을 찾아 빈 레벨에 등록한다. 글자를 정확히 읽어도 이름 사이에 남은 공백에 따라 저장되는 개수가 달라진다."
+description: "캐릭터 셋이면 특성을 적을 칸만 서른 개다. 한꺼번에 등록하려고 OCR을 붙였는데 ‘전기로’를 제대로 읽고도 저장하지 못하는 경우가 있었다."
 repo: gksmfahd78/oncehuman-memeticnote
 tags:
 - Once Human
@@ -11,54 +11,57 @@ tags:
 written: '2026-12-21'
 ---
 
-Once Human에서 같은 하이브 사람에게 ‘연료 정제 시설 강화’가 있다는 걸 알아도, 그 사람이 캐릭터를 셋 키우면 결국 어느 캐릭터로 접속해야 하는지 다시 물어봐야 한다. 그래서 메메틱 기록장에서는 ‘연료’라고 검색하면 그걸 배운 캐릭터 이름까지 같이 나오게 했다.
+원스휴먼(Once Human)에서 쓸 메메틱 기록장을 만들었다. 같이 게임하는 하이브 멤버끼리 ‘연료’만 쳐도 ‘연료 정제 시설 강화’를 배운 캐릭터를 찾을 수 있다. 한 사람이 캐릭터를 여러 개 키우기도 해서 누구한테 있는지만 알아서는 어느 캐릭터로 접속해야 할지 또 물어봐야 했다.
 
-정작 번거로운 건 검색할 내용을 채우는 일이었다. 캐릭터 하나에 5레벨부터 50레벨까지 다섯 레벨 간격으로 열 칸. ‘전기로: 비용 절감, 효율 증가’ 같은 이름을 한 칸씩 옮겨 적느니 게임 화면을 그대로 붙여 넣는 게 편하다. 캐릭터만 골라 두면 나머지는 스크린샷에서 읽어 오도록 만들었다.
+검색은 금방인데 특성(메메틱)을 하나하나 등록하는 게 일이었다. 5레벨부터 50레벨까지 다섯 레벨마다 하나씩, 캐릭터가 셋이면 서른 칸이다. 그중에는 ‘전기로: 비용 절감, 효율 증가’같이 긴 이름도 있다.
 
-## 미리보기에는 원본을, OCR에는 흑백 이미지를
+캐릭터만 고르고 게임 화면을 붙여 넣으면 특성을 한꺼번에 등록할 수 있게 했다. Tesseract.js로 한글과 영어를 읽은 뒤에는 **어디서부터가 다음 특성 이름인지** 내가 구분해 줘야 했다.
 
-[파일을 고르거나 끌어다 놓거나 붙여 넣으면](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L540-L595) 미리보기에는 원본을 띄운다. 한글과 영어를 읽는 Tesseract.js에는 [별도 캔버스에서 처리한 이미지](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L357-L445)를 넘겼다.
+## 전기로를 앞에 써도 연료 정제만 남는다
 
-우선 원본 비율을 유지한 채 1920×1080 안에 들어가는 크기를 구한다. 그 크기를 기준으로 가로세로를 세 배씩 늘렸다. 3840×2160으로 캡처한 화면이라면 실제로 글자를 읽을 캔버스는 5760×3240이다. 가로세로를 세 배로 늘리면 픽셀 수는 아홉 배가 되니 큰 이미지는 확대 전에 크기를 제한했다.
-
-게임 화면의 밝은 글자는 회색조로 바꾼 다음 밝기를 반전해 어둡게 만들었다. 획을 살릴 때는 픽셀 하나와 그 주위 여덟 칸까지 포함한 평균을 썼다. 해당 픽셀 밝기가 80이고 평균이 100이면 `80 + (80 − 100) × 1.5 = 50`. 주변보다 어두운 획은 더 짙어진다. 여기에 대비를 높이고 [밝기별 픽셀 수를 세어 오츠 방식으로 이진화](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L447-L513)했다.
-
-## ‘전기로’가 빠지는 한 줄
-
-글자를 다 맞혀도 특성 하나가 통째로 빠지는 경우가 있다. 이미지 처리를 거치지 않고 [이름을 찾는 함수](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L750-L784)에 아래 한 줄을 직접 넣어 보면 원인이 잘 보인다.
+아래 줄은 게임 화면에 나란히 뜬 두 이름을 OCR로 읽었다고 가정하고 [특성을 찾는 함수](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L750-L784)에 바로 넣어 본 예시다.
 
 ```text
 연료 정제 시설 강화   전기로: 비용 절감, 효율 증가
 ```
 
-‘강화’와 ‘전기로’ 사이를 세 칸 띄웠다. 게임 화면에서는 두 이름이 서로 멀찍이 떨어져 있어도 내가 쓰는 `ocrData.text`에는 좌표가 없다. 줄바꿈과 공백만 남는다. 그렇다고 공백마다 자르면 ‘연료 정제 시설 강화’부터 네 조각이 난다. 일단 빈 줄을 빼고 한 줄 안에서는 이렇게 나눴다.
+‘강화’와 ‘전기로’ 사이에는 공백이 세 칸 있다. 화면에서야 두 이름이 떨어져 있다는 게 보이지만 내가 가져다 쓴 `ocrData.text`에는 글자 위치가 없다. 빈 줄을 걷어 내고 나면 한 줄 안에서 두 이름을 나눌 단서는 공백뿐이다.
+
+띄어쓰기 한 칸마다 자르면 ‘연료 정제 시설 강화’만 네 조각이 된다. 두 칸 이상 붙은 곳에서 잘랐다.
 
 ```js
 const segments = line.split(/\s{2,}/).filter(s => s.trim().length > 0);
 ```
 
-두 칸 이상 띄운 곳에서 잘라 각 조각을 [특성 85종의 이름](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/data/memetics.json)과 대조한다. 위 예시는 두 이름이 따로 들어오고 각각 100점으로 일치한다. 세 칸을 두 칸으로 줄여도 같다.
+공백이 세 칸이든 두 칸이든 [특성 85종](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/data/memetics.json)에서 두 이름을 각각 찾는다. 완전히 일치해서 둘 다 100점이다. 한 칸만 남겨 보면 두 이름을 붙여서 검색하게 된다.
 
-한 칸일 때가 문제다. 두 이름이 한 조각에 들어가고, [내가 짠 채점 규칙](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L784-L851)에 따르면 그 안에 정식 명칭이 온전히 들어 있는 후보는 둘 다 90점이다. 한 조각에서는 하나만 뽑는데 후보를 교체하는 조건이 `score > bestScore && score >= 50`이다. 최소 50점은 돼야 하고 동점이면 먼저 찾은 쪽이 남는다. 그래서 전기로를 앞에 써도 목록에서 먼저 검사하는 연료 정제가 뽑힌다.
+내가 [이름을 고르는 코드](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L784-L851)에 적은 조건은 `score > bestScore && score >= 50`이다. 한 조각에서 50점 이상 받은 이름 중 점수가 가장 높은 것 하나만 남긴다. 위의 두 이름은 긴 문자열 안에 정식 명칭이 통째로 들어 있으니 둘 다 90점이다. 점수가 같으면 먼저 찾은 쪽을 그대로 둔다.
 
-이 규칙에는 또 묘한 구석이 있다. 다음 네 줄을 한 줄씩 따로 넣은 결과다.
+여기서 ‘먼저’는 내가 저장해 둔 85개 목록의 순서다. 화면에서 전기로가 왼쪽에 있든 오른쪽에 있든 연료 정제를 먼저 검사한다. 공백 한 칸을 사이에 두면 늘 전기로가 빠지는 이유다.
 
-| OCR이 읽은 문자열 | 기록장에 들어가는 이름 | 점수 |
+<details markdown="1">
+<summary>‘정제’ 두 글자만 읽었을 때도 연료 정제가 등록된다</summary>
+
+같은 함수에 한 줄씩 따로 넣어 본 값이다.
+
+| 읽은 글자 | 선택된 특성 | 점수 |
 | --- | --- | ---: |
 | 연료 정제 시설 강화 | 연료 정제 시설 강화 | 100 |
 | 연료 정제 시설 | 연료 정제 시설 강화 | 85 |
 | 연료 정제 시설 보강 | 연료 정제 시설 강화 | 52.5 |
 | 정제 | 연료 정제 시설 강화 | 85 |
 
-마지막 단어만 잘못 읽은 ‘연료 정제 시설 보강’은 단어 네 개 중 세 개가 맞아서 `3 ÷ 4 × 70 = 52.5`점이다. 그런데 ‘정제’ 두 글자만 남으면 정식 명칭에 그대로 포함된다는 이유로 단어 비교를 건너뛰고 85점을 받는다.
+마지막 ‘강화’를 ‘보강’으로 읽으면 네 단어 중 세 개가 일치해서 `3 ÷ 4 × 70 = 52.5`점이다. ‘정제’만 읽으면 정식 명칭에 그대로 들어 있으니 단어를 비교하기도 전에 85점을 받는다.
 
-‘용광로: 고순도 정제’도 똑같이 85점이다. 이번에도 목록에 먼저 있는 연료 정제가 남는다. 용광로는 5∼15레벨에, 연료 정제는 20∼35레벨에 배운다. 이름을 잘못 고르면 전혀 다른 레벨을 채워 버린다.
+이때 ‘용광로: 고순도 정제’도 85점인데 목록에서 연료 정제가 앞선다. 용광로는 5∼15레벨, 연료 정제는 20∼35레벨이라 엉뚱한 이름이 엉뚱한 칸에 들어간다.
 
-## 두 특성이 같은 자리를 고를 때
+</details>
 
-연료 정제와 전기로를 배울 수 있는 레벨은 둘 다 20, 25, 30, 35다. 캐릭터가 20레벨에만 ‘석유 공예’를 배워 둔 상태라면 둘 다 첫 빈칸이 25레벨이다.
+## 25레벨에 연료 정제를 넣으면 전기로는 30레벨로 간다
 
-처음 읽어 온 캐릭터 정보만 계속 참조하면 25레벨을 두 번 고르게 된다. [스크린샷 한 장을 처리하는 동안](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L601-L666) 서버 저장에 성공할 때마다 지금 보고 있는 목록도 같이 바꾼 이유다.
+공백을 두 칸으로 되돌리면 두 특성이 다 등록된다. 둘 다 20, 25, 30, 35레벨에 배울 수 있다. 20레벨에 ‘석유 공예’가 들어 있는 캐릭터라면 첫 빈칸은 25레벨이다.
+
+처음에 불러온 목록을 그대로 두고 빈칸을 두 번 찾으면 두 번 다 25레벨이 나온다. [캡처 한 장을 처리하는 동안](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L601-L666)에도 저장에 성공할 때마다 그 캐릭터의 목록을 고쳤다. 연료 정제를 25레벨에 넣고 나면 전기로 차례에는 30레벨부터 비어 있다.
 
 ```text
 인식한 순서대로 특성을 하나씩 꺼낸다
@@ -68,16 +71,27 @@ const segments = line.split(/\s{2,}/).filter(s => s.trim().length > 0);
   저장에 성공하면 지금 검사 중인 목록에도 그 칸을 채운다
 ```
 
-연료 정제를 25레벨에 저장한 뒤 전기로 차례가 오면 첫 빈칸은 30레벨로 바뀌어 있다. 전기로를 먼저 읽으면 둘의 자리가 뒤집힌다. 아래 예시도 20레벨에 석유 공예가 들어 있는 상태에서 시작한다. 공백이 한 칸일 때는 순서를 바꿔도 전기로가 빠지고, 두 칸부터는 순서에 따라 두 특성의 레벨이 바뀐다.
+아래 기록장에선 20레벨에 석유 공예만 넣어 뒀다. 이름 사이를 두 칸 띄우고 순서를 바꾸면 25레벨과 30레벨 칸이 서로 바뀐다. 한 칸만 띄우면 앞에서 봤던 대로 전기로가 사라진다.
 
 <div data-lab="memetic"></div>
 
-여기서 25레벨은 어디까지나 기록장의 첫 빈칸이다. 게임 화면에서 그 특성을 몇 레벨에 배웠는지까지 읽어 낸 건 아니다.
+이렇게 등록한 25레벨은 **실제로 그 캐릭터가 특성을 배운 레벨과 다를 수 있다.** [수정 화면](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L855-L887)에서 이름과 레벨을 직접 고칠 수 있게 해 뒀다.
 
-## 하이브에서 검색할 때
+## ‘전기로’가 검색에 안 잡힐 때
 
-[저장 요청](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/server/routes/memetics.js#L111-L155)에는 처음 고른 캐릭터 ID와 배정한 레벨, 정식 명칭, 분류, 설명을 담았다. 서버는 로그인한 사용자가 소유한 캐릭터인지 확인하고 SQLite에 저장한다. 하이브 화면에서는 [캐릭터 ID로 계정과 하이브 구성원 정보를 연결해](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/server/routes/memetics.js#L11-L53) 레벨별로 묶어 내려준다. [검색창](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/ClanDetails.jsx#L155-L190)에서는 특성 이름과 사용자 이름, 캐릭터 이름을 모두 찾을 수 있다.
+[등록 화면](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L540-L595)에서 파일을 고르거나 끌어다 놓거나 붙여 넣으면 미리보기에 원본이 뜬다. 브라우저에서 글자를 읽을 때만 별도 캔버스에 흑백으로 그렸다.
 
-앞에서 공백이 한 칸이라 ‘전기로’가 빠진 캐릭터는 ‘연료’로 검색하면 나오고 ‘전기로’로는 찾을 수 없다. 지금은 등록한 뒤 [수정 화면](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L855-L887)에서 이름과 레벨을 고칠 수 있다.
+<details markdown="1">
+<summary>3840×2160 캡처 한 장을 OCR에 넘기기까지</summary>
 
-다시 손본다면 원본이 바로 옆에 떠 있는 등록 화면에서 먼저 확인하게 하고 싶다. ‘정제’처럼 짧게 읽힌 글자 옆에는 동점인 연료 정제와 용광로를 나란히 띄워 두고, 들어갈 자리가 없을 때는 [이미 가진 특성과 같은 안내](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L663-L673)를 띄우는 대신 어느 레벨에 뭐가 들어 있는지 보여 주는 식으로.
+[캔버스](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L357-L445)는 원본 비율을 유지해서 1920×1080 안에 맞춘 다음 가로세로를 세 배씩 키웠다. 처음부터 세 배로 늘리면 픽셀이 아홉 배가 된다. 3840×2160 캡처는 한 번 줄였다가 키워서 5760×3240으로 읽는다.
+
+회색조로 바꾼 다음 밝기를 반전하면 게임 안에서 밝게 보이던 글자가 어두워진다. 획을 진하게 만들 때는 그 픽셀과 둘레 여덟 칸의 평균을 구했다. 밝기 80인 픽셀 주위의 평균이 자기 자신을 포함해 100이면 `80 + (80 − 100) × 1.5 = 50`으로 더 어두워진다. 마지막으로 대비를 높이고 [오츠 방식으로 밝기를 나눠 흑백으로 바꿨다](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L447-L513).
+
+</details>
+
+[서버로 보내는 값](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/server/routes/memetics.js#L111-L155)은 처음에 고른 캐릭터 ID, 배정한 레벨, 특성의 정식 명칭과 분류, 설명이다. 로그인한 사람이 가진 캐릭터인지 확인한 뒤 SQLite에 저장했다. [하이브 목록](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/server/routes/memetics.js#L11-L53)은 캐릭터 ID를 따라 계정과 하이브 구성원을 연결해서 레벨별로 묶었다. [검색창](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/ClanDetails.jsx#L155-L190)에서 사용자 이름과 캐릭터 이름, 특성 이름을 모두 찾을 수 있는 건 이때 세 이름을 같이 가져와서다.
+
+여기까지 오면 검색하는 사람은 전기로가 등록 과정에서 빠진 건지, 정말 배운 사람이 없는 건지 알 길이 없다. 원본 화면과 대조할 수 있는 시점은 캡처를 붙여 넣은 직후다.
+
+다시 손본다면 이때 ‘정제’ 옆에 연료 정제와 용광로를 같이 띄워 놓고 고르게 하고 싶다. 20레벨부터 35레벨까지 다 찼을 때도 지금은 [이미 배운 특성일 때와 같은 안내](https://github.com/gksmfahd78/oncehuman-memeticnote/blob/main/client/src/pages/MyMemetics.jsx#L663-L673)가 뜬다. 이 경우엔 네 칸에 뭐가 들어 있는지 원본 옆에 보여 주는 편이 낫겠다.
