@@ -66,6 +66,10 @@
 - name: Wasteland Railroad
   repo: gksmfahd78/wasteland-railroad
   event: NHN NAN 2026 Game × AI 해커톤 예선
+  demo: /posts/wasteland-cargo/#demo
+  images:
+    - file: wasteland-railroad.jpg
+      alt: 화물칸 양쪽에 봉인이 표시되고 보안관과 적이 상자 사이에서 맞선 게임 화면
   desc: Railroad를 Unity 6로 옮기면서 객차마다 임무를 추가했습니다. 보급열차를 되찾으려면 적과 싸우면서 화물 봉인을 풀고 고장 난 설비도 고쳐야 합니다.
   stack: Unity 6 · C#
 - name: 아미콤 스터디 투자실

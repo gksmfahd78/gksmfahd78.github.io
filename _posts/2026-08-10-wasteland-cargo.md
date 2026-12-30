@@ -21,7 +21,25 @@ written: '2026-12-21'
 
 앱잼 때 나는 객차를 무작위로 이어 붙이고 그 안에 적을 배치하는 일을 맡았다. 그 코드를 Unity 6로 옮겨서 다시 1인용 2D 액션 게임을 만들었다. 산타를 구하러 가던 보안관은 이번엔 사막 정착지 노을항으로 가는 마지막 보급열차에 탔다. 약탈단이 기관실에서 동력핵을 떼 가기 전에 열차를 되찾아야 한다.
 
-이번에는 [객차마다 다른 임무](https://github.com/gksmfahd78/wasteland-railroad/blob/main/docs/submission/GAME_INTRODUCTION.md#L18-L28)를 넣었다. 정비칸에선 설비를 고치고 조리칸에선 전투 식량을 만든다. 출발칸과 승객칸을 지나 세 번째 칸에 도착하면 첫 임무가 나온다. 화물칸 양 끝에 있는 봉인을 하나씩 풀어야 한다.
+이번에는 [객차마다 다른 임무](https://github.com/gksmfahd78/wasteland-railroad/blob/main/docs/submission/GAME_INTRODUCTION.md#L18-L28)를 넣었다. 정비칸에선 설비를 고치고 조리칸에선 전투 식량을 만든다. 출발칸과 승객칸을 지나면 화물칸이 나온다. 여기선 양쪽 끝에 있는 봉인을 하나씩 풀어야 한다.
+
+<figure class="road-demo train-demo" id="demo">
+  <video controls playsinline preload="none" width="1206" height="576" poster="/assets/diary/wasteland-railroad.jpg" aria-label="Wasteland Railroad 플레이 영상" aria-describedby="train-caption">
+    <source src="/assets/diary/wasteland-railroad.mp4" type="video/mp4">
+    <track kind="captions" srclang="ko" label="한국어" src="/assets/diary/wasteland-railroad.ko.vtt">
+    <a href="/assets/diary/wasteland-railroad.mp4">플레이 영상 열기</a>
+  </video>
+  <figcaption>
+    <div class="road-chapters" role="group" aria-label="객차별 장면 재생">
+      <a href="/assets/diary/wasteland-railroad.mp4#t=8" data-video-time="8"><span>0:08</span> 화물칸 진입</a>
+      <a href="/assets/diary/wasteland-railroad.mp4#t=23" data-video-time="23"><span>0:23</span> 설비 수리</a>
+      <a href="/assets/diary/wasteland-railroad.mp4#t=31" data-video-time="31"><span>0:31</span> 무기고 전투</a>
+    </div>
+    <span id="train-caption">NAN 2026 예선 출품작 Wasteland Railroad 플레이 영상 · 1분 2초</span>
+  </figcaption>
+</figure>
+
+영상 8초쯤, 보안관이 빨간 의자가 놓인 승객칸에서 화물칸으로 뛰어든다. 이때 등 뒤의 문을 언제 닫느냐가 문제였다.
 
 ## 화물칸 입구에 보안관이 끼었다
 

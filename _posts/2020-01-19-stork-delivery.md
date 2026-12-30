@@ -42,4 +42,12 @@ development: Stork Delivery 개발 노트
 
 <p id="같은-절벽에서-두-번-뛰지-않게">발판을 치우면 이번엔 <a href="/posts/stork-cliff/#experiment">같은 절벽을 몇 번이나 마주치는 문제</a>가 남는다. 화면에서 보면 한 번 뛰고 끝나지만, 코드에선 황새가 절벽에 다가가는 내내 같은 질문을 받는다.</p>
 
-셋이서 만든 이 게임으로 **제6회 하이톤 대상(게임 부문 1위)**을 받았다. 지금 누군가에게 조건문을 설명할 기회가 있다면 절벽을 두 개 놓고 두 번째에만 발판을 깔아 보고 싶다. 그리고 황새를 출발시키기 전에 먼저 물어볼 것 같다. “점프 블록은 하나인데, 어디서 뛸까?”
+셋이서 만든 이 게임으로 <strong>제6회 하이톤 대상(게임 부문 1위)</strong>을 받았다.
+
+<figure class="event-photo" id="highthon">
+  {% assign snapshot = site.data.awards | where: "id", "highthon" | first %}
+  {% include award-photo.html %}
+  <figcaption>2020년 1월, 제6회 하이톤 행사 현장과 참가자 단체 사진</figcaption>
+</figure>
+
+지금 누군가에게 조건문을 설명할 기회가 있다면 절벽을 두 개 놓고 두 번째에만 발판을 깔아 보고 싶다. 그리고 황새를 출발시키기 전에 먼저 물어볼 것 같다. “점프 블록은 하나인데, 어디서 뛸까?”

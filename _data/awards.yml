@@ -17,6 +17,11 @@
   subject: Stork Delivery
   project: stork-delivery
   article: /posts/stork-delivery/
+  photo_ext: png
+  photo_label: 행사 현장과 단체 사진
+  alt: 제6회 하이톤 행사장에서 손을 든 참가자들과 행사 배너 앞에서 찍은 단체 사진
+  width: 650
+  height: 860
 - id: appjam
   title: 제19회 앱잼
   award: 장려상

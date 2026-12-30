@@ -22,7 +22,12 @@ alt: 스페이스 해커톤에서 대상을 받은 모두의 길 팀
         <a href="{{ snapshot.article }}" aria-label="{{ snapshot.title | escape }} 회고록">회고록 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
       </div>
     </div>
-    {% if snapshot.alt %}
+    {% if snapshot.photo_label %}
+      <figure class="event-photo">
+        {% include award-photo.html %}
+        <figcaption>{{ snapshot.photo_label | escape }}</figcaption>
+      </figure>
+    {% elsif snapshot.alt %}
       {% include award-photo.html %}
     {% endif %}
   </section>

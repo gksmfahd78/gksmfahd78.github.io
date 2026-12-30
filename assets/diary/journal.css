@@ -276,6 +276,9 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
 .honor p{font-size:16px;color:var(--text);margin-top:4px}
 .honor .meta{font-weight:550}
 .honor .award-photo{border-radius:9px}
+.honor .event-photo{margin:0;max-width:360px}
+.entry .event-photo{max-width:396px;margin:32px auto}
+.event-photo figcaption,.train-demo figcaption{margin-top:10px;text-align:center;font-size:14px;line-height:1.6;color:var(--muted)}
 .record-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;margin-top:20px}
 .record-links a,.text .record-links a{display:inline-flex;align-items:center;gap:6px;font-weight:620;color:var(--green);text-decoration:none}
 .record-links a:hover,.worklinks a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -348,6 +351,8 @@ dialog::backdrop{background:#11182570;backdrop-filter:blur(4px)}
   .development svg{display:none}
 }
 .road-demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#111}
+.entry .train-demo{margin:30px 0}
+.train-demo video{aspect-ratio:67/32}
 .road-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .text .road-chapters a{display:flex;justify-content:center;align-items:center;gap:7px;background:var(--wash);border-radius:9px;min-height:44px;padding:7px 2px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.45}
 .road-chapters span{font-size:13px;color:var(--green);font-variant-numeric:tabular-nums}
