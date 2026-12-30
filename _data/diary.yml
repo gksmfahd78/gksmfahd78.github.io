@@ -1,4 +1,5 @@
 - name: 모두의 길 (Our Road)
+  field: 웹·앱
   slug: ourroad
   repo: ajoupj/OurRoad
   images:
@@ -12,9 +13,11 @@
   series: 모두의 길 개발 노트
   team: 4인 팀
   role: 토지피복 모델 · 경로 탐색 모델 · 버스 위치 보정 · Android 음성 검색 개선
+  result: 수원 보행망에서 방향만 다른 구간을 묶어 녹지와 그늘을 계산할 구간을 145,658개에서 72,810개로 줄였습니다.
   desc: 이동약자가 계단과 급경사를 피해 걷기 편한 길을 찾고, 정류장에서 휴대폰 카메라로 버스 번호를 확인할 수 있는 서비스입니다.
   stack: Python · C++ · TypeScript · React Native
 - name: Stork Delivery
+  field: 게임
   slug: stork-delivery
   team: 개발 2명 · 디자인 1명
   role: 지형 감지 · 행동 규칙에 따른 황새 이동
@@ -26,6 +29,7 @@
   desc: 행동 블록을 조립하고 발판을 놓아 황새가 아기를 찾도록 돕는 블록 코딩 교육용 게임입니다.
   stack: Unity · C#
 - name: Railroad
+  field: 게임
   slug: railroad
   team: 5인 팀
   role: 객차 생성과 연결 · 몬스터 배치
@@ -37,6 +41,7 @@
   desc: 폭주하는 열차에서 산타를 구하는 2D 로그라이크 액션 게임입니다. 다시 시작할 때마다 객차와 적의 배치가 달라집니다.
   stack: Unity · C#
 - name: 3분-뉴스(3줄 요약 뉴스)
+  field: 웹·앱
   slug: three-line-news
   team: 4인 팀
   demo: https://youtu.be/XbJwVf-J9js
@@ -47,59 +52,85 @@
   desc: 네이버 주요 기사를 세 항목으로 요약해 웹과 카카오톡으로 전했습니다. 웹에서는 제목을 검색하고 요약 아래에서 원문을 열 수 있습니다.
   stack: Ruby on Rails · Nokogiri · Mechanize · JavaScript
 - name: AjouLLM CLI
+  field: 도구
   repo: gksmfahd78/ajoullm-cli
-  desc: 터미널에서 AI와 대화하고 파일을 찾거나 코드 변경을 검토할 수 있습니다. 한글과 영어가 섞인 답변도 터미널 폭에 맞춰 줄을 나눕니다.
+  desc: 터미널에서 AI와 대화하며 파일을 찾고 코드 변경을 검토하는 도구입니다.
+  role: 한글과 영문이 섞인 답변의 표시 폭 계산과 줄바꿈 처리
   stack: Node.js · JavaScript
 - name: Once Human 메메틱 기록장
+  field: 웹·앱
   repo: gksmfahd78/oncehuman-memeticnote
-  desc: 게임 화면을 붙여 넣으면 특성 이름을 읽어 캐릭터별로 등록합니다. 같은 하이브에서 필요한 특성을 배운 캐릭터를 검색할 수 있습니다.
+  desc: 같이 게임하는 친구들 중 누가 어떤 캐릭터로 필요한 특성을 배웠는지 찾아보는 기록장입니다.
+  role: 게임 화면에서 특성 이름을 읽어 캐릭터별로 등록하는 OCR 기능 개발
   stack: React · Express · Tesseract.js
 - name: 요굴스튜디오
+  field: 영상·AI
   repo: gksmfahd78/yogul-studio-releases
-  desc: 게임을 방송하고 녹화한 뒤, 함께 플레이한 사람의 대사로 장면을 찾아 클립으로 편집하는 Windows 앱입니다.
+  desc: 게임을 방송하고 녹화한 뒤 원하는 장면만 골라 클립을 만드는 Windows 앱입니다.
+  role: 친구가 한 말로 녹화 장면을 찾는 대사 검색 기능 개발
   stack: Windows · Qwen3-VL · Whisper
   release: true
 - name: Wayo
+  field: 웹·앱
   repo: gksmfahd78/wayo-travel-planner
-  desc: 공항에서 숙소까지 가는 길과 하루 일정을 함께 보는 웹 앱 프로토타입입니다. 일정은 여행자별로 저장하며 공항 소요 시간은 시연용 예시를 사용합니다.
-  stack: React · NestJS · PostgreSQL
+  team: 개인 프로젝트
+  role: 여행 일정 API 개발 · 공항 조회 캐시 검증 · 모의 결제 중복 요청 처리
+  result: Jest로 캐시 조회 결과를 31분으로 설정해 API가 시연용 값인 27분 대신 31분을 돌려주고, 캐시에 다시 쓰지 않는지 확인했습니다.
+  desc: 공항에서 숙소까지 가는 길과 하루 일정을 함께 보는 여행 앱 프로토타입입니다.
+  stack: React · NestJS · PostgreSQL · Redis · Jest
 - name: Wasteland Railroad
+  field: 게임
   repo: gksmfahd78/wasteland-railroad
   event: NHN NAN 2026 Game × AI 해커톤 예선
+  role: 앱잼에서 만든 객차 생성 코드를 Unity 6로 옮기고 객차별 임무 구현
+  result: NHN NAN 2026 Game × AI 해커톤 예선 탈락
   demo: /posts/wasteland-cargo/#demo
   images:
     - file: wasteland-railroad.jpg
       alt: 화물칸 양쪽에 봉인이 표시되고 보안관과 적이 상자 사이에서 맞선 게임 화면
-  desc: Railroad를 Unity 6로 옮기면서 객차마다 임무를 추가했습니다. 보급열차를 되찾으려면 적과 싸우면서 화물 봉인을 풀고 고장 난 설비도 고쳐야 합니다.
+  desc: 보급열차를 되찾으려면 적과 싸우면서 화물 봉인을 풀고 고장 난 설비도 고쳐야 합니다.
   stack: Unity 6 · C#
 - name: 아미콤 스터디 투자실
+  field: 웹·앱
   repo: gksmfahd78/amicom-paper-trading
+  team: 개인 프로젝트
+  role: 모의 계좌 평가 자동화 · 시세 누락 처리 · 종목 목록 검증
+  result: 두 계좌가 같은 종목을 보유한 테스트에서 시세를 한 번만 조회해 두 계좌의 평가액을 각각 기록했습니다.
   desc: 매매할 때 적은 이유와 투자 성적을 함께 돌아보는 모의투자 앱입니다. 중간에 받은 추가 투자금은 손익에서 제외합니다.
-  stack: TypeScript · React
+  stack: TypeScript · React · SQLite
 - name: Discord TTS
+  field: 도구
   repo: gksmfahd78/discord-tts
-  desc: 디스코드 채팅을 음성으로 읽어 주는 파이썬 라이브러리입니다. 문장마다 음량과 속도를 바꿀 수 있습니다.
+  desc: 디스코드 채팅을 음성으로 읽어 주는 파이썬 라이브러리입니다.
+  role: 음량을 조절하는 순서와 재생 후 임시 MP3 파일을 지우는 시점 수정
   stack: Python · FFmpeg
 - name: PUBG 지도 리플레이
+  field: 도구
   repo: gksmfahd78/pubg-map-replay
-  desc: 경기 기록을 바탕으로 배틀그라운드 한 판을 지도에서 다시 재생합니다. 이동 경로와 총격이 오간 위치를 팀별로 볼 수 있습니다.
+  desc: 배틀그라운드 한 판을 지도에서 다시 보며 팀별로 이동 경로와 교전 위치를 확인합니다.
+  role: 경기 기록을 시간순으로 재생하고 총격 방향을 지도에 표시
   stack: PHP · JavaScript
 - name: PUBG Total
+  field: 영상·AI
   repo: gksmfahd78/pubg-stats-ocr
   caption: 세 명을 연달아 조회했을 때 전적이 중복된 사례
   images:
     - file: ocr-results.svg
       alt: 닉네임 A, B, C를 차례로 조회할 때 결과가 A, AB, ABC 순으로 중복 추가되는 예시
-  desc: 게임 화면에서 닉네임을 읽어 배틀그라운드 일반전과 경쟁전 전적을 조회하는 Windows 프로그램입니다.
+  desc: 배틀그라운드 일반전과 경쟁전 전적을 조회하는 Windows 프로그램입니다.
+  role: 게임 화면에서 닉네임을 인식해 전적 조회 API에 연결
   stack: C# · Windows Forms · OpenCvSharp · Tesseract
 - name: 딥러닝 실습
+  field: 영상·AI
   repo: gksmfahd78/deep-learning-study
   images:
     - file: xor-gate.png
       alt: 두 입력값이 다르면 1이 되는 XOR의 네 가지 입력과 출력, 진리표
-  desc: NumPy로 퍼셉트론과 신경망을 구현하고 같은 XOR 입력으로 두 모델의 학습 과정과 예측을 비교했습니다.
+  desc: XOR의 네 가지 입력을 두 모델에 넣고 학습 과정과 예측을 비교했습니다.
+  role: NumPy를 이용한 퍼셉트론과 신경망 구현
   stack: Python · NumPy
 - name: 라떼는 MariaDB
+  field: 웹·앱
   repo: lattemariadb/android-app
   caption: 지문 입력, 재시도, 확인 단계의 초기 시안
   images:
@@ -110,9 +141,12 @@
     - file: fido-confirmed.png
       alt: 파란 지문 아이콘으로 확인 결과를 알리는 초기 화면 시안
   event: 2020 FIDO 해커톤
-  desc: PC 로그인을 휴대폰에서 승인하는 서비스의 안드로이드 시연 앱입니다. QR 코드를 읽고 기기에서 지문을 확인한 뒤 안내를 표시합니다.
+  desc: PC 로그인 요청을 휴대폰에서 확인하는 안드로이드 시연 앱입니다.
+  role: QR 코드 스캔과 기기 지문 인증을 연결하고 로그인 요청 안내 표시
   stack: Android · Java · ZXing
 - name: Doc3D Render
+  field: 영상·AI
   repo: gksmfahd78/doc3d-render
-  desc: Blender에서 구겨진 문서 이미지와 각 픽셀에 대응하는 좌표를 만듭니다. 기존 렌더러에서 종이 객체를 선택하고 카메라 구도를 검사하는 코드를 수정했습니다.
+  desc: Blender에서 구겨진 문서 이미지와 각 픽셀에 대응하는 좌표를 만드는 렌더러입니다.
+  role: 기존 렌더러의 종이 객체 선택과 카메라 구도 검사 코드 수정
   stack: Python · Blender

@@ -1,3 +1,9 @@
+document-corners:
+  slug: crop-sdk
+  context: 새 보정 방식을 기존 제품에 적용하려면
+crop-sdk:
+  slug: memetic-ocr
+  context: 게임 화면의 글자를 다 읽고도 저장하지 못한 이유
 appjam-railroad:
   slug: wasteland-cargo
   context: 7년 뒤 같은 열차로 만든 게임

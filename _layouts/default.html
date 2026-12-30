@@ -27,6 +27,14 @@
   <link rel="preload" href="/assets/diary/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('journal-theme')==='dark'?'dark':'light'}catch(e){}</script>
   <link rel="stylesheet" href="/assets/diary/journal.css">
+  {% if page.nav == 'home' %}
+  <link rel="stylesheet" href="/assets/diary/home.css">
+  <script src="/assets/diary/home.js" defer></script>
+  {% endif %}
+  {% if page.document_demo %}
+  <link rel="stylesheet" href="/assets/diary/document-demo.css">
+  <script src="/assets/diary/document-demo.js" defer></script>
+  {% endif %}
   <script src="/assets/diary/journal.js" defer></script>
   {% if page.layout == 'post' or page.demo %}
   <link rel="stylesheet" href="/assets/diary/article.css">
@@ -47,7 +55,7 @@
       <a href="/about/" {% if page.nav == 'about' %}aria-current="page"{% endif %}>소개</a>
     </nav>
     <div class="actions">
-      <button type="button" class="iconbtn" id="search-launch" aria-label="블로그 검색" aria-haspopup="dialog" title="검색 (Ctrl + K)"><svg aria-hidden="true"><use href="#search"></use></svg></button>
+      <button type="button" class="iconbtn" id="search-launch" aria-label="블로그 검색" aria-haspopup="dialog" title="검색 (Ctrl + K)"><svg aria-hidden="true"><use href="#icon-search"></use></svg></button>
       <button type="button" class="iconbtn" id="theme" aria-label="다크 모드" title="테마 전환"><svg aria-hidden="true"><use href="#moon"></use></svg></button>
     </div>
   </div></header>
@@ -57,14 +65,14 @@
     <div><a href="https://github.com/{{ site.github_username }}">GitHub <svg aria-hidden="true"><use href="#out"></use></svg></a><a href="{{ site.portfolio }}">포트폴리오 <svg aria-hidden="true"><use href="#out"></use></svg></a><a href="/feed.xml">RSS</a></div>
   </footer>
   <dialog id="finder" aria-label="블로그 검색">
-    <form method="dialog" class="lookup"><svg aria-hidden="true"><use href="#search"></use></svg><input type="search" id="term" autocomplete="off" aria-label="검색어" placeholder="글, 프로젝트, 수상 기록 검색"><button type="submit" aria-label="검색 닫기" class="iconbtn"><svg aria-hidden="true"><use href="#close"></use></svg></button></form>
+    <form method="dialog" class="lookup"><svg aria-hidden="true"><use href="#icon-search"></use></svg><input type="search" id="term" autocomplete="off" aria-label="검색어" placeholder="글, 프로젝트, 수상 기록 검색"><button type="submit" aria-label="검색 닫기" class="iconbtn"><svg aria-hidden="true"><use href="#close"></use></svg></button></form>
     <div class="resultbox">
       <p id="matches" role="status">최근 글</p>
       <div id="results">{% for post in site.posts %}
         <a href="{{ post.url }}" data-body="{{ post.description | escape }} {{ post.tags | join: ' ' | escape }} {{ post.content | strip_html | strip_newlines | escape }}"><small>{{ post.kind | replace: '대회 후기', '회고록' | replace: '프로젝트', '개발기' | escape }}</small><span>{{ post.title | escape }}</span></a>
       {% endfor %}
       {% for project in site.data.diary %}
-        <a href="{% if project.slug %}/projects/{{ project.slug }}/{% else %}/projects/#{{ project.repo | split: '/' | last }}{% endif %}" data-body="{{ project.desc | escape }} {{ project.stack | escape }}"><small>프로젝트</small><span>{{ project.name | escape }}</span></a>
+        <a href="{% if project.slug %}/projects/{{ project.slug }}/{% else %}/projects/#{{ project.repo | split: '/' | last }}{% endif %}" data-body="{{ project.desc | escape }} {{ project.stack | escape }} {{ project.role | escape }} {{ project.result | escape }}"><small>프로젝트</small><span>{{ project.name | escape }}</span></a>
       {% endfor %}
       {% for prize in site.data.awards %}
         <a href="/awards/#{{ prize.id }}" data-body="{{ prize.date_label }} {{ prize.category | escape }}"><small>수상</small><span>{{ prize.title | escape }} {{ prize.award }} · {{ prize.subject | escape }}</span></a>

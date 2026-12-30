@@ -1,4 +1,4 @@
-<article class="card" data-kind="{{ post.kind | escape }}">
+<article class="card" data-kind="{{ post.kind | escape }}"{% if page.nav == 'home' %} data-topic="{{ post.topic | default: page.topics[post.slug] | escape }}"{% if shown >= 6 %} hidden{% endif %}{% endif %}>
   <a href="{{ post.url }}">
     <div class="excerpt">
       {% include meta.html %}

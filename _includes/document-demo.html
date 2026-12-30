@@ -1,0 +1,47 @@
+<figure class="doc-demo" id="document-demo" aria-label="네 꼭짓점으로 영화표 펴기">
+  <svg class="definitions" width="0" height="0" aria-hidden="true">
+    <symbol id="doc-ticket" viewBox="0 0 248 120" fill="#132d3d" stroke="none">
+      <rect width="248" height="120" fill="#fffdf6"/>
+      <path d="M0 0H9V120H0Z" fill="#067663"/>
+      <path d="M20 44H235" stroke="#067663" stroke-width="2"/>
+      <path d="M155 6V114" stroke="#91acaa" stroke-dasharray="3 4" stroke-width="1.2"/>
+      <path d="M22 17H35V35H22ZM25 13H38V31H25Z" fill="#ffbc54"/>
+      <text x="44" y="32" font-size="20" font-weight="790">동현극장</text>
+      <text x="237" y="32" text-anchor="end" fill="#1c58ac" font-size="20" font-weight="790">A열 12번</text>
+      <text x="21" y="73" font-size="16" font-weight="670">제1상영관</text>
+      <text x="20" y="105" font-size="28" font-weight="760">19:30</text>
+      <g stroke="#132d3d" stroke-linecap="butt">
+        <path d="M169 59V103M179 59V103M185 59V103M198 59V103M203 59V103M214 59V103M226 59V103M234 59V103" stroke-width="2"/>
+        <path d="M174 59V103M191 59V103M209 59V103M220 59V103M230 59V103" stroke-width="4"/>
+      </g>
+    </symbol>
+  </svg>
+  <div class="doc-pair" aria-hidden="true">
+    <div>촬영한 영화표
+      <div class="doc-stage doc-source">
+        <svg class="doc-paper" viewBox="0 0 248 120"><use href="#doc-ticket"/></svg>
+        <svg class="doc-points" viewBox="0 0 320 192" hidden>
+          <polygon fill="none" stroke="#076b5c" stroke-width="2" stroke-dasharray="5 4"/>
+          <g fill="#087956" stroke="white" stroke-width="2">
+            <circle cx="28" cy="50" r="5"/><circle cx="292" cy="148" r="5"/><circle cx="40" cy="163" r="5"/>
+            <circle class="doc-handle" cx="264" cy="21" r="7" fill="#1758cf"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div>네 점을 기준으로 편 결과
+      <div class="doc-stage"><div class="doc-crop">
+        <svg class="doc-paper" viewBox="0 0 248 120"><use href="#doc-ticket"/></svg>
+      </div></div>
+    </div>
+  </div>
+  <div class="doc-controls" hidden>
+    <div class="doc-presets" role="group" aria-label="꼭짓점 위치 선택">
+      <button type="button" data-error="0">모서리에 맞추기</button>
+      <button type="button" data-error="32">안쪽으로 옮기기</button>
+    </div>
+    <label for="doc-error">오른쪽 위 점의 오차 <output aria-hidden="true" for="doc-error">0px</output></label>
+    <input type="range" id="doc-error" min="0" max="40" value="0" step="1" aria-describedby="doc-effect">
+  </div>
+  <figcaption id="doc-effect" aria-live="polite">비스듬한 영화표의 네 모서리를 직사각형에 맞춰 펴면 좌석 번호 ‘A열 12번’이 수평으로 보입니다.</figcaption>
+</figure>

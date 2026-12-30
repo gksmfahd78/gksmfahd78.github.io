@@ -107,22 +107,27 @@
 
   const filters = [...document.querySelectorAll('[data-filter]')];
   if (filters.length) {
-    const cards = [...document.querySelectorAll('#posts article')];
+    const cards = [...document.querySelectorAll('#posts article, .worklist .work')];
+    filters[0].closest('.filters').hidden = false;
     function filter() {
       const param = new URL(location.href).searchParams.get('kind');
-      const value = filters.some(b => b.dataset.filter === param) ? param : '';
+      const target = cards.find(card => card.id && location.hash === '#' + card.id);
+      const value = filters.some(b => b.dataset.filter === param) && (!target || target.dataset.kind === param) ? param : '';
       filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === value)));
       cards.forEach(a => { a.hidden = !!value && a.dataset.kind !== value; });
       $('.shelf h1 small').textContent = String(cards.filter(a => !a.hidden).length);
     }
     filters.forEach(b => b.onclick = () => {
       const url = new URL(location.href);
+      url.hash = '';
       if (b.dataset.filter) url.searchParams.set('kind', b.dataset.filter);
       else url.searchParams.delete('kind');
       if(url.href !== location.href) history.pushState(null, '', url.href);
       filter();
     });
-    window.addEventListener('popstate',filter); filter();
+    window.addEventListener('popstate',filter);
+    window.addEventListener('hashchange',filter);
+    filter();
   }
 
   const copy = $('#copy-link');

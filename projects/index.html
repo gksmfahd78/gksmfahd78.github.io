@@ -8,13 +8,18 @@ description: 이동현이 만든 게임과 앱, 개발 도구를 소개합니다
 ---
 <section class="shelf projects">
   <h1>프로젝트 소개 <small>{{ site.data.diary | size }}</small></h1>
+  <div class="filters" aria-label="프로젝트 분야" role="group" hidden>
+    <button type="button" aria-pressed="true" data-filter="">전체</button>
+    {% assign fields = site.data.diary | map: 'field' | uniq %}
+    {% for field in fields %}{% if field and field != empty %}<button type="button" data-filter="{{ field | escape }}" aria-pressed="false">{{ field | escape }}</button>{% endif %}{% endfor %}
+  </div>
   <div class="worklist">
   {% for project in site.data.diary %}
     {% assign project_id = project.slug | default: project.repo | split: '/' | last %}
     {% assign snapshot = site.data.awards | where: "project", project_id | first %}
     {% assign related = nil %}
     {% if project.repo %}{% assign related = site.posts | where: "repo", project.repo | first %}{% endif %}
-    <article class="work" id="{{ project_id }}">
+    <article class="work" id="{{ project_id }}" data-kind="{{ project.field | escape }}">
       {% if project.images or related.cover %}
         <figure class="work-media">
           {% assign first_project = forloop.first %}
@@ -31,13 +36,22 @@ description: 이동현이 만든 게임과 앱, 개발 도구를 소개합니다
       {% endif %}
       <div class="work-info">
         <h2>{% if project.slug %}<a href="/projects/{{ project.slug }}/">{{ project.name | escape }}</a>{% else %}<a href="https://github.com/{{ project.repo }}">{{ project.name | escape }} <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}</h2>
-        {% if project.stack %}<span class="stack">{{ project.stack | escape }}</span>{% endif %}
+        {% if project.stack %}<span class="stack">{% if project.team %}{{ project.team | escape }} · {% endif %}{{ project.stack | escape }}</span>{% endif %}
         <p>{{ project.desc | escape }}</p>
+        {% if project.role or project.result or snapshot %}
+          <dl class="work-facts">
+            {% if project.role %}<dt>담당</dt><dd>{{ project.role | escape }}</dd>{% endif %}
+            {% if project.result %}<dt>결과</dt><dd>{{ project.result | escape }}</dd>{% endif %}
+            {% if snapshot %}
+              <dt>수상</dt>
+              <dd><a href="/awards/#{{ snapshot.id }}">{{ snapshot.title | escape }} {{ snapshot.award | escape }}{% if snapshot.category %} · {{ snapshot.category | escape }}{% endif %}</a></dd>
+            {% endif %}
+          </dl>
+        {% endif %}
         <div class="worklinks">
           {% if project.slug %}<a href="/projects/{{ project.slug }}/">프로젝트 소개 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>{% endif %}
           {% if project.demo %}<a href="{{ project.demo | escape }}">시연 영상</a>{% endif %}
           {% if project.series %}<a href="/projects/{{ project.slug }}/#development">개발 노트</a>{% endif %}
-          {% if snapshot %}<a href="/awards/#{{ snapshot.id }}">수상 기록</a>{% endif %}
           {% if project.repo %}<a href="https://github.com/{{ project.repo }}{% if project.release %}/releases{% endif %}">{% if project.release %}설치 파일{% else %}GitHub{% endif %} <svg aria-hidden="true"><use href="#out"></use></svg></a>{% endif %}
           {% for post in site.posts %}
             {% if snapshot and snapshot.article == post.url %}

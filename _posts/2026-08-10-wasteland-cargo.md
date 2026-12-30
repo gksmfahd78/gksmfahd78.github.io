@@ -1,6 +1,7 @@
 ---
 title: "앱잼부터 NHN 해커톤까지, 7년 만에 다시 만든 열차 게임"
 kind: 대회 후기
+home_event: NHN NAN 해커톤
 description: "예전에 짠 객차 생성 코드를 Unity 6로 옮겨 Wasteland Railroad를 만들었다. 다음 칸에 들어서자마자 문을 닫았더니 보안관이 문에 끼었다."
 cover: /assets/diary/cargo.webp
 alt: 황야를 가로지르는 열차에서 자물쇠가 달린 두 상자를 마주한 검은 고양이
@@ -110,3 +111,9 @@ public void PushThePickUpButton()
 Unity에서 모바일 상호작용 버튼이 이미 이 이름으로 연결돼 있었다. 안에서 `Interact()`를 호출하면 버튼을 다시 연결하지 않아도 PC에서 [`E`나 `F`를 누를 때](https://github.com/gksmfahd78/wasteland-railroad/blob/main/Assets/_Project/Scripts/Player/PlayerInputController.cs#L31-L32)와 똑같이 봉인부터 풀린다. 코드를 옮긴 뒤엔 공개 메서드를 호출하는 곳을 다시 찾고 Unity용 C# 코드를 컴파일해 빠진 참조가 없는지 확인했다.
 
 열차 안과 주방 설비, 캐릭터 동작에 들어간 [픽셀 아트 원본](https://github.com/gksmfahd78/wasteland-railroad/blob/main/docs/submission/AI_TECHNICAL_REPORT.md#L79-L100)도 AI로 만들었다. 원본을 잘라 투명도를 조정하고 Unity에 넣으면 캐릭터가 가만히 서 있는 동작에서도 위아래로 튈 수 있다. 프레임을 넘길 때마다 발바닥 높이가 달라져서다. 한 장씩 자를 때 발이 바닥에 닿는 위치를 맞추고 게임 안에서 움직여 봤다.
+
+## 문을 고치고 나니 적이 서 있는 자리가 보였다
+
+문을 닫을 때는 보안관이 몇 번째 칸에 있는지만 보고 뒷발이 어디 있는지 놓쳤다. 앱잼 때 짠 [적 배치 코드](/posts/railroad-spawn/#experiment)에도 비슷한 구석이 있었다. Unity 6로 옮기면서 두 마리가 같은 자리 번호를 뽑지 않게 고쳤는데, 4번과 5번 자리가 바로 옆이면 둘은 여전히 붙어서 나온다.
+
+객차 폭은 12유닛이다. 후보 열 곳을 내가 정한 간격대로 2유닛씩 띄우려면 18유닛이 필요하다. 정작 그 칸에 나올 적이 둘이라면 열 곳을 다 벌려 놓을 이유가 없다. 다음엔 한 마리를 먼저 놓고, 거기서 2유닛 이상 떨어진 자리 중에 두 번째 자리를 골라 볼 생각이다.

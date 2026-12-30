@@ -11,16 +11,33 @@ description: 사진 속 문서와 글자를 읽는 소프트웨어를 개발하�
   </header>
 
   <div class="text">
-    <p>회사에서는 사진 속 문서와 글자를 인식하는 소프트웨어를 만들어요. 휴대폰으로 비스듬히 찍은 신분증을 반듯하게 펴고, 거기에 적힌 글자를 읽는 게 제 일입니다. 요즘은 직접 학습한 모델을 C++ 영상처리 엔진에 연결하고 있어요.</p>
+    <p>회사에서는 사진 속 문서와 글자를 인식하는 소프트웨어를 만들어요. 휴대폰으로 비스듬히 찍은 신분증을 <a href="/posts/document-corners/#document-demo">반듯하게 펴고</a>, 거기에 적힌 글자를 읽는 게 제 일입니다. 요즘은 직접 학습한 모델을 C++ 영상 처리 엔진에 연결하고 있어요.</p>
 
     <p>저는 게임을 하는 것도, 만드는 것도 좋아합니다. 한번은 친구들과 게임을 하다가 누가 어떤 특성을 배웠는지 매번 물어보는 게 번거로워서 같이 쓸 <a href="/posts/memetic-ocr/">기록장</a>을 만들었어요.</p>
 
     <p>그런데 캐릭터가 셋이면 채울 칸만 서른 개예요. 게임 화면에 다 적혀 있는 걸 굳이 손으로 옮겨 적어야 하나 싶었죠. 그래서 게임 화면을 붙여 넣으면 기록장이 특성 이름을 읽고 빈칸을 채우도록 했습니다. 회사에서 다루던 문자 인식을 게임에도 써먹게 된 거죠.</p>
 
-    <p>제가 좋아하는 건 이렇게 직접 써 보면서 더 편한 방법을 찾아가는 과정이에요. 어떤 기능이 필요할지 기획하고 화면을 그리는 일에도, 서비스를 운영하면서 조금씩 고쳐 나가는 일에도 관심이 많습니다.</p>
+    <p>한번 만든 게임도 종종 다시 열어 봐요. 2019년 앱잼 때 팀원들과 만들었던 열차 게임을 <a href="/posts/wasteland-cargo/#demo">7년 뒤에 다시 만들기도 했어요</a>. 예전엔 다음 칸으로 넘어가면 카메라만 따라갔는데, 이번엔 문까지 닫았더니 보안관이 그 사이에 끼더라고요.</p>
 
-    <p>이곳에는 그 과정을 남기고 있어요. 해커톤에서 팀원들과 어떤 고민을 했는지, 몇 년 전에 짠 코드를 다시 꺼내 보니 뭐가 아쉬웠는지도 씁니다.</p>
+    <p>여기에는 그렇게 다시 들여다본 코드와 직접 해 본 실험, 팀원들과 대회에서 만든 것들을 남깁니다.</p>
   </div>
+
+  <section class="development" aria-labelledby="picks">
+    <h2 id="picks">처음 오셨다면</h2>
+    <ol>
+      {% assign choices = "crop-sdk,ourroad-bus,wayo-plan" | split: "," %}
+      {% for item in choices %}
+        {% assign pick = site.posts | where: "slug", item | first %}
+        {% if pick %}
+        <li><a href="{{ pick.url }}">
+          <img src="{{ pick.cover | escape }}" alt="" loading="lazy">
+          <div><small>{% case item %}{% when 'crop-sdk' %}회사에서 · 영상 처리 SDK{% when 'ourroad-bus' %}팀에서 · 모두의 길{% else %}혼자서 · 여행 앱 Wayo{% endcase %}</small><strong>{{ pick.title | escape }}</strong></div>
+          <svg aria-hidden="true"><use href="#arrow"></use></svg>
+        </a></li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
 
   <footer class="about-links">
     <address class="record-links" aria-label="연락처와 프로필">

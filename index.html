@@ -1,23 +1,56 @@
 ---
 layout: default
 nav: home
+topics:
+  document-corners: 영상 처리
+  crop-sdk: 영상 처리
+  ourroad-land: 영상 처리
+  doc3d: 영상 처리
+  memetic-ocr: 영상 처리
+  pubg-three-names: 영상 처리
+  stork-cliff: 게임
+  railroad-spawn: 게임
+  stork-two-timers: 게임
+  pubg-replay: 게임
+  ourroad-walk: 웹·앱
+  ourroad-bus: 웹·앱
+  ourroad-voice: 웹·앱
+  amicom-return: 웹·앱
+  wayo-plan: 웹·앱
+  once-review-order: 웹·앱
+  ajoullm-width: 도구·실험
+  discord-voice: 도구·실험
+  yogul-studio: 도구·실험
+  xor-four-errors: 도구·실험
 ---
 {% assign events = site.posts | where: "kind", "대회 후기" %}
 {% assign lead = events.first | default: site.posts.first %}
 {% if lead %}
-{% assign post = lead %}
-<article class="lead">
-  <a class="leadlink{% if post.cover and post.cover != empty %} with-photo{% endif %}" href="{{ post.url }}">
-    <div class="intro">
-      {% include meta.html %}
-      <h1>{{ post.title | escape }}</h1>
-      <p>{{ post.description | default: post.excerpt | strip_html | escape }}</p>
-      <span class="more">회고 읽기 <svg aria-hidden="true"><use href="#arrow"></use></svg></span>
+{% assign prize = site.data.awards | where: "article", lead.url | first %}
+<article class="feature{% if lead.cover and lead.cover != empty %} illustrated{% endif %}">
+  <div class="feature-intro">
+    <div class="feature-kicker">
+      {% if prize %}
+        <svg viewBox="0 0 18 18" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#b46b21" d="M4 1h10v1h4v4h-1v2h-2v1h-2v1h-2v1h-1v3h3v3H5v-3h3v-3H7v-1H5V9H3V8H1V6H0V2h4z"/>
+          <path fill="#ffbf38" d="M5 2h8v6h-2v2H7V9H6V8H5zM1 3h3v1H2v2h1v1h1v1H3V7H2V6H1zm13 0h3v3h-1v1h-1v1h-1V7h1V6h1V4h-2zM8 10h2v4H8zM6 14h6v1H6z"/>
+          <path fill="#fff6b3" d="M6 3h2v4H6zm2 4h1v1H8z"/>
+        </svg>
+        {{ prize.date_label | slice: 0, 4 }} {{ prize.title | escape }} {{ prize.award | escape }}
+      {% else %}{{ lead.kind | replace: '대회 후기', '대회 회고록' | escape }}{% endif %}
     </div>
-    {% if post.cover and post.cover != empty %}
-      <img class="lead-photo" fetchpriority="high" src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}">
-    {% endif %}
-  </a>
+    <h1><a href="{{ lead.url }}">{{ lead.title | escape }}</a></h1>
+    <p>{{ lead.teaser | default: lead.description | default: lead.excerpt | strip_html | escape }}</p>
+    <div class="feature-links">
+      <a class="more" href="{{ lead.url }}">{% if lead.kind == '대회 후기' %}회고 읽기{% else %}글 읽기{% endif %}<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      {% if prize.project %}<a href="/projects/{{ prize.project }}/">프로젝트 소개</a>{% endif %}
+    </div>
+  </div>
+  {% if lead.cover and lead.cover != empty %}
+    <a class="feature-image" href="{{ lead.url }}" tabindex="-1" aria-hidden="true">
+      <img fetchpriority="high" src="{{ lead.cover | escape }}" alt="{{ lead.alt | escape }}">
+    </a>
+  {% endif %}
 </article>
 {% endif %}
 {% capture recent_cards %}
@@ -26,15 +59,25 @@ nav: home
     {% if post.kind != '대회 후기' and post.url != lead.url %}
       {% include card.html %}
       {% assign shown = shown | plus: 1 %}
-      {% if shown == 6 %}{% break %}{% endif %}
     {% endif %}
   {% endfor %}
 {% endcapture %}
 <div class="journal-columns">
 {% if shown > 0 %}
 <section class="recent latest" aria-label="최근 글">
-  <div class="rowhead"><h2>최근 글</h2><a class="more" href="/posts/">모든 글 보기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
-  <div class="grid">{{ recent_cards }}</div>
+  <div class="rowhead">
+    <h2>최근 글</h2>
+    <div class="topics" role="group" aria-label="주제별 글 보기" hidden>
+      {% assign labels = "전체,영상 처리,게임,웹·앱,도구·실험" | split: "," %}
+      {% for label in labels %}<button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-topic-filter="{% unless forloop.first %}{{ label }}{% endunless %}">{{ label }}</button>{% endfor %}
+    </div>
+  </div>
+  <div class="grid" id="recent-posts">{{ recent_cards }}</div>
+  <div class="browse-end">
+    <button type="button" class="more" id="load-more" aria-controls="recent-posts" hidden>글 더 보기 <svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+    <a class="more" href="/posts/">모든 글 보기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+  </div>
+  <span class="reader-status" role="status"></span>
 </section>
 {% endif %}
 {% if events.size > 1 %}
@@ -45,12 +88,15 @@ nav: home
   </div>
   <div class="events-grid">
     {% for post in events offset:1 limit:5 %}
+    {% assign honor = site.data.awards | where: "article", post.url | first %}
     <a class="event-entry" href="{{ post.url }}">
       {% if post.cover and post.cover != empty %}
         <img src="{{ post.cover | escape }}" alt="{{ post.alt | escape }}" loading="lazy" decoding="async">
       {% endif %}
-      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y. %m. %d' }}</time>
-      <h3>{{ post.title | escape }}</h3>
+      <div>
+        <span class="event-name">{{ post.date | date: '%Y' }} · {{ honor.title | default: post.home_event | default: '대회 회고' | escape }}</span>
+        <h3>{{ post.title | escape }}</h3>
+      </div>
     </a>
     {% endfor %}
   </div>
